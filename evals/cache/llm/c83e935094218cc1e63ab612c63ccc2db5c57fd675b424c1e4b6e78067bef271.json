@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Rekha Naidu",
+  "quote": "Rekha Naidu",
+  "box": [
+   112,
+   307,
+   126,
+   412
+  ]
+ },
+ "age": {
+  "value": 54,
+  "quote": "54",
+  "box": [
+   138,
+   307,
+   153,
+   328
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   164,
+   307,
+   175,
+   316
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-08",
+  "quote": "2026-11-08",
+  "box": [
+   215,
+   307,
+   227,
+   403
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-13",
+  "quote": "2026-11-13",
+  "box": [
+   241,
+   307,
+   253,
+   400
+  ]
+ },
+ "diagnosis": {
+  "value": "Inguinal hernia (K40.9)",
+  "quote": "Inguinal hernia (K40.9)",
+  "box": [
+   267,
+   307,
+   281,
+   529
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   40,
+   52,
+   63,
+   328
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}
