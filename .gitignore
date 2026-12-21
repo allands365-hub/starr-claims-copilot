@@ -54,3 +54,6 @@ next-env.d.ts
 .env.local.secrets
 /data/
 .playwright-mcp/
+
+.vercel
+.env*
