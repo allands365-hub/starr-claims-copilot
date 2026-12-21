@@ -187,6 +187,19 @@ describe('pipeline', () => {
     expect((await getRun(real))?.result?.fraud_flags).toEqual([])
   })
 
+  it('an officer decision on a pack claim is pushed to the core', async () => {
+    const id = await newRun('CLM705', 'seed')
+    await advanceLoop(id)
+    expect(core.count('SubmitClaimDecision')).toBe(0)
+    await t.sql`insert into officers (officer_id, display_name, password_hash) values ('officer9', 'O9', 'x') on conflict do nothing`
+    await t.sql`insert into officer_actions (run_id, officer_id, kind, decision, payable, reason) values (${id}, 'officer9', 'override', 'partial', 30000, 'checked the bill')`
+    await t.sql`update runs set decided_at = now(), decision_version = 2 where run_id = ${id}`
+    await t.sql`update jobs set done_at = null, attempts = 0, next_run_at = now() where run_id = ${id} and step in ('push','reconcile')`
+    await advanceLoop(id)
+    expect(core.count('SubmitClaimDecision')).toBe(1)
+    expect(core.calls.find(c => c.op === 'SubmitClaimDecision')!.xml).toContain('<c:PayableAmount>30000</c:PayableAmount>')
+  })
+
   it('seed runs are not pushed to the core', async () => {
     const id = await newRun(undefined, 'seed')
     await advanceLoop(id)

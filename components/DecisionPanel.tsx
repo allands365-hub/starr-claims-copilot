@@ -80,7 +80,7 @@ export function DecisionPanel({ view }: { view: ClaimView }) {
               {latest.reconcileOk === false && <span className="text-bad"> Core record differs: {latest.reconcileNote}.</span>}
             </p>
           ) : run.source === 'officer' && !run.decidedAt ? <p>Goes to the core system once an officer decides.</p>
-            : run.source === 'seed' ? <p>Pack claim: kept out of the core system.</p> : <p>Waiting to be sent to the core system.</p>}
+            : run.source === 'seed' && !run.decidedAt ? <p>Pack claim: goes to the core system once an officer decides.</p> : <p>Waiting to be sent to the core system.</p>}
         </div>
       </div>
     </div>

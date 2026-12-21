@@ -223,9 +223,18 @@ async function decisionToPush(ctx: StepCtx) {
   return { decision: run.result.decision, payable: run.result.payable_amount, remarks: (s.reasons ?? []).join('; ') || 'Automated decision' }
 }
 
+// Hidden-claim and uploaded decisions go to the core; pack claims only once an officer has decided them; our own
+// eval runs never.
+async function goesToCore(ctx: StepCtx): Promise<boolean> {
+  if (ctx.source === 'eval' || ctx.source === 'officer') return true
+  if (ctx.source !== 'seed') return false
+  const [a] = await db()`select 1 from officer_actions where run_id = ${ctx.runId} limit 1`
+  return !!a
+}
+
 // 8. push: submit the decision to the core, idempotently.
 async function pushStep(ctx: StepCtx): Promise<StepResult> {
-  if (ctx.source !== 'eval' && ctx.source !== 'officer') return { status: 'done' }
+  if (!(await goesToCore(ctx))) return { status: 'done' }
   const requestId = requestIdFor(ctx.runId, ctx.decisionVersion)
   const [done] = await db()`select reference_number from core_submissions where request_id = ${requestId} and reference_number is not null`
   if (done) return { status: 'done' }
@@ -241,7 +250,7 @@ async function pushStep(ctx: StepCtx): Promise<StepResult> {
 
 // 9. reconcile: read the core back and compare with what we sent.
 async function reconcileStep(ctx: StepCtx): Promise<StepResult> {
-  if (ctx.source !== 'eval' && ctx.source !== 'officer') return { status: 'done' }
+  if (!(await goesToCore(ctx))) return { status: 'done' }
   const [sub] = await db()`select request_id, decision, payable, reference_number from core_submissions where run_id = ${ctx.runId} and decision_version = ${ctx.decisionVersion}`
   if (!sub) return { status: 'done' }
   const st = await (await deps()).core(ctx).getClaimStatus(ctx.claimId)
