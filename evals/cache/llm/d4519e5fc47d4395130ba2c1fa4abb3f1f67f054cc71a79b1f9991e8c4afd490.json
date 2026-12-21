@@ -1,0 +1,84 @@
+{
+ "ref": "P2",
+ "pageType": "prescription",
+ "subtype": null,
+ "language": "en",
+ "handwritten": true,
+ "patientName": {
+  "value": "Rekha Menon",
+  "quote": "Rekha Menon",
+  "box": [
+   164,
+   219,
+   194,
+   373
+  ]
+ },
+ "age": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "gender": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "admissionDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dischargeDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   112,
+   149,
+   126,
+   264
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

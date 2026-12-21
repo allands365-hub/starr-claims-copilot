@@ -1,0 +1,278 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Prakash Bhatt",
+  "quote": "Prakash Bhatt",
+  "box": [
+   187,
+   243,
+   199,
+   360
+  ]
+ },
+ "age": {
+  "value": 50,
+  "quote": "50",
+  "box": [
+   211,
+   242,
+   222,
+   264
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   210,
+   281,
+   222,
+   297
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-06",
+  "quote": "2026-10-06",
+  "box": [
+   256,
+   243,
+   267,
+   339
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-08",
+  "quote": "2026-10-08",
+  "box": [
+   278,
+   242,
+   289,
+   339
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   48,
+   55,
+   73,
+   606
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/73252",
+  "quote": "SUN/2026/73252",
+  "box": [
+   141,
+   244,
+   154,
+   399
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-08",
+  "quote": "2026-10-08",
+  "box": [
+   164,
+   243,
+   177,
+   340
+  ]
+ },
+ "printedTotal": {
+  "value": 95750,
+  "quote": "95,750.00",
+  "box": [
+   591,
+   775,
+   605,
+   878
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   300,
+   243,
+   313,
+   345
+  ]
+ },
+ "roomRate": {
+  "value": 3000,
+  "quote": "3,000",
+  "box": [
+   300,
+   396,
+   313,
+   444
+  ]
+ },
+ "roomDays": {
+  "value": 2,
+  "quote": "2",
+  "box": [
+   300,
+   529,
+   311,
+   539
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\t6,000.00",
+   "box": [
+    348,
+    57,
+    362,
+    866
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 1600,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\t1,600.00",
+   "box": [
+    370,
+    57,
+    386,
+    867
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\t2,400.00",
+   "box": [
+    394,
+    57,
+    409,
+    866
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 45000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\t45,000.00",
+   "box": [
+    418,
+    57,
+    432,
+    866
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\t6,000.00",
+   "box": [
+    441,
+    57,
+    453,
+    866
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 18000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\t18,000.00",
+   "box": [
+    463,
+    56,
+    477,
+    866
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 5100,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\t5,100.00",
+   "box": [
+    486,
+    57,
+    501,
+    866
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\t6,000.00",
+   "box": [
+    509,
+    56,
+    523,
+    867
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\t4,800.00",
+   "box": [
+    532,
+    57,
+    545,
+    866
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges\t250.00",
+   "box": [
+    556,
+    56,
+    569,
+    866
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant\t600.00",
+   "box": [
+    578,
+    57,
+    592,
+    867
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

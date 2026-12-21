@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Rekha Menon",
+  "quote": "Rekha Menon",
+  "box": [
+   121,
+   373,
+   134,
+   499
+  ]
+ },
+ "age": {
+  "value": 31,
+  "quote": "31",
+  "box": [
+   151,
+   372,
+   166,
+   396
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   179,
+   374,
+   193,
+   386
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-01",
+  "quote": "2026-11-01",
+  "box": [
+   239,
+   373,
+   252,
+   471
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-04",
+  "quote": "2026-11-04",
+  "box": [
+   267,
+   373,
+   281,
+   471
+  ]
+ },
+ "diagnosis": {
+  "value": "Kidney stones (N20.0)",
+  "quote": "Kidney stones (N20.0)",
+  "box": [
+   297,
+   373,
+   313,
+   537
+  ]
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   39,
+   78,
+   60,
+   374
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

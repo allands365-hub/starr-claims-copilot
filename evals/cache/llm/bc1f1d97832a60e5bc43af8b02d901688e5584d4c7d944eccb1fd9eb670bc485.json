@@ -1,0 +1,265 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Dinesh Naidu",
+  "quote": "Dinesh Naidu",
+  "box": [
+   182,
+   247,
+   194,
+   355
+  ]
+ },
+ "age": {
+  "value": 26,
+  "quote": "26",
+  "box": [
+   206,
+   247,
+   217,
+   270
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   206,
+   283,
+   217,
+   297
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-16",
+  "quote": "2026-11-16",
+  "box": [
+   252,
+   247,
+   264,
+   340
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   275,
+   247,
+   287,
+   341
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   39,
+   64,
+   61,
+   396
+  ]
+ },
+ "billNumber": {
+  "value": "MED/2026/86298",
+  "quote": "MED/2026/86298",
+  "box": [
+   135,
+   247,
+   147,
+   397
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   158,
+   247,
+   171,
+   341
+  ]
+ },
+ "printedTotal": {
+  "value": 108450,
+  "quote": "108,450.00",
+  "box": [
+   566,
+   786,
+   579,
+   887
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   297,
+   247,
+   312,
+   351
+  ]
+ },
+ "roomRate": {
+  "value": 3500,
+  "quote": "3,500",
+  "box": [
+   297,
+   381,
+   311,
+   429
+  ]
+ },
+ "roomDays": {
+  "value": 5,
+  "quote": "5",
+  "box": [
+   298,
+   480,
+   310,
+   490
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 17500,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n17,500.00",
+   "box": [
+    345,
+    68,
+    362,
+    856
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n4,000.00",
+   "box": [
+    368,
+    68,
+    385,
+    847
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n6,000.00",
+   "box": [
+    392,
+    67,
+    408,
+    850
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 45000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\n45,000.00",
+   "box": [
+    415,
+    67,
+    431,
+    857
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 9000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\n9,000.00",
+   "box": [
+    438,
+    67,
+    453,
+    850
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 12000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\n12,000.00",
+   "box": [
+    461,
+    67,
+    477,
+    857
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 5500,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n5,500.00",
+   "box": [
+    484,
+    67,
+    499,
+    848
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6100,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n6,100.00",
+   "box": [
+    507,
+    67,
+    523,
+    849
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3100,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n3,100.00",
+   "box": [
+    530,
+    66,
+    545,
+    848
+   ]
+  },
+  {
+   "description": "Admission kit",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Admission kit\n250.00",
+   "box": [
+    553,
+    67,
+    567,
+    829
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

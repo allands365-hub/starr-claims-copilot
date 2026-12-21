@@ -1,0 +1,109 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Chauhan",
+  "quote": "Lalitha Chauhan",
+  "box": [
+   121,
+   301,
+   133,
+   442
+  ]
+ },
+ "age": {
+  "value": 28,
+  "quote": "28",
+  "box": [
+   146,
+   301,
+   158,
+   321
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   170,
+   301,
+   180,
+   309
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-25",
+  "quote": "2026-11-25",
+  "box": [
+   217,
+   301,
+   227,
+   401
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-30",
+  "quote": "2026-11-30",
+  "box": [
+   240,
+   301,
+   250,
+   401
+  ]
+ },
+ "diagnosis": {
+  "value": "Fracture of radius (S52.5)",
+  "quote": "Fracture of radius (S52.5)",
+  "box": [
+   263,
+   301,
+   276,
+   529
+  ]
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   52,
+   48,
+   72,
+   351
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

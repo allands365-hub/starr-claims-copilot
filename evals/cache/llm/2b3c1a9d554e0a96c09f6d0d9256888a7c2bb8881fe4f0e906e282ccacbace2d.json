@@ -1,0 +1,291 @@
+{
+ "ref": "P3",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Chauhan",
+  "quote": "Lalitha Chauhan",
+  "box": [
+   182,
+   221,
+   194,
+   362
+  ]
+ },
+ "age": {
+  "value": 28,
+  "quote": "28",
+  "box": [
+   206,
+   221,
+   219,
+   243
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   206,
+   252,
+   217,
+   260
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-25",
+  "quote": "2026-11-25",
+  "box": [
+   253,
+   221,
+   266,
+   321
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-30",
+  "quote": "2026-11-30",
+  "box": [
+   278,
+   221,
+   290,
+   321
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   42,
+   48,
+   66,
+   351
+  ]
+ },
+ "billNumber": {
+  "value": "MED/2026/97679",
+  "quote": "MED/2026/97679",
+  "box": [
+   133,
+   221,
+   146,
+   381
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-30",
+  "quote": "2026-11-30",
+  "box": [
+   158,
+   221,
+   170,
+   321
+  ]
+ },
+ "printedTotal": {
+  "value": 124600,
+  "quote": "124,600.00",
+  "box": [
+   604,
+   750,
+   617,
+   868
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room @ Rs 2,100/day x 5",
+  "box": [
+   303,
+   221,
+   317,
+   517
+  ]
+ },
+ "roomRate": {
+  "value": 2100,
+  "quote": "2,100",
+  "box": [
+   303,
+   368,
+   317,
+   411
+  ]
+ },
+ "roomDays": {
+  "value": 5,
+  "quote": "5",
+  "box": [
+   303,
+   509,
+   315,
+   518
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 10500,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n10,500.00",
+   "box": [
+    342,
+    57,
+    356,
+    846
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n4,000.00",
+   "box": [
+    367,
+    57,
+    382,
+    846
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n6,000.00",
+   "box": [
+    393,
+    57,
+    408,
+    846
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 35000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\n35,000.00",
+   "box": [
+    418,
+    57,
+    434,
+    846
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\n6,000.00",
+   "box": [
+    444,
+    57,
+    459,
+    846
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 12000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\n12,000.00",
+   "box": [
+    470,
+    57,
+    485,
+    846
+   ]
+  },
+  {
+   "description": "Implants",
+   "amount": 28000,
+   "qty": null,
+   "rate": null,
+   "quote": "Implants\n28,000.00",
+   "box": [
+    496,
+    57,
+    511,
+    846
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 11600,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n11,600.00",
+   "box": [
+    521,
+    57,
+    536,
+    846
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6500,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n6,500.00",
+   "box": [
+    547,
+    57,
+    562,
+    846
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3400,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n3,400.00",
+   "box": [
+    573,
+    57,
+    587,
+    846
+   ]
+  },
+  {
+   "description": "Documentation charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Documentation charges\n400.00",
+   "box": [
+    599,
+    57,
+    613,
+    846
+   ]
+  },
+  {
+   "description": "Admission kit",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Admission kit\n1,200.00",
+   "box": [
+    624,
+    57,
+    638,
+    846
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -1,0 +1,265 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Rekha Menon",
+  "quote": "Rekha Menon",
+  "box": [
+   178,
+   259,
+   190,
+   384
+  ]
+ },
+ "age": {
+  "value": 31,
+  "quote": "31",
+  "box": [
+   201,
+   259,
+   213,
+   279
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   200,
+   298,
+   213,
+   309
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-01",
+  "quote": "2026-11-01",
+  "box": [
+   243,
+   259,
+   256,
+   355
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-04",
+  "quote": "2026-11-04",
+  "box": [
+   264,
+   259,
+   277,
+   354
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   43,
+   76,
+   64,
+   362
+  ]
+ },
+ "billNumber": {
+  "value": "MED/2026/92186",
+  "quote": "MED/2026/92186",
+  "box": [
+   136,
+   259,
+   149,
+   412
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-04",
+  "quote": "2026-11-04",
+  "box": [
+   156,
+   259,
+   170,
+   356
+  ]
+ },
+ "printedTotal": {
+  "value": 103700,
+  "quote": "103,700.00",
+  "box": [
+   569,
+   747,
+   582,
+   866
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   284,
+   257,
+   299,
+   361
+  ]
+ },
+ "roomRate": {
+  "value": 5000,
+  "quote": "5,000",
+  "box": [
+   284,
+   410,
+   298,
+   458
+  ]
+ },
+ "roomDays": {
+  "value": 3,
+  "quote": "3",
+  "box": [
+   286,
+   545,
+   296,
+   554
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 15000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n15,000.00",
+   "box": [
+    347,
+    56,
+    368,
+    863
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n2,400.00",
+   "box": [
+    368,
+    55,
+    394,
+    856
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 3600,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n3,600.00",
+   "box": [
+    394,
+    55,
+    419,
+    856
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 25000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\n25,000.00",
+   "box": [
+    418,
+    54,
+    444,
+    863
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\n6,000.00",
+   "box": [
+    443,
+    55,
+    468,
+    856
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 12000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\n12,000.00",
+   "box": [
+    468,
+    54,
+    492,
+    864
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 11100,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n11,100.00",
+   "box": [
+    493,
+    56,
+    517,
+    863
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 2500,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n2,500.00",
+   "box": [
+    517,
+    56,
+    540,
+    856
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3500,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n3,500.00",
+   "box": [
+    542,
+    56,
+    565,
+    856
+   ]
+  },
+  {
+   "description": "Documentation charges",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Documentation charges\n600.00",
+   "box": [
+    567,
+    54,
+    590,
+    843
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Dinesh Naidu",
+  "quote": "Dinesh Naidu",
+  "box": [
+   287,
+   360,
+   301,
+   477
+  ]
+ },
+ "age": {
+  "value": 26,
+  "quote": "26 years",
+  "box": [
+   316,
+   360,
+   332,
+   437
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   346,
+   360,
+   357,
+   376
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-16",
+  "quote": "2026-11-16",
+  "box": [
+   461,
+   360,
+   474,
+   461
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   488,
+   360,
+   502,
+   462
+  ]
+ },
+ "diagnosis": {
+  "value": "Inguinal hernia (K40.9)",
+  "quote": "Inguinal hernia (K40.9)",
+  "box": [
+   516,
+   360,
+   532,
+   545
+  ]
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   83,
+   114,
+   107,
+   410
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

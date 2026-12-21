@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Prakash Pillai",
+  "quote": "Prakash Pillai",
+  "box": [
+   146,
+   326,
+   159,
+   452
+  ]
+ },
+ "age": {
+  "value": 64,
+  "quote": "64",
+  "box": [
+   178,
+   327,
+   191,
+   351
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   209,
+   327,
+   222,
+   344
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-25",
+  "quote": "2026-11-25",
+  "box": [
+   272,
+   325,
+   285,
+   428
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-26",
+  "quote": "2026-11-26",
+  "box": [
+   304,
+   327,
+   316,
+   427
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract",
+  "quote": "Cataract",
+  "box": [
+   336,
+   326,
+   350,
+   404
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   88,
+   114,
+   109,
+   362
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}
