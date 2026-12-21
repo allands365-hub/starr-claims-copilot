@@ -1,0 +1,109 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Mohan Das",
+  "quote": "Mohan Das",
+  "box": [
+   156,
+   327,
+   172,
+   416
+  ]
+ },
+ "age": {
+  "value": 63,
+  "quote": "63",
+  "box": [
+   183,
+   327,
+   201,
+   348
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   208,
+   327,
+   220,
+   340
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-15",
+  "quote": "2026-10-15",
+  "box": [
+   235,
+   326,
+   249,
+   417
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-20",
+  "quote": "2026-10-20",
+  "box": [
+   261,
+   326,
+   273,
+   417
+  ]
+ },
+ "diagnosis": {
+  "value": "Kidney stones",
+  "quote": "Kidney stones",
+  "box": [
+   279,
+   327,
+   295,
+   435
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   103,
+   88,
+   125,
+   322
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

@@ -15,7 +15,12 @@ export async function GET(req: Request, { params }: { params: Promise<{ fileId: 
   const bytes = await getObject(f.storage_path)
   const page = Math.max(1, Number(new URL(req.url).searchParams.get('page') ?? 1))
   const img = await pageImage(bytes, f.mime, page)
-  const headers = { 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff' }
+  // Files are served sandboxed: no scripts, no same-origin access, even if something unexpected got stored.
+  const headers = { 'Cache-Control': 'private, max-age=3600', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "sandbox; default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'" }
   if (img) return new Response(Buffer.from(img.bytes), { headers: { ...headers, 'Content-Type': img.mime } })
-  return new Response(Buffer.from(bytes), { headers: { ...headers, 'Content-Type': f.mime, 'Content-Disposition': `inline; filename="${String(f.name).replace(/"/g, '')}"` } })
+  const servable = ['application/pdf', 'image/jpeg', 'image/png'].includes(f.mime)
+  const name = String(f.name).replace(/[^\w.-]/g, '_')
+  return new Response(Buffer.from(bytes), { headers: { ...headers,
+    'Content-Type': servable ? f.mime : 'application/octet-stream',
+    'Content-Disposition': `${servable ? 'inline' : 'attachment'}; filename="${name}"` } })
 }

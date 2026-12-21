@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import { startTestDb, type TestDb } from '../helpers/pgTest'
 import { handleAction, ActionError, actionSchema } from '@/lib/workbench/actions'
 import { boxToRect } from '@/lib/workbench/boxes'
-import { signSession, verifySession, ensureOfficers, checkLogin } from '@/lib/auth'
+import { signSession, verifySession, ensureOfficers, checkLogin, safeNext } from '@/lib/auth'
 import { DECISIONS } from '@/lib/types'
 
 let t: TestDb
@@ -98,5 +98,21 @@ describe('boxToRect', () => {
   })
   it('clamps boxes that spill off the page', () => {
     expect(boxToRect([-10, 950, 1010, 1200], { width: 100, height: 100 })).toEqual({ left: 95, top: 0, width: 5, height: 100 })
+  })
+})
+
+describe('safeNext (post-login redirect stays on this site)', () => {
+  const base = 'https://app.example/api/login'
+  it.each([
+    ['/claims/abc?x=1', '/claims/abc?x=1'],
+    ['/queue', '/queue'],
+    ['//evil.example', '/queue'],
+    ['/\\evil.example', '/queue'],
+    ['https://evil.example/x', '/queue'],
+    ['/x\u0000y', '/queue'],
+    ['javascript:alert(1)', '/queue'],
+    ['', '/queue'],
+  ])('%j → %j', (next, want) => {
+    expect(safeNext(next, base)).toBe(want)
   })
 })

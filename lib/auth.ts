@@ -45,4 +45,15 @@ export async function checkLogin(officerId: string, password: string): Promise<S
   return { officerId: o.officer_id, name: o.display_name }
 }
 
+// Where to go after sign-in: only a path on this site. Resolving first and comparing origins catches
+// "//host", "/\host" (browsers read the backslash as a slash) and absolute URLs alike.
+export function safeNext(next: string, requestUrl: string): string {
+  if (!next || /[\\\u0000-\u001f]/.test(next)) return '/queue'
+  try {
+    const base = new URL(requestUrl)
+    const target = new URL(next, base)
+    return target.origin === base.origin && next.startsWith('/') ? target.pathname + target.search : '/queue'
+  } catch { return '/queue' }
+}
+
 export const cookieOptions = { httpOnly: true, secure: true, sameSite: 'lax' as const, path: '/', maxAge: TTL_SECONDS }

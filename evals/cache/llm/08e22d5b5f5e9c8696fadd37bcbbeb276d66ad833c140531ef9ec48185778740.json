@@ -1,0 +1,278 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Rekha Pillai",
+  "quote": "Rekha Pillai",
+  "box": [
+   178,
+   256,
+   189,
+   361
+  ]
+ },
+ "age": {
+  "value": 75,
+  "quote": "75",
+  "box": [
+   201,
+   255,
+   212,
+   276
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   200,
+   292,
+   212,
+   303
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-23",
+  "quote": "2026-11-23",
+  "box": [
+   243,
+   255,
+   253,
+   360
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-24",
+  "quote": "2026-11-24",
+  "box": [
+   264,
+   254,
+   275,
+   360
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   43,
+   73,
+   62,
+   372
+  ]
+ },
+ "billNumber": {
+  "value": "LOT/2026/17872",
+  "quote": "LOT/2026/17872",
+  "box": [
+   136,
+   256,
+   148,
+   411
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-24",
+  "quote": "2026-11-24",
+  "box": [
+   157,
+   256,
+   168,
+   360
+  ]
+ },
+ "printedTotal": {
+  "value": 103000,
+  "quote": "103,000.00",
+  "box": [
+   587,
+   755,
+   601,
+   882
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   286,
+   257,
+   299,
+   366
+  ]
+ },
+ "roomRate": {
+  "value": 5000,
+  "quote": "5,000",
+  "box": [
+   286,
+   407,
+   299,
+   454
+  ]
+ },
+ "roomDays": {
+  "value": 1,
+  "quote": "1",
+  "box": [
+   286,
+   546,
+   296,
+   555
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 5000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n5,000.00",
+   "box": [
+    348,
+    62,
+    365,
+    866
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n800.00",
+   "box": [
+    370,
+    62,
+    387,
+    856
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n1,200.00",
+   "box": [
+    393,
+    62,
+    409,
+    866
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 25000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\n25,000.00",
+   "box": [
+    415,
+    61,
+    431,
+    876
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 9000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\n9,000.00",
+   "box": [
+    437,
+    61,
+    453,
+    866
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 12000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\n12,000.00",
+   "box": [
+    459,
+    61,
+    475,
+    877
+   ]
+  },
+  {
+   "description": "Implants",
+   "amount": 32000,
+   "qty": null,
+   "rate": null,
+   "quote": "Implants\n32,000.00",
+   "box": [
+    480,
+    60,
+    497,
+    876
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 12200,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n12,200.00",
+   "box": [
+    503,
+    60,
+    519,
+    877
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 2300,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n2,300.00",
+   "box": [
+    525,
+    61,
+    541,
+    866
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 2900,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n2,900.00",
+   "box": [
+    546,
+    60,
+    563,
+    866
+   ]
+  },
+  {
+   "description": "Admission kit",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Admission kit\n600.00",
+   "box": [
+    568,
+    60,
+    584,
+    866
+   ]
+  }
+ ],
+ "tamperSigns": []
+}
