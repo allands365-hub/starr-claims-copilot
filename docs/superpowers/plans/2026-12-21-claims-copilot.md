@@ -560,6 +560,12 @@ export function summarise(rows: { claimId: string; pred: EvalResult; gold: GoldC
   - This is what makes G1 reproducible for a grader who clones the repo.
   - `--live --target <url>` exercises the real deployed hook instead.
 - **Normalisation:** names are case- and honorific-insensitive. Dates use ISO equality. Amounts are integer-equal. Diagnosis uses case-insensitive token containment.
+- **LLM-judge evals (Allan, 21 Dec)** are used only where equality can't judge. In `lib/evals/judge.ts`:
+  - `judgeDiagnosis(pred, gold): Promise<'same'|'broader'|'narrower'|'different'>`. The eval reports strict accuracy and judged accuracy, where judged counts `same` and `narrower`.
+  - `judgeCitation(lineDescription, reason, clauseText): Promise<{ supports: boolean; why: string }>`. It runs on every non-zero deduction line of every gold claim, and the eval reports the citation-support rate.
+  - Judges run **only under `--live`**. The model is `GEMINI_MODEL` at temperature 0, with JSON output. Results are cached in `evals/cache/judge/` by sha256 of the inputs plus `JUDGE_PROMPT_VERSION`, and committed. The offline eval reads that cache, so it stays free and deterministic.
+  - Judges never run on the hidden-claim path.
+  - Test: a fake judge returning fixed verdicts gives the expected strict and judged accuracy in `summarise`. A cache miss in offline mode aborts.
 - **Gold fraud truth:** a gold `reason` containing "7.4" maps to its flag ("does not match its line items" → `total_mismatch`, "Discharge date before admission" → `impossible_dates`).
 
 - [ ] **Step 1: Write the failing tests.** `fieldScores` with exact matches gives all true. A swapped day and month gives a false date. `summarise` on 2 hand-made rows gives the expected MAE and confusion counts.
