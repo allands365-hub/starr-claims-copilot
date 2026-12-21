@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:core="http://starrhealth.example/core/v1"><soapenv:Body><core:GetClaimStatusResponse><core:Status>PENDING</core:Status><core:ReferenceNumber></core:ReferenceNumber><core:PayableAmount></core:PayableAmount></core:GetClaimStatusResponse></soapenv:Body></soapenv:Envelope>

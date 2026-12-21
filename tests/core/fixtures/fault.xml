@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:core="http://starrhealth.example/core/v1"><soapenv:Body><soapenv:Fault><faultcode>soapenv:Client</faultcode><faultstring>MESSAGE</faultstring><detail><core:ErrorCode>CODE</core:ErrorCode></detail></soapenv:Fault></soapenv:Body></soapenv:Envelope>
