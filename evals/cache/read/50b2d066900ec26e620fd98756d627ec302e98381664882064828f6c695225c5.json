@@ -1,0 +1,209 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Rao",
+  "quote": "Arvind Rao",
+  "box": [
+   186,
+   243,
+   201,
+   343
+  ]
+ },
+ "age": {
+  "value": 35,
+  "quote": "35 / M",
+  "box": [
+   209,
+   243,
+   224,
+   303
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "35 / M",
+  "box": [
+   209,
+   243,
+   224,
+   303
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   257,
+   243,
+   271,
+   345
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-22",
+  "quote": "2026-11-22",
+  "box": [
+   280,
+   244,
+   294,
+   345
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   48,
+   51,
+   74,
+   308
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/61571",
+  "quote": "APO/2026/61571",
+  "box": [
+   139,
+   243,
+   154,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-22",
+  "quote": "2026-11-22",
+  "box": [
+   162,
+   243,
+   177,
+   345
+  ]
+ },
+ "printedTotal": {
+  "value": 97250,
+  "quote": "97,250.00",
+  "box": [
+   525,
+   764,
+   542,
+   887
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 35000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent 35,000.00",
+   "box": [
+    303,
+    59,
+    323,
+    850
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 4,000.00",
+   "box": [
+    327,
+    59,
+    347,
+    851
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 6,000.00",
+   "box": [
+    351,
+    60,
+    370,
+    852
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 3100,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 3,100.00",
+   "box": [
+    373,
+    59,
+    393,
+    850
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4400,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 4,400.00",
+   "box": [
+    396,
+    58,
+    416,
+    852
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4100,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 4,100.00",
+   "box": [
+    419,
+    58,
+    439,
+    850
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges 250.00",
+   "box": [
+    442,
+    59,
+    461,
+    843
+   ]
+  },
+  {
+   "description": "Telephone charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Telephone charges 400.00",
+   "box": [
+    465,
+    59,
+    485,
+    842
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

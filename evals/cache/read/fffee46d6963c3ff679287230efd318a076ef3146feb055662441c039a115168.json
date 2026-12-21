@@ -1,0 +1,222 @@
+{
+ "ref": "P3",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Venkat Pillai",
+  "quote": "Venkat Pillai",
+  "box": [
+   181,
+   272,
+   194,
+   394
+  ]
+ },
+ "age": {
+  "value": 50,
+  "quote": "50 / M",
+  "box": [
+   204,
+   271,
+   218,
+   337
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "50 / M",
+  "box": [
+   204,
+   271,
+   218,
+   337
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   228,
+   272,
+   241,
+   376
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   251,
+   272,
+   265,
+   376
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   40,
+   48,
+   60,
+   312
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/31199",
+  "quote": "APO/2026/31199",
+  "box": [
+   134,
+   272,
+   147,
+   444
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   157,
+   272,
+   171,
+   376
+  ]
+ },
+ "printedTotal": {
+  "value": 139300,
+  "quote": "139,300.00",
+  "box": [
+   545,
+   755,
+   560,
+   891
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 108000,
+   "qty": 6,
+   "rate": 18000,
+   "quote": "Room rent 108,000.00",
+   "box": [
+    347,
+    51,
+    361,
+    878
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 4,800.00",
+   "box": [
+    371,
+    51,
+    385,
+    878
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 7200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 7,200.00",
+   "box": [
+    394,
+    50,
+    409,
+    877
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 11100,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 11,100.00",
+   "box": [
+    417,
+    51,
+    432,
+    878
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 4,800.00",
+   "box": [
+    441,
+    50,
+    455,
+    878
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 1,200.00",
+   "box": [
+    464,
+    51,
+    479,
+    878
+   ]
+  },
+  {
+   "description": "Admission kit",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Admission kit 1,200.00",
+   "box": [
+    488,
+    50,
+    502,
+    878
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges 400.00",
+   "box": [
+    511,
+    51,
+    526,
+    878
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges 600.00",
+   "box": [
+    534,
+    51,
+    549,
+    878
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -1,0 +1,69 @@
+{
+ "ref": "P3",
+ "pageType": "prescription",
+ "subtype": null,
+ "language": "en",
+ "handwritten": true,
+ "patientName": {
+  "value": "Arvind Rao",
+  "quote": "Arvind Rao",
+  "box": [
+   173,
+   220,
+   195,
+   336
+  ]
+ },
+ "age": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "gender": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "admissionDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dischargeDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   124,
+   123,
+   140,
+   269
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

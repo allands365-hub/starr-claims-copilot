@@ -1,0 +1,94 @@
+{
+ "ref": "P1",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Venkat Pillai",
+  "quote": "Venkat Pillai",
+  "box": [
+   110,
+   321,
+   122,
+   442
+  ]
+ },
+ "age": {
+  "value": 50,
+  "quote": "50 years",
+  "box": [
+   134,
+   321,
+   148,
+   404
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   157,
+   322,
+   171,
+   338
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   203,
+   320,
+   216,
+   424
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   227,
+   320,
+   240,
+   423
+  ]
+ },
+ "diagnosis": {
+  "value": "Dengue fever (A90)",
+  "quote": "Dengue fever (A90)",
+  "box": [
+   250,
+   320,
+   265,
+   502
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   40,
+   77,
+   60,
+   342
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

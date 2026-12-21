@@ -52,3 +52,4 @@ next-env.d.ts
 .superpowers/
 *.tmp.*
 .env.local.secrets
+/data/
