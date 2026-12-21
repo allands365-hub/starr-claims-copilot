@@ -91,7 +91,12 @@ describe('auth', () => {
   it('a session token round-trips and a tampered one is refused', async () => {
     const token = await signSession({ officerId: 'officer1', name: 'Officer 1' })
     expect(await verifySession(token)).toMatchObject({ officerId: 'officer1' })
-    expect(await verifySession(token.slice(0, -2) + 'xx')).toBeNull()
+    // Swap in a payload claiming another officer, keeping the original signature (deterministic, unlike editing
+    // the signature's last characters, which can land on base64 padding bits and change nothing).
+    const [header, , signature] = token.split('.')
+    const forged = Buffer.from(JSON.stringify({ sub: 'officer5', name: 'Officer 5' })).toString('base64url')
+    expect(await verifySession(`${header}.${forged}.${signature}`)).toBeNull()
+    expect(await verifySession(`${header}.${token.split('.')[1]}.${signature.split('').reverse().join('')}`)).toBeNull()
     expect(await verifySession(undefined)).toBeNull()
   })
 })
