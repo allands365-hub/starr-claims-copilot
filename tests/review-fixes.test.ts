@@ -54,7 +54,7 @@ describe('lease (review Important 1)', () => {
     setPipelineDeps({
       storage: (() => { const m = new Map<string, Uint8Array>(); return { async put(p: string, b: Uint8Array) { m.set(p, b) }, async get(p: string) { return m.get(p)! } } })(),
       reader: () => ({ primary: slow, fallback: null }), llm: () => null,
-      core: () => coreClient({ transport: core, store: memoryStore(), sleep: async () => {} }),
+      core: () => coreClient({ transport: core, store: memoryStore(), username: 'test', password: 'test', sleep: async () => {} }),
       cache: memoryCache(), today: () => '2026-12-21', sleep: async () => {}, backoffMs: [0, 0, 0], deferMs: [0, 0, 0],
     })
     const id = await createRun({ claimId: 'CLM-L', policyNumber: 'STH1', network: true, source: 'seed', files: [
@@ -176,7 +176,7 @@ describe('core session under concurrency (review Minor 7)', () => {
   it('survives two SESSION_EXPIRED replies in a row', async () => {
     const core = new FakeCore()
     core.script('GetPolicy', FIXTURES.fault('SESSION_EXPIRED'), FIXTURES.fault('SESSION_EXPIRED'))
-    const client = coreClient({ transport: core, store: memoryStore(), sleep: async () => {} })
+    const client = coreClient({ transport: core, store: memoryStore(), username: 'test', password: 'test', sleep: async () => {} })
     expect((await client.getPolicy('STH2400074')).plan).toBe('smart')
   })
 })

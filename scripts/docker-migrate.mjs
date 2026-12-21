@@ -1,5 +1,6 @@
 // Container start-up migration (plain JS, no build step): applies db/migrations/*.sql once each, in order.
-// Same behaviour as scripts/migrate.ts, which the tests and local development use.
+// Same behaviour as scripts/migrate.ts (tests, local development). Named differently so module resolution of
+// 'scripts/migrate' never picks this file (it connects on import).
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import postgres from 'postgres'

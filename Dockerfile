@@ -20,9 +20,9 @@ COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 # Migrations run at start-up, before the server takes traffic.
 COPY --from=build /app/db ./db
-COPY --from=build /app/scripts/migrate.mjs ./scripts/migrate.mjs
+COPY --from=build /app/scripts/docker-migrate.mjs ./scripts/docker-migrate.mjs
 # The standalone server bundles its own copy; the start-up migration needs the package on disk (it has no deps).
 COPY --from=deps /app/node_modules/postgres ./node_modules/postgres
 USER starr
 EXPOSE 3000
-CMD ["sh", "-c", "node scripts/migrate.mjs && node server.js"]
+CMD ["sh", "-c", "node scripts/docker-migrate.mjs && node server.js"]

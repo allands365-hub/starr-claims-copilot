@@ -14,7 +14,7 @@ export async function startTestDb(): Promise<TestDb> {
   await server.start()
   const port = ((server as unknown as { server: { address(): AddressInfo } }).server.address()).port
   // PGlite is single-connection; max:1 makes the client queue instead of multiplexing.
-  const sql = postgres({ host: '127.0.0.1', port, user: 'postgres', password: 'postgres', database: 'postgres', prepare: false, max: 1 })
+  const sql = postgres({ host: '127.0.0.1', port, user: 'postgres', database: 'postgres', prepare: false, max: 1 })
   await migrate(sql)
   setDb(sql)
   return {

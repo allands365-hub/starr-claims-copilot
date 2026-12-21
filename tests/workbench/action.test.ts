@@ -6,10 +6,11 @@ import { signSession, verifySession, ensureOfficers, checkLogin, safeNext } from
 import { DECISIONS } from '@/lib/types'
 
 let t: TestDb
+const PASS = crypto.randomUUID() // generated per run: no password literal in the repo
 beforeAll(async () => {
   t = await startTestDb()
   process.env.SESSION_SECRET = 'x'.repeat(40)
-  process.env.OFFICER_PASSWORD = 'pilot-pass-123'
+  process.env.OFFICER_PASSWORD = PASS
 })
 afterAll(async () => { await t.stop() })
 
@@ -83,9 +84,9 @@ describe('auth', () => {
     expect(rows.map(r => r.officer_id)).toEqual(['officer1', 'officer2', 'officer3', 'officer4', 'officer5'])
   })
   it('checks passwords', async () => {
-    expect(await checkLogin('officer3', 'pilot-pass-123')).toMatchObject({ officerId: 'officer3' })
+    expect(await checkLogin('officer3', PASS)).toMatchObject({ officerId: 'officer3' })
     expect(await checkLogin('officer3', 'wrong')).toBeNull()
-    expect(await checkLogin('nobody', 'pilot-pass-123')).toBeNull()
+    expect(await checkLogin('nobody', PASS)).toBeNull()
   })
   it('a session token round-trips and a tampered one is refused', async () => {
     const token = await signSession({ officerId: 'officer1', name: 'Officer 1' })

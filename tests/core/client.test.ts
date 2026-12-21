@@ -7,7 +7,7 @@ import { FakeCore, FIXTURES } from './fakeCore'
 const noSleep = async () => {}
 function setup(now = () => 1_000_000) {
   const core = new FakeCore()
-  const client = coreClient({ transport: core, store: memoryStore(), sleep: noSleep, now, audit: async () => {} })
+  const client = coreClient({ transport: core, store: memoryStore(), username: 'test', password: 'test', sleep: noSleep, now, audit: async () => {} })
   return { core, client }
 }
 

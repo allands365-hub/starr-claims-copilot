@@ -55,7 +55,7 @@ beforeEach(async () => {
     fetchFile: async () => ({ bytes: JPG, mime: 'image/jpeg' }),
     reader: () => ({ primary: reader(), fallback: null }),
     llm: () => null,
-    core: () => coreClient({ transport: core, store: memoryStore(), sleep: async () => {} }),
+    core: () => coreClient({ transport: core, store: memoryStore(), username: 'test', password: 'test', sleep: async () => {} }),
     cache: memoryCache(),
     today: () => '2026-12-21',
     sleep: async () => {},

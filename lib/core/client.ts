@@ -83,7 +83,8 @@ export function coreClient(deps: CoreDeps) {
   }
 
   async function login(): Promise<Session> {
-    const data = await call('Login', { Username: deps.username ?? 'sandbox', Password: deps.password ?? 'starr-sandbox' })
+    if (!deps.username || !deps.password) throw new CoreError('INVALID_REQUEST', 'CORE_USERNAME / CORE_PASSWORD are not set')
+    const data = await call('Login', { Username: deps.username, Password: deps.password })
     const s = { token: String(data.SessionToken), createdAt: now(), calls: 0 }
     await store.set(s)
     return s

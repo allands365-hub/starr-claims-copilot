@@ -58,6 +58,7 @@ To load the 60-claim pack into the workbench: unzip it to `data/pack/`, then run
 | `USD_INR` | Exchange rate for cost reporting. Default 85. |
 | `FALLBACK_PROVIDER`, `FALLBACK_MODEL`, `OPENAI_API_KEY` | Optional OpenAI reader, used only if Gemini stays rate-limited. Hindi pages are never accepted from it. |
 | `DUPLICATE_POOL_INCLUDES_SEED` | Whether the seeded 60-claim pack counts as earlier claims for `duplicate_bill`. Default `false`. |
+| `POSTGRES_PASSWORD` | Docker Compose only: the bundled Postgres password. Compose refuses to start without it. |
 | `STORAGE_DRIVER`, `STORAGE_DIR` | `supabase`, or `fs` with a directory for the Docker Compose on-prem install. |
 
 ## Test logins
@@ -66,7 +67,7 @@ To load the 60-claim pack into the workbench: unzip it to `data/pack/`, then run
 |---|---|
 | `officer1` … `officer5` | `starr-officer-2026` |
 
-These are pilot test accounts for synthetic data only.
+These are pilot test accounts for synthetic data only, published here because the brief asks for test logins (secret scanners will flag the line; it is a test credential). The password is set by `OFFICER_PASSWORD`; change it for any real use.
 
 ## Feature status
 

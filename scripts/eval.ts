@@ -68,7 +68,7 @@ async function inProcess(gold: GoldClaim[], index: Map<string, string>, record: 
     fetchFile: async () => { throw new Error('eval uses uploads') },
     reader: () => ({ primary: record ? geminiReader() : offlineReader, fallback: null }),
     llm: () => (record ? geminiText() : offlineLLM),
-    core: () => coreClient({ transport: fixtureCore(record), store: memoryStore() }),
+    core: () => coreClient({ transport: fixtureCore(record), store: memoryStore(), username: process.env.CORE_USERNAME || 'offline', password: process.env.CORE_PASSWORD || 'offline' }),
     cache, today: () => '2026-12-21', sleep: ms => new Promise(r => setTimeout(r, ms)),
     backoffMs: [1000, 2000, 4000], deferMs: [0, 0, 0],
   })
