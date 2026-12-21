@@ -35,6 +35,10 @@ npm test                        # 260+ tests, no network or keys needed
 npm run eval                    # gold-set evals, offline and reproducible (see Evals)
 ```
 
+**On-prem (Docker Compose).** Run `cp .env.example .env`, fill in `GEMINI_API_KEY`, `SESSION_SECRET`, `OFFICER_PASSWORD` and `EVAL_HOOK_ENABLED`, then run `docker compose up -d --build`. The app is at http://localhost:3000, and documents and the database stay on local volumes.
+
+To re-run claims from a step after a rules change: `npx tsx --env-file=.env.local scripts/reprocess.ts --from reason CLM001 CLM002`.
+
 To load the 60-claim pack into the workbench: unzip it to `data/pack/`, then run `npx tsx --env-file=.env.local scripts/seed-pack.ts`.
 
 ## Environment
@@ -54,7 +58,7 @@ To load the 60-claim pack into the workbench: unzip it to `data/pack/`, then run
 | `USD_INR` | Exchange rate for cost reporting. Default 85. |
 | `FALLBACK_PROVIDER`, `FALLBACK_MODEL`, `OPENAI_API_KEY` | Optional OpenAI reader, used only if Gemini stays rate-limited. Hindi pages are never accepted from it. |
 | `DUPLICATE_POOL_INCLUDES_SEED` | Whether the seeded 60-claim pack counts as earlier claims for `duplicate_bill`. Default `false`. |
-| `STORAGE_DRIVER` | `supabase`, or `s3` for the Docker Compose on-prem install. |
+| `STORAGE_DRIVER`, `STORAGE_DIR` | `supabase`, or `fs` with a directory for the Docker Compose on-prem install. |
 
 ## Test logins
 
@@ -77,7 +81,9 @@ These are pilot test accounts for synthetic data only.
 | M7 | Change request: new claim type, new co-pay rule | Pending (unlocks 23 Dec, 10:00 IST) | Will ship as `lib/rules/v2.json`, see CHANGELOG |
 | G1 | Reproducible evals: field F1, payable error, decision accuracy, ₹ per claim, latency per step | Done | `npm run eval`, [evals/](evals/README.md) |
 | G2 | Audit trail of every automated and human decision | Done | `audit_events`, `/audit`, per-claim trail |
-| Bonus | Docker Compose on-prem, officer chat on one claim, handwritten Hindi | Planned | |
+| Bonus | Docker Compose install for on-prem | Done | `docker compose up -d --build` (Postgres 16 + app, files on a local volume, migrations on start) |
+| Bonus | Officer chat grounded on one claim's documents | Done | "Ask about this claim" on the claim view; answers cite pages and are audited |
+| Bonus | Handwritten Hindi documents | Reader supports it (Gemini only, never the fallback) | No Hindi pages in the pack to measure on |
 
 **Test hook** (enabled by `EVAL_HOOK_ENABLED=true`):
 - `POST /api/eval/claims` takes `{claim_id, policy_number, files, network}` and returns `{status_url}`.

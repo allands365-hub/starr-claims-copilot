@@ -1,0 +1,252 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Agarwal",
+  "quote": "Lalitha Agarwal",
+  "box": [
+   187,
+   241,
+   199,
+   362
+  ]
+ },
+ "age": {
+  "value": 31,
+  "quote": "31",
+  "box": [
+   210,
+   240,
+   221,
+   260
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   210,
+   273,
+   221,
+   281
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-03",
+  "quote": "2026-10-03",
+  "box": [
+   257,
+   243,
+   267,
+   350
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-07",
+  "quote": "2026-10-07",
+  "box": [
+   280,
+   241,
+   290,
+   350
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   45,
+   48,
+   64,
+   303
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/93277",
+  "quote": "APO/2026/93277",
+  "box": [
+   139,
+   243,
+   149,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-07",
+  "quote": "2026-10-07",
+  "box": [
+   163,
+   242,
+   173,
+   349
+  ]
+ },
+ "printedTotal": {
+  "value": 46350,
+  "quote": "46,350.00",
+  "box": [
+   538,
+   777,
+   552,
+   887
+  ]
+ },
+ "roomType": {
+  "value": "ICU",
+  "quote": "ICU",
+  "box": [
+   303,
+   242,
+   314,
+   273
+  ]
+ },
+ "roomRate": {
+  "value": 7000,
+  "quote": "7,000",
+  "box": [
+   303,
+   313,
+   315,
+   363
+  ]
+ },
+ "roomDays": {
+  "value": 4,
+  "quote": "4",
+  "box": [
+   303,
+   442,
+   313,
+   452
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 28000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n28,000.00",
+   "box": [
+    343,
+    56,
+    354,
+    874
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 3200,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n3,200.00",
+   "box": [
+    366,
+    56,
+    379,
+    875
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n4,800.00",
+   "box": [
+    390,
+    56,
+    403,
+    875
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 3000,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n3,000.00",
+   "box": [
+    413,
+    56,
+    426,
+    875
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4500,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n4,500.00",
+   "box": [
+    437,
+    56,
+    449,
+    875
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 1800,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n1,800.00",
+   "box": [
+    460,
+    55,
+    471,
+    876
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant\n400.00",
+   "box": [
+    483,
+    56,
+    495,
+    876
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries\n250.00",
+   "box": [
+    507,
+    56,
+    517,
+    876
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges\n400.00",
+   "box": [
+    530,
+    56,
+    542,
+    876
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -1,0 +1,239 @@
+{
+ "ref": "P3",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Prakash Menon",
+  "quote": "Prakash Menon",
+  "box": [
+   237,
+   245,
+   248,
+   381
+  ]
+ },
+ "age": {
+  "value": 24,
+  "quote": "24",
+  "box": [
+   260,
+   246,
+   273,
+   271
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   261,
+   281,
+   272,
+   298
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-16",
+  "quote": "2026-11-16",
+  "box": [
+   307,
+   246,
+   319,
+   360
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   330,
+   247,
+   342,
+   359
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   41,
+   57,
+   68,
+   381
+  ]
+ },
+ "billNumber": {
+  "value": "MED/2026/78876",
+  "quote": "MED/2026/78876",
+  "box": [
+   143,
+   245,
+   155,
+   417
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   166,
+   245,
+   178,
+   360
+  ]
+ },
+ "printedTotal": {
+  "value": 66700,
+  "quote": "66,700.00",
+  "box": [
+   538,
+   770,
+   552,
+   888
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   353,
+   247,
+   368,
+   370
+  ]
+ },
+ "roomRate": {
+  "value": 7000,
+  "quote": "7,000",
+  "box": [
+   354,
+   413,
+   368,
+   467
+  ]
+ },
+ "roomDays": {
+  "value": 5,
+  "quote": "5",
+  "box": [
+   354,
+   539,
+   367,
+   550
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 35000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n35,000.00",
+   "box": [
+    399,
+    57,
+    414,
+    866
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n4,000.00",
+   "box": [
+    422,
+    57,
+    439,
+    856
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n6,000.00",
+   "box": [
+    445,
+    57,
+    461,
+    856
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 11400,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n11,400.00",
+   "box": [
+    468,
+    57,
+    485,
+    866
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 5800,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n5,800.00",
+   "box": [
+    492,
+    56,
+    508,
+    855
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3500,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n3,500.00",
+   "box": [
+    514,
+    57,
+    530,
+    855
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges\n400.00",
+   "box": [
+    538,
+    57,
+    553,
+    836
+   ]
+  },
+  {
+   "description": "Telephone charges",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Telephone charges\n600.00",
+   "box": [
+    561,
+    56,
+    576,
+    837
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

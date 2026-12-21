@@ -254,6 +254,14 @@ describe('duplicate pool and seeded pack claims', () => {
     expect((await getRun(hidden))?.result?.fraud_flags).toEqual([])
   })
 
+  it('pack claims are still checked against earlier pack claims (pack CLM004/CLM032 share a bill)', async () => {
+    const first = await newRun('CLM704', 'seed')
+    await advanceLoop(first)
+    const second = await newRun('CLM732', 'seed')
+    await advanceLoop(second)
+    expect((await getRun(second))?.result?.fraud_flags).toEqual(['duplicate_bill'])
+  })
+
   it('with DUPLICATE_POOL_INCLUDES_SEED=true it does', async () => {
     process.env.DUPLICATE_POOL_INCLUDES_SEED = 'true'
     try {

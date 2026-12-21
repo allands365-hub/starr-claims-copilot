@@ -1,0 +1,109 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Joshi",
+  "quote": "Naveen Joshi",
+  "box": [
+   123,
+   305,
+   137,
+   417
+  ]
+ },
+ "age": {
+  "value": 64,
+  "quote": "64",
+  "box": [
+   146,
+   305,
+   160,
+   329
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   170,
+   305,
+   180,
+   320
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-12",
+  "quote": "2026-10-12",
+  "box": [
+   215,
+   305,
+   227,
+   401
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-13",
+  "quote": "2026-10-13",
+  "box": [
+   238,
+   305,
+   250,
+   401
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   261,
+   305,
+   275,
+   451
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   51,
+   56,
+   73,
+   314
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

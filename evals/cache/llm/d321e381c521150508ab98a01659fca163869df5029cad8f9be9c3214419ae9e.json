@@ -1,0 +1,109 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Ramesh Joshi",
+  "quote": "Ramesh Joshi",
+  "box": [
+   148,
+   344,
+   160,
+   461
+  ]
+ },
+ "age": {
+  "value": 47,
+  "quote": "47",
+  "box": [
+   174,
+   346,
+   189,
+   368
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   201,
+   345,
+   212,
+   359
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-18",
+  "quote": "2026-11-18",
+  "box": [
+   254,
+   346,
+   266,
+   439
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-19",
+  "quote": "2026-11-19",
+  "box": [
+   280,
+   346,
+   292,
+   439
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   306,
+   344,
+   320,
+   469
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   90,
+   100,
+   109,
+   331
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

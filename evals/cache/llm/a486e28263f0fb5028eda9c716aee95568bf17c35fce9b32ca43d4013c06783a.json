@@ -1,0 +1,109 @@
+{
+ "ref": "P5",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Menon",
+  "quote": "Naveen Menon",
+  "box": [
+   118,
+   303,
+   130,
+   442
+  ]
+ },
+ "age": {
+  "value": 43,
+  "quote": "43",
+  "box": [
+   141,
+   304,
+   156,
+   326
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   164,
+   303,
+   176,
+   319
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-07",
+  "quote": "2026-11-07",
+  "box": [
+   210,
+   304,
+   222,
+   412
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-11",
+  "quote": "2026-11-11",
+  "box": [
+   232,
+   304,
+   245,
+   412
+  ]
+ },
+ "diagnosis": {
+  "value": "Fracture of radius",
+  "quote": "Fracture of radius",
+  "box": [
+   255,
+   304,
+   267,
+   461
+  ]
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   50,
+   49,
+   73,
+   335
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

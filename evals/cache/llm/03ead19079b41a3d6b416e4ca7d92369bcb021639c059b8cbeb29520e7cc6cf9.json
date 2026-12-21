@@ -1,0 +1,109 @@
+{
+ "ref": "P1",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Rao",
+  "quote": "Arvind Rao",
+  "box": [
+   148,
+   344,
+   161,
+   442
+  ]
+ },
+ "age": {
+  "value": 63,
+  "quote": "63",
+  "box": [
+   169,
+   345,
+   183,
+   368
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   190,
+   346,
+   201,
+   360
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-19",
+  "quote": "2026-11-19",
+  "box": [
+   230,
+   345,
+   243,
+   440
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-20",
+  "quote": "2026-11-20",
+  "box": [
+   252,
+   345,
+   265,
+   440
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   272,
+   343,
+   286,
+   484
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   77,
+   128,
+   97,
+   367
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

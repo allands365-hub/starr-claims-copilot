@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+data
+evals/gold/claims
+evals/cache
+evals/results
+.superpowers
+.playwright-mcp
+*.tmp.*
+coverage

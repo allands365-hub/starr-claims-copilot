@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import { connection } from 'next/server'
 import { db } from '@/lib/db'
 import { turnaround, type MetricsRun } from '@/lib/metrics'
 import { decisionLabel, inr } from '@/lib/format'
@@ -13,6 +14,7 @@ const dur = (s: number | null) => {
 }
 
 async function Metrics() {
+  await connection() // live numbers on every request, never a build-time snapshot
   const sql = db()
   const rows = await sql`
     select r.received_at, r.ready_at, r.decided_at, r.pushed_at, r.result->>'decision' as decision,

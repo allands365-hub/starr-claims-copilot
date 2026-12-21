@@ -1,0 +1,109 @@
+{
+ "ref": "P5",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Menon",
+  "quote": "Anita Menon",
+  "box": [
+   112,
+   320,
+   124,
+   442
+  ]
+ },
+ "age": {
+  "value": 37,
+  "quote": "37",
+  "box": [
+   135,
+   320,
+   148,
+   342
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   158,
+   320,
+   171,
+   331
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-07",
+  "quote": "2026-11-07",
+  "box": [
+   204,
+   320,
+   217,
+   432
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-11",
+  "quote": "2026-11-11",
+  "box": [
+   227,
+   320,
+   240,
+   430
+  ]
+ },
+ "diagnosis": {
+  "value": "Pneumonia",
+  "quote": "Pneumonia",
+  "box": [
+   250,
+   320,
+   263,
+   421
+  ]
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   38,
+   77,
+   60,
+   376
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

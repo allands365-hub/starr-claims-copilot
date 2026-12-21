@@ -111,6 +111,14 @@ describe('nameMatch', () => {
     expect(nameMatch('Geeta R. Menon', 'Geeta Menon')).toBeGreaterThanOrEqual(0.8)
     expect(nameMatch('G. Menon', 'Geeta Menon')).toBeGreaterThanOrEqual(0.8)
   })
+  it('tolerates a one-letter slip in a long name part (pack CLM047: "Praksh" vs "Prakash")', () => {
+    expect(nameMatch('Praksh Agarwal', 'Prakash Agarwal')).toBeGreaterThanOrEqual(0.8)
+    expect(nameMatch('Geeta Menon', 'Geetha Menon')).toBeGreaterThanOrEqual(0.8)
+  })
+  it('but not in short name parts, or two slips', () => {
+    expect(nameMatch('Ravi Rao', 'Ravi Roy')).toBeLessThan(0.8)
+    expect(nameMatch('Prakash Agarwal', 'Prakash Aggarwaal')).toBeLessThan(0.8)
+  })
   it('separates different people', () => {
     expect(nameMatch('Geeta Sharma', 'Geeta Menon')).toBeLessThan(0.8)
     expect(nameMatch('Rakesh Sharma', 'Geeta Menon')).toBeLessThan(0.8)

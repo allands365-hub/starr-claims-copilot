@@ -1,0 +1,252 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Kulkarni",
+  "quote": "Arvind Kulkarni",
+  "box": [
+   183,
+   244,
+   196,
+   386
+  ]
+ },
+ "age": {
+  "value": 71,
+  "quote": "71",
+  "box": [
+   213,
+   244,
+   227,
+   261
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   213,
+   281,
+   226,
+   296
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-02",
+  "quote": "2026-11-02",
+  "box": [
+   274,
+   244,
+   287,
+   345
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-07",
+  "quote": "2026-11-07",
+  "box": [
+   305,
+   244,
+   318,
+   345
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   39,
+   47,
+   62,
+   391
+  ]
+ },
+ "billNumber": {
+  "value": "MED/2026/38067",
+  "quote": "MED/2026/38067",
+  "box": [
+   122,
+   243,
+   136,
+   407
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-07",
+  "quote": "2026-11-07",
+  "box": [
+   153,
+   244,
+   165,
+   345
+  ]
+ },
+ "printedTotal": {
+  "value": 46600,
+  "quote": "46,600.00",
+  "box": [
+   540,
+   745,
+   554,
+   868
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   335,
+   244,
+   350,
+   349
+  ]
+ },
+ "roomRate": {
+  "value": 3500,
+  "quote": "3,500",
+  "box": [
+   336,
+   395,
+   350,
+   447
+  ]
+ },
+ "roomDays": {
+  "value": 5,
+  "quote": "5",
+  "box": [
+   336,
+   509,
+   349,
+   519
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 17500,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\t17,500.00",
+   "box": [
+    396,
+    49,
+    409,
+    868
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\t4,000.00",
+   "box": [
+    426,
+    47,
+    440,
+    869
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\t6,000.00",
+   "box": [
+    456,
+    47,
+    470,
+    869
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 11200,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\t11,200.00",
+   "box": [
+    487,
+    48,
+    500,
+    869
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4600,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\t4,600.00",
+   "box": [
+    517,
+    48,
+    530,
+    869
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 2200,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\t2,200.00",
+   "box": [
+    548,
+    48,
+    560,
+    868
+   ]
+  },
+  {
+   "description": "Gloves",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Gloves\t250.00",
+   "box": [
+    577,
+    49,
+    591,
+    868
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant\t250.00",
+   "box": [
+    608,
+    48,
+    622,
+    867
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges\t600.00",
+   "box": [
+    638,
+    49,
+    652,
+    868
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

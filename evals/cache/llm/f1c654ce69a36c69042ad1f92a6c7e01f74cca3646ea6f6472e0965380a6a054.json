@@ -1,0 +1,291 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Venkat Menon",
+  "quote": "Venkat Menon",
+  "box": [
+   190,
+   244,
+   204,
+   381
+  ]
+ },
+ "age": {
+  "value": 46,
+  "quote": "46",
+  "box": [
+   220,
+   245,
+   233,
+   269
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   220,
+   290,
+   233,
+   307
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-04",
+  "quote": "2026-10-04",
+  "box": [
+   249,
+   244,
+   263,
+   350
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-10",
+  "quote": "2026-10-10",
+  "box": [
+   278,
+   245,
+   292,
+   350
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   42,
+   49,
+   69,
+   604
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/68990",
+  "quote": "SUN/2026/68990",
+  "box": [
+   131,
+   245,
+   146,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-10",
+  "quote": "2026-10-10",
+  "box": [
+   160,
+   244,
+   175,
+   349
+  ]
+ },
+ "printedTotal": {
+  "value": 108900,
+  "quote": "108,900.00",
+  "box": [
+   606,
+   755,
+   623,
+   893
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   308,
+   243,
+   324,
+   349
+  ]
+ },
+ "roomRate": {
+  "value": 4200,
+  "quote": "4,200",
+  "box": [
+   307,
+   396,
+   323,
+   447
+  ]
+ },
+ "roomDays": {
+  "value": 6,
+  "quote": "6",
+  "box": [
+   308,
+   508,
+   320,
+   519
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 25200,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n25,200.00",
+   "box": [
+    337,
+    52,
+    355,
+    871
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n4,800.00",
+   "box": [
+    366,
+    52,
+    384,
+    860
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 7200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n7,200.00",
+   "box": [
+    395,
+    52,
+    413,
+    859
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 25000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\n25,000.00",
+   "box": [
+    424,
+    52,
+    442,
+    871
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 9000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\n9,000.00",
+   "box": [
+    453,
+    52,
+    471,
+    859
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 18000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\n18,000.00",
+   "box": [
+    483,
+    52,
+    500,
+    872
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 10200,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n10,200.00",
+   "box": [
+    512,
+    53,
+    529,
+    870
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 5000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n5,000.00",
+   "box": [
+    541,
+    52,
+    558,
+    860
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3600,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n3,600.00",
+   "box": [
+    570,
+    52,
+    587,
+    859
+   ]
+  },
+  {
+   "description": "Admission kit",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Admission kit\n400.00",
+   "box": [
+    599,
+    52,
+    614,
+    836
+   ]
+  },
+  {
+   "description": "Documentation charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Documentation charges\n250.00",
+   "box": [
+    627,
+    52,
+    644,
+    836
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges\n250.00",
+   "box": [
+    656,
+    52,
+    674,
+    836
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

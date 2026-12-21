@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Venkat Iyer",
+  "quote": "Venkat Iyer",
+  "box": [
+   193,
+   375,
+   212,
+   477
+  ]
+ },
+ "age": {
+  "value": 54,
+  "quote": "54",
+  "box": [
+   226,
+   373,
+   243,
+   396
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   261,
+   373,
+   273,
+   389
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-03",
+  "quote": "2026-11-03",
+  "box": [
+   329,
+   371,
+   345,
+   475
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-07",
+  "quote": "2026-11-07",
+  "box": [
+   363,
+   372,
+   379,
+   477
+  ]
+ },
+ "diagnosis": {
+  "value": "Kidney stones",
+  "quote": "Kidney stones (N20.0)",
+  "box": [
+   396,
+   370,
+   417,
+   563
+  ]
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   79,
+   137,
+   107,
+   422
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

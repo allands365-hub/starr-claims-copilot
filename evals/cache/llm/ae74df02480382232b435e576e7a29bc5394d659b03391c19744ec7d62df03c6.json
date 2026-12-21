@@ -1,0 +1,109 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Rekha Kulkarni",
+  "quote": "Rekha Kulkarni",
+  "box": [
+   159,
+   308,
+   169,
+   417
+  ]
+ },
+ "age": {
+  "value": 62,
+  "quote": "62",
+  "box": [
+   183,
+   308,
+   195,
+   328
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   207,
+   308,
+   218,
+   316
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-23",
+  "quote": "2026-11-23",
+  "box": [
+   247,
+   308,
+   258,
+   396
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-24",
+  "quote": "2026-11-24",
+  "box": [
+   267,
+   307,
+   278,
+   397
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   287,
+   307,
+   299,
+   436
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   101,
+   79,
+   122,
+   306
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

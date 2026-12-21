@@ -1,0 +1,252 @@
+{
+ "ref": "P3",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Menon",
+  "quote": "Anita Menon",
+  "box": [
+   178,
+   273,
+   191,
+   401
+  ]
+ },
+ "age": {
+  "value": 37,
+  "quote": "37",
+  "box": [
+   202,
+   273,
+   215,
+   296
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   203,
+   313,
+   215,
+   324
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-07",
+  "quote": "2026-11-07",
+  "box": [
+   246,
+   273,
+   259,
+   390
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-11",
+  "quote": "2026-11-11",
+  "box": [
+   268,
+   273,
+   281,
+   390
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Medipoint Hospital",
+  "quote": "Medipoint Hospital",
+  "box": [
+   42,
+   73,
+   67,
+   405
+  ]
+ },
+ "billNumber": {
+  "value": "MED/2026/57892",
+  "quote": "MED/2026/57892",
+  "box": [
+   112,
+   274,
+   125,
+   461
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-11",
+  "quote": "2026-11-11",
+  "box": [
+   134,
+   273,
+   147,
+   390
+  ]
+ },
+ "printedTotal": {
+  "value": 72900,
+  "quote": "72,900.00",
+  "box": [
+   538,
+   772,
+   554,
+   887
+  ]
+ },
+ "roomType": {
+  "value": "ICU",
+  "quote": "ICU",
+  "box": [
+   290,
+   273,
+   303,
+   313
+  ]
+ },
+ "roomRate": {
+  "value": 12000,
+  "quote": "12,000",
+  "box": [
+   290,
+   349,
+   305,
+   421
+  ]
+ },
+ "roomDays": {
+  "value": 4,
+  "quote": "4",
+  "box": [
+   290,
+   483,
+   303,
+   495
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 48000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n48,000.00",
+   "box": [
+    308,
+    67,
+    330,
+    888
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 3200,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n3,200.00",
+   "box": [
+    334,
+    66,
+    355,
+    874
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n4,800.00",
+   "box": [
+    359,
+    66,
+    381,
+    876
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 4900,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n4,900.00",
+   "box": [
+    384,
+    66,
+    406,
+    875
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4500,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n4,500.00",
+   "box": [
+    409,
+    66,
+    431,
+    875
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4700,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n4,700.00",
+   "box": [
+    435,
+    66,
+    456,
+    875
+   ]
+  },
+  {
+   "description": "Documentation charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Documentation charges\n1,200.00",
+   "box": [
+    460,
+    66,
+    481,
+    875
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant\n1,200.00",
+   "box": [
+    485,
+    66,
+    507,
+    875
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges\n400.00",
+   "box": [
+    510,
+    66,
+    529,
+    853
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

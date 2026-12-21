@@ -1,0 +1,39 @@
+# On-prem install: everything stays inside the insurer's network except the document reader
+# (point GEMINI_* at Vertex AI asia-south1, or a self-hosted model, for production).
+#   cp .env.example .env   # set GEMINI_API_KEY, SESSION_SECRET, OFFICER_PASSWORD, CRON_SECRET
+#   docker compose up -d --build   →  http://localhost:3000
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: starr
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-starr-local}
+      POSTGRES_DB: starr
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starr -d starr"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://starr:${POSTGRES_PASSWORD:-starr-local}@db:5432/starr
+      STORAGE_DRIVER: fs
+      STORAGE_DIR: /data/claims
+      CORE_URL: ${CORE_URL:-https://d1zpa9eaxy19y4.cloudfront.net/core}
+    volumes:
+      - claims:/data/claims
+
+volumes:
+  pgdata:
+  claims:

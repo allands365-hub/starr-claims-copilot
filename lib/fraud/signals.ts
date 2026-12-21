@@ -20,14 +20,30 @@ export const THRESHOLDS = { name: 0.8, ageYears: 1, totalRupees: 1, billBeforeAd
 const HONORIFICS = new Set(['mr', 'mrs', 'ms', 'miss', 'smt', 'shri', 'sri', 'dr', 'master', 'kumari', 'km', 'late'])
 const tokens = (s: string) => s.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(t => t && !HONORIFICS.has(t))
 
-// Share of the shorter name's tokens found in the longer one; an initial matches a token with that first letter.
+// At most one inserted, deleted or changed letter.
+function oneEditApart(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false
+  let i = 0, j = 0, edits = 0
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue }
+    if (++edits > 1) return false
+    if (a.length > b.length) i++
+    else if (b.length > a.length) j++
+    else { i++; j++ }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1
+}
+
+// Share of the shorter name's tokens found in the longer one. An initial matches a token with that first letter,
+// and a long token (5+ letters) may differ by one letter: "Praksh" is a typo, not a different person.
 export function nameMatch(a: string, b: string): number {
   const [x, y] = [tokens(a), tokens(b)].sort((p, q) => p.length - q.length)
   if (!x.length) return 0
   const pool = [...y]
   let hit = 0
   for (const t of x) {
-    const i = pool.findIndex(u => u === t || (t.length === 1 && u.startsWith(t)) || (u.length === 1 && t.startsWith(u)))
+    const i = pool.findIndex(u => u === t || (t.length === 1 && u.startsWith(t)) || (u.length === 1 && t.startsWith(u))
+      || (t.length >= 5 && u.length >= 5 && oneEditApart(t, u)))
     if (i >= 0) { hit++; pool.splice(i, 1) }
   }
   return hit / x.length

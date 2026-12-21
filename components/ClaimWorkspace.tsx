@@ -5,6 +5,7 @@ import type { Source } from '@/lib/types'
 import { decisionLabel, flagLabel, inr, missingLabel, when } from '@/lib/format'
 import { PageViewer } from './PageViewer'
 import { DecisionPanel } from './DecisionPanel'
+import { ClaimChat } from './ClaimChat'
 
 const FIELD_LABELS: [keyof NonNullable<ClaimView['fields']>, string][] = [
   ['patient_name', 'Patient'], ['age', 'Age'], ['admission_date', 'Admitted'], ['discharge_date', 'Discharged'],
@@ -160,6 +161,13 @@ export function ClaimWorkspace({ view, clauses }: { view: ClaimView; clauses: Re
         )}
 
         <DecisionPanel view={view} />
+
+        {run.status === 'ready' && (
+          <ClaimChat runId={run.runId} onCite={setFocus} pageName={(fileId, page) => {
+            const p = view.pages.find(x => x.fileId === fileId && x.page === page)
+            return p ? `${PAGE_TYPE[p.pageType ?? ''] ?? 'Page'}, ${p.fileName}` : 'Page'
+          }} />
+        )}
 
         <details className="rounded-lg border border-rule bg-surface">
           <summary className="cursor-pointer px-5 py-3 font-semibold">Audit trail ({view.audit.length} events)</summary>
