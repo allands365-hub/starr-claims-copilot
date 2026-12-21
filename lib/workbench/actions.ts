@@ -14,6 +14,8 @@ export const actionSchema = z.discriminatedUnion('kind', [
     decision: z.enum(DECISIONS),
     payable: z.number().int().min(0),
     reason: z.string().trim().min(10, 'Give a reason of at least 10 characters'),
+  }).refine(a => (a.decision === 'reject' ? a.payable === 0 : a.decision === 'query' || a.payable > 0), {
+    message: 'A reject pays nothing, and an approve or partial pays something',
   }),
 ])
 export type Action = z.infer<typeof actionSchema>

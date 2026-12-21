@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { checkLogin, cookieOptions, ensureOfficers, safeNext, SESSION_COOKIE, signSession } from '@/lib/auth'
+import { checkLogin, cookieOptionsFor, ensureOfficers, safeNext, SESSION_COOKIE, signSession } from '@/lib/auth'
 import { audit } from '@/lib/audit'
 
 export async function POST(req: Request) {
@@ -15,6 +15,6 @@ export async function POST(req: Request) {
   }
   await audit({ actor: session.officerId, claimId: null, runId: null, event: 'officer.signed_in' })
   const res = NextResponse.redirect(new URL(safeNext(next, req.url), req.url), 303)
-  res.cookies.set(SESSION_COOKIE, await signSession(session), cookieOptions)
+  res.cookies.set(SESSION_COOKIE, await signSession(session), cookieOptionsFor(req))
   return res
 }

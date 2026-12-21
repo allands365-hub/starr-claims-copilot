@@ -47,22 +47,44 @@ export function guardedLookup(resolve: Resolver = systemResolver) {
 const pinnedAgent = new Agent({ connect: { lookup: guardedLookup() as never } })
 
 interface FetchDeps {
-  fetch?: (url: string, init: { redirect: 'error'; signal: AbortSignal }) => Promise<Response>
+  fetch?: (url: string, init: { redirect: 'manual'; signal: AbortSignal }) => Promise<Response>
   lookup?: (host: string) => Promise<{ address: string; family: number }[]>
 }
 
-export async function fetchFile(url: string, deps: FetchDeps = {}): Promise<{ bytes: Uint8Array; mime: PageMime }> {
-  const u = new URL(url)
-  if (u.protocol !== 'https:') throw new Error(`Only https URLs are accepted (${u.protocol})`)
+// A failure that retrying cannot fix (refused address, not a document, 4xx): the pipeline gives up on the file at once.
+export class PermanentFetchError extends Error {}
+
+const MAX_REDIRECTS = 3
+
+async function checkHost(u: URL, deps: FetchDeps) {
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new PermanentFetchError(`Only http(s) URLs are accepted (${u.protocol})`)
   const host = u.hostname.replace(/^\[|\]$/g, '')
   // Early, friendly refusal; the pinned agent re-checks at connect time.
   const addrs = isIP(host) ? [{ address: host, family: isIP(host) }] : await (deps.lookup ?? (h => dnsLookupAsync(h, { all: true })))(host)
-  if (!addrs.length || !addrs.every(a => isPublicAddress(a.address))) throw new Error(`Refusing to fetch from a non-public address (${host})`)
+  if (!addrs.length || !addrs.every(a => isPublicAddress(a.address))) throw new PermanentFetchError(`Refusing to fetch from a non-public address (${host})`)
+}
 
+export async function fetchFile(url: string, deps: FetchDeps = {}): Promise<{ bytes: Uint8Array; mime: PageMime }> {
   const doFetch = deps.fetch ?? ((target, init) => undiciFetch(target, { ...init, dispatcher: pinnedAgent }) as unknown as Promise<Response>)
-  const res = await doFetch(url, { redirect: 'error', signal: AbortSignal.timeout(TIMEOUT_MS) })
-  if (!res.ok) throw new Error(`Download failed: HTTP ${res.status}`)
-  if (Number(res.headers.get('content-length') ?? 0) > MAX_BYTES) throw new Error('File too large')
+  // Redirects are followed by hand so that every hop's address is checked, not just the first.
+  let target = new URL(url)
+  let res: Response
+  for (let hop = 0; ; hop++) {
+    await checkHost(target, deps)
+    res = await doFetch(target.toString(), { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) })
+    const location = res.headers.get('location')
+    if (res.status >= 300 && res.status < 400 && location) {
+      if (hop >= MAX_REDIRECTS) throw new PermanentFetchError('Too many redirects')
+      target = new URL(location, target)
+      continue
+    }
+    break
+  }
+  if (!res.ok) {
+    const msg = `Download failed: HTTP ${res.status}`
+    throw res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429 ? new PermanentFetchError(msg) : new Error(msg)
+  }
+  if (Number(res.headers.get('content-length') ?? 0) > MAX_BYTES) throw new PermanentFetchError('File too large')
 
   // Stream with a hard cap so a lying content-length can't exhaust memory.
   const chunks: Uint8Array[] = []
@@ -73,7 +95,7 @@ export async function fetchFile(url: string, deps: FetchDeps = {}): Promise<{ by
       const { done, value } = await reader.read()
       if (done) break
       size += value.length
-      if (size > MAX_BYTES) { await reader.cancel(); throw new Error('File too large') }
+      if (size > MAX_BYTES) { await reader.cancel(); throw new PermanentFetchError('File too large') }
       chunks.push(value)
     }
   }
@@ -81,6 +103,6 @@ export async function fetchFile(url: string, deps: FetchDeps = {}): Promise<{ by
   let off = 0
   for (const c of chunks) { bytes.set(c, off); off += c.length }
   const mime = sniffMime(bytes)
-  if (!mime) throw new Error('File is not a PDF or image (JPEG/PNG)')
+  if (!mime) throw new PermanentFetchError('File is not a PDF or image (JPEG/PNG)')
   return { bytes, mime }
 }

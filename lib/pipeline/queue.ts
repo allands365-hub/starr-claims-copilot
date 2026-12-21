@@ -11,7 +11,8 @@ import { ON_GIVE_UP, STEP_FNS, StepFatal, addMissing, type StepCtx } from './ste
 export { setPipelineDeps, resetPipelineDeps } from './deps'
 
 const MAX_ATTEMPTS = 4
-const LEASE_SECONDS = 90
+// Longer than any invocation can live (maxDuration 300 s), so a lease never expires under a worker that is still running.
+export const LEASE_SECONDS = 330
 export const MAX_FILES = 10
 
 export interface NewFile { url?: string; upload?: { name: string; bytes: Uint8Array; mime: string } }
@@ -94,22 +95,30 @@ export function toEvalResponse(run: RunRow): { status: RunStatus; result: EvalRe
   }
 }
 
-async function failRun(runId: string, claimId: string, error: string) {
+async function failRun(runId: string, claimId: string, error: string, step?: Step, token?: string) {
+  // A worker that lost its lease may not fail the run for the worker that now holds it.
+  if (step && token) {
+    const [mine] = await db()`select 1 from jobs where run_id = ${runId} and step = ${step} and lease_token = ${token}`
+    if (!mine) return
+  }
   await db()`update runs set status = 'failed', error = ${error} where run_id = ${runId} and status <> 'ready'`
   await db()`update jobs set done_at = now(), locked_until = null where run_id = ${runId} and done_at is null and step not in ('push','reconcile')`
   await audit({ actor: 'system', claimId, runId, event: 'run.failed', reason: error })
 }
 
-async function finishJob(runId: string, step: Step) {
-  await db()`update jobs set done_at = now(), locked_until = null, last_error = null where run_id = ${runId} and step = ${step}`
+async function finishJob(runId: string, step: Step, token?: string) {
+  const [done] = await db()`update jobs set done_at = now(), locked_until = null, last_error = null
+    where run_id = ${runId} and step = ${step} and (${token ?? null}::uuid is null or lease_token = ${token ?? null}::uuid) returning 1`
+  if (!done) return
   await db()`update runs set progress = (select count(*) from jobs where run_id = ${runId} and done_at is not null) where run_id = ${runId}`
 }
 
 // Runs the next due step of a run, if no one else holds it. "done" when nothing is left to run.
 export async function advance(runId: string): Promise<'progressed' | 'idle' | 'done'> {
   const sql = db(), d = await deps()
+  const token = randomUUID()
   const [job] = await sql`
-    update jobs set locked_until = now() + ${LEASE_SECONDS} * interval '1 second', attempts = attempts + 1, started_at = coalesce(started_at, now())
+    update jobs set locked_until = now() + ${LEASE_SECONDS} * interval '1 second', lease_token = ${token}, attempts = attempts + 1, started_at = coalesce(started_at, now())
     where (run_id, step) = (select run_id, step from jobs where run_id = ${runId} and done_at is null order by seq limit 1)
       and next_run_at <= now() and (locked_until is null or locked_until < now())
     returning step, attempts, defers`
@@ -118,7 +127,7 @@ export async function advance(runId: string): Promise<'progressed' | 'idle' | 'd
     return left === 0 ? 'done' : 'idle'
   }
   const [run] = await sql`update runs set status = case when status = 'queued' then 'processing' else status end where run_id = ${runId} returning *`
-  if (run.status === 'failed') { await finishJob(runId, job.step); return 'progressed' }
+  if (run.status === 'failed') { await finishJob(runId, job.step, token); return 'progressed' }
   const step = job.step as Step
   const ctx: StepCtx = {
     runId, claimId: run.claim_id, source: run.source, policyNumber: run.policy_number, network: run.network,
@@ -130,24 +139,24 @@ export async function advance(runId: string): Promise<'progressed' | 'idle' | 'd
     if (r.status === 'defer') {
       const wait = d.deferMs[Math.min(job.defers, d.deferMs.length - 1)]
       await sql`update jobs set defers = defers + 1, attempts = attempts - 1, locked_until = null,
-        next_run_at = now() + ${wait} * interval '1 millisecond', last_error = ${r.reason} where run_id = ${runId} and step = ${step}`
+        next_run_at = now() + ${wait} * interval '1 millisecond', last_error = ${r.reason} where run_id = ${runId} and step = ${step} and lease_token = ${token}`
     } else {
-      await finishJob(runId, step)
+      await finishJob(runId, step, token)
     }
   } catch (e) {
     const msg = (e as Error).message ?? String(e)
-    if (e instanceof StepFatal) { await failRun(runId, ctx.claimId, msg); return 'progressed' }
+    if (e instanceof StepFatal) { await failRun(runId, ctx.claimId, msg, step, token); return 'progressed' }
     if (job.attempts < MAX_ATTEMPTS) {
       const wait = d.backoffMs[Math.min(job.attempts - 1, d.backoffMs.length - 1)]
-      await sql`update jobs set locked_until = null, last_error = ${msg}, next_run_at = now() + ${wait} * interval '1 millisecond' where run_id = ${runId} and step = ${step}`
+      await sql`update jobs set locked_until = null, last_error = ${msg}, next_run_at = now() + ${wait} * interval '1 millisecond' where run_id = ${runId} and step = ${step} and lease_token = ${token}`
     } else {
       const give = ON_GIVE_UP[step]
       await audit({ actor: 'system', claimId: ctx.claimId, runId, event: `step.gave_up.${step}`, reason: msg })
-      if (give.action === 'fail') await failRun(runId, ctx.claimId, `${step}: ${msg}`)
+      if (give.action === 'fail') await failRun(runId, ctx.claimId, `${step}: ${msg}`, step, token)
       else {
         if (give.missing) await addMissing(runId, give.missing)
-        await sql`update jobs set last_error = ${msg} where run_id = ${runId} and step = ${step}`
-        await finishJob(runId, step)
+        await sql`update jobs set last_error = ${msg} where run_id = ${runId} and step = ${step} and lease_token = ${token}`
+        await finishJob(runId, step, token)
       }
     }
   }
@@ -155,7 +164,8 @@ export async function advance(runId: string): Promise<'progressed' | 'idle' | 'd
 }
 
 // Drives a run as far as it can within a time budget, waiting out short retry backoffs in-process.
-// `rechain` lets a route hand the rest to a fresh invocation (after()) instead of exceeding its duration.
+// `rechain` schedules another after() callback; it runs in the same invocation and under the same maxDuration,
+// so work past the budget (long Hindi waits) is picked up by the next status poll or the daily cron.
 export async function advanceLoop(runId: string, opts: { budgetMs?: number; rechain?: () => void } = {}): Promise<void> {
   const d = await deps()
   const deadline = Date.now() + (opts.budgetMs ?? 240_000)
@@ -164,8 +174,9 @@ export async function advanceLoop(runId: string, opts: { budgetMs?: number; rech
     if (r === 'progressed') continue
     if (r === 'done') return
     // Idle: either a step is leased by someone else, or the next step is waiting on a backoff.
+    // 'infinity' (an officer's push waiting for a decision) can't be subtracted on Postgres 16, so it is filtered out.
     const [next] = await db()`select extract(epoch from (next_run_at - now())) * 1000 as wait_ms, locked_until > now() as locked
-      from jobs where run_id = ${runId} and done_at is null order by seq limit 1`
+      from jobs where run_id = ${runId} and done_at is null and next_run_at <> 'infinity'::timestamptz order by seq limit 1`
     if (!next || next.locked) return
     const wait = Math.max(0, Number(next.wait_ms))
     if (!Number.isFinite(wait) || Date.now() + wait > deadline) return // a long wait (Hindi re-read) is resumed by the next poll or cron

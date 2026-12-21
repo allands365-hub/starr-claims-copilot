@@ -69,8 +69,11 @@ export function fraudSignals(inp: FraudInput): FraudSignal[] {
   const shas = new Set(billPages.map(p => p.pageSha))
   for (const prior of inp.priors) {
     if (prior.claimId === inp.claimId) continue
+    // A bill number alone is weak ("1001" exists at many hospitals): it needs the same hospital, or the same patient or amount.
     const sameNumber = !!f.bill_number.value && norm(prior.billNumber) === norm(f.bill_number.value)
-      && (!prior.hospital || !f.hospital.value || norm(prior.hospital) === norm(f.hospital.value))
+      && ((!!prior.hospital && !!f.hospital.value && norm(prior.hospital) === norm(f.hospital.value))
+        || (!!prior.patient && !!f.patient_name.value && nameMatch(prior.patient, f.patient_name.value) >= THRESHOLDS.name)
+        || (prior.total !== null && prior.total === f.total_billed.value))
     const sameStay = !!adm && prior.admissionDate === adm && prior.total !== null && prior.total === f.total_billed.value
       && !!prior.patient && !!f.patient_name.value && nameMatch(prior.patient, f.patient_name.value) >= THRESHOLDS.name
     const samePage = prior.pageShas.some(s => shas.has(s))

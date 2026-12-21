@@ -5,7 +5,7 @@ import { claimReadJsonSchema, READ_PROMPT } from './schema'
 
 export function geminiReader(apiKey = process.env.GEMINI_API_KEY!, model = process.env.GEMINI_MODEL || 'gemini-3.5-flash',
   thinking = process.env.GEMINI_THINKING || ''): ReaderProvider {
-  const ai = new GoogleGenAI({ apiKey })
+  const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 120_000 } }) // a hung call can't hold the step for long
   return {
     name: 'gemini', model, variant: thinking || undefined,
     async read(pages, refs) {

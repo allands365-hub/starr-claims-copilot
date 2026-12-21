@@ -61,7 +61,7 @@ export function adjudicate(inp: AdjudicateInput): Adjudication {
   for (const l of lines) {
     if (l.category !== 'room_rent' && l.category !== 'icu_room_rent') continue
     const icu = l.category === 'icu_room_rent'
-    const days = l.days ?? l.qty ?? stay
+    const days = Math.max(1, l.days || l.qty || stay) // 0 or missing falls back to the length of stay
     const limit = icu ? plan.roomRent.icu : plan.roomRent.normal
     const cap = capPerDay(limit, policy.sumInsured)
     // Show how a percentage cap was worked out, so the number can be checked against the clause.

@@ -89,7 +89,7 @@ export function mergeClaim(reads: PageRead[]): Merged {
   const bills = [...byKey.values()]
 
   // Total billed is what the lines add up to; the printed total only feeds the total_mismatch check.
-  const lineTotal = bills.reduce((s, b) => s + (b.lineSum || b.printedTotal || 0), 0)
+  const lineTotal = Math.round(bills.reduce((s, b) => s + (b.lineSum || b.printedTotal || 0), 0))
   const totalSource = bills[0]?.sources[0] ?? null
 
   const fields: ClaimFields = {

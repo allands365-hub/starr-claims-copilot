@@ -42,7 +42,7 @@ async function productionDeps(): Promise<PipelineDeps> {
 }
 
 export async function deps(): Promise<PipelineDeps> {
-  current ??= await productionDeps().catch(() => ({}) as PipelineDeps)
+  current ??= await productionDeps() // a failed import throws and is retried on the next call, never cached
   return { ...current, ...overrides }
 }
 

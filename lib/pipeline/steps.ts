@@ -17,6 +17,7 @@ import { CoreError, requestIdFor } from '@/lib/core/client'
 import type { Adjudication, CategorisedLine, ClaimFields, DiagnosisMap, EvalResult, FraudSignal, LineItem,
   PageRead, PolicyRecord, RunSource, Step } from '@/lib/types'
 import { deps } from './deps'
+import { PermanentFetchError } from './fetchFile'
 
 export interface StepCtx {
   runId: string; claimId: string; source: RunSource; policyNumber: string; network: boolean
@@ -66,6 +67,7 @@ async function fetchStep(ctx: StepCtx): Promise<StepResult> {
   const d = await deps()
   const files = await db()`select file_id, name, url, storage_path from files where run_id = ${ctx.runId} order by name`
   const errors: string[] = []
+  let transient = 0
   for (const f of files) {
     if (f.storage_path) continue
     try {
@@ -74,13 +76,15 @@ async function fetchStep(ctx: StepCtx): Promise<StepResult> {
       await d.storage.put(path, bytes, mime)
       await db()`update files set storage_path = ${path}, mime = ${mime}, error = null where file_id = ${f.file_id}`
     } catch (e) {
+      if (!(e instanceof PermanentFetchError)) transient++
       errors.push(`${f.name}: ${(e as Error).message}`)
       await db()`update files set error = ${(e as Error).message} where file_id = ${f.file_id}`
     }
   }
   const [{ ok }] = await db()`select count(*)::int as ok from files where run_id = ${ctx.runId} and storage_path is not null`
   // Storage and networks fail transiently: retry the step (stored files are skipped) before giving up on a file.
-  if (errors.length && !ctx.lastAttempt) throw new Error(`Some files failed: ${errors.join('; ')}`)
+  // Only transient failures are worth retrying (permanent ones, like a 404 or a non-document, never improve).
+  if (transient && !ctx.lastAttempt) throw new Error(`Some files failed: ${errors.join('; ')}`)
   if (ok === 0) throw new StepFatal(`No file could be downloaded: ${errors.join('; ')}`)
   if (errors.length) await addMissing(ctx.runId, 'unreadable')
   return { status: 'done' }

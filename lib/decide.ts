@@ -5,7 +5,7 @@ import type { RulesConfig } from '@/lib/rules/config'
 
 // Named rules for when a claim with deductions still counts as "approve"; the rules config picks one.
 const onlyNonPayables = (a: Adjudication) =>
-  a.adjustments.length === 0 && a.lines.every(l => l.payable === l.billed || l.clauseIds.every(id => id === '5.1'))
+  a.adjustments.length === 0 && a.lines.every(l => l.payable >= Math.round(l.billed) || (l.clauseIds.length > 0 && l.clauseIds.every(id => id === '5.1')))
 
 export const APPROVE_PREDICATES: Record<string, (a: Adjudication, cfg: RulesConfig) => boolean> = {
   // Paid in full apart from items the policy never pays for (5.1). Caps, sub-limits and co-pay make it partial.

@@ -56,4 +56,8 @@ export function safeNext(next: string, requestUrl: string): string {
   } catch { return '/queue' }
 }
 
-export const cookieOptions = { httpOnly: true, secure: true, sameSite: 'lax' as const, path: '/', maxAge: TTL_SECONDS }
+// Secure cookies only over https (behind a TLS proxy too); an on-prem install reached over plain http still works.
+export function cookieOptionsFor(req: Request) {
+  const https = new URL(req.url).protocol === 'https:' || req.headers.get('x-forwarded-proto') === 'https'
+  return { httpOnly: true, secure: https, sameSite: 'lax' as const, path: '/', maxAge: TTL_SECONDS }
+}

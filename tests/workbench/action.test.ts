@@ -69,7 +69,10 @@ describe('officer actions', () => {
   })
 
   it('the action schema accepts every decision the brief defines', () => {
-    for (const decision of DECISIONS) expect(actionSchema.safeParse({ kind: 'override', decision, payable: 0, reason: 'a valid reason here' }).success, decision).toBe(true)
+    for (const decision of DECISIONS) {
+      const payable = decision === 'reject' ? 0 : 500 // a reject pays nothing; the others pay something
+      expect(actionSchema.safeParse({ kind: 'override', decision, payable, reason: 'a valid reason here' }).success, decision).toBe(true)
+    }
   })
 })
 

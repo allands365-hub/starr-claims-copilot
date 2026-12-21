@@ -24,8 +24,9 @@ describe('isPublicAddress', () => {
 })
 
 describe('fetchFile', () => {
-  it('rejects plain http', async () => {
-    await expect(fetchFile('http://example.com/a.pdf', { fetch: okFetch(PDF), lookup: publicDns })).rejects.toThrow(/https/)
+  it('rejects schemes other than http(s)', async () => {
+    await expect(fetchFile('file:///etc/passwd', { fetch: okFetch(PDF), lookup: publicDns })).rejects.toThrow(/http/)
+    await expect(fetchFile('ftp://example.com/a.pdf', { fetch: okFetch(PDF), lookup: publicDns })).rejects.toThrow(/http/)
   })
   it('rejects a host that resolves to a private address', async () => {
     await expect(fetchFile('https://127.0.0.1/x', { fetch: okFetch(PDF), lookup: async () => [{ address: '127.0.0.1', family: 4 }] })).rejects.toThrow(/address/)

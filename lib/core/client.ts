@@ -103,7 +103,8 @@ export function coreClient(deps: CoreDeps) {
       try {
         return await call(op, { SessionToken: s.token, ...body })
       } catch (e) {
-        if (e instanceof CoreError && e.fault === 'SESSION_EXPIRED' && tries === 0) {
+        // Another instance may re-login under us, so allow two fresh sessions before giving up.
+        if (e instanceof CoreError && e.fault === 'SESSION_EXPIRED' && tries < 2) {
           await store.set(null)
           continue
         }

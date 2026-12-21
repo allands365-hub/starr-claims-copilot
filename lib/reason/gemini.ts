@@ -3,7 +3,7 @@ import { GoogleGenAI } from '@google/genai'
 import type { TextLLM } from './categorise'
 
 export function geminiText(apiKey = process.env.GEMINI_API_KEY!, model = process.env.GEMINI_MODEL || 'gemini-3.5-flash'): TextLLM {
-  const ai = new GoogleGenAI({ apiKey })
+  const ai = new GoogleGenAI({ apiKey, httpOptions: { timeout: 60_000 } })
   return {
     name: 'gemini', model,
     async json(prompt, schema) {
