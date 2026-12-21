@@ -1,0 +1,282 @@
+{
+ "CLM002": {
+  "usd": 0.041625,
+  "stepMs": {
+   "fetch": 9,
+   "read": 17072,
+   "policy": 5832,
+   "reason": 7,
+   "adjudicate": 19,
+   "fraud": 6,
+   "finalize": 7,
+   "push": 3,
+   "reconcile": 2
+  }
+ },
+ "CLM004": {
+  "usd": 0.025788,
+  "stepMs": {
+   "fetch": 4,
+   "read": 11726,
+   "policy": 10635,
+   "reason": 5,
+   "adjudicate": 4,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 1
+  }
+ },
+ "CLM005": {
+  "usd": 0.026892,
+  "stepMs": {
+   "reason": 5,
+   "adjudicate": 5,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 1,
+   "fetch": 5,
+   "read": 11366,
+   "policy": 5166
+  }
+ },
+ "CLM006": {
+  "usd": 0.037167,
+  "stepMs": {
+   "reason": 5,
+   "adjudicate": 4,
+   "fraud": 4,
+   "finalize": 6,
+   "fetch": 3,
+   "read": 15636,
+   "push": 1,
+   "policy": 10110,
+   "reconcile": 2
+  }
+ },
+ "CLM007": {
+  "usd": 0.05088,
+  "stepMs": {
+   "fetch": 3,
+   "read": 21339,
+   "policy": 5100,
+   "reason": 6,
+   "adjudicate": 6,
+   "fraud": 6,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM009": {
+  "usd": 0.031857,
+  "stepMs": {
+   "read": 13086,
+   "policy": 8370,
+   "adjudicate": 5,
+   "fetch": 3,
+   "reason": 4,
+   "fraud": 4,
+   "finalize": 5,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM010": {
+  "usd": 0.027648,
+  "stepMs": {
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2,
+   "fetch": 4,
+   "read": 12521,
+   "policy": 4982,
+   "reason": 6,
+   "adjudicate": 7,
+   "fraud": 6
+  }
+ },
+ "CLM011": {
+  "usd": 0.042927,
+  "stepMs": {
+   "fetch": 3,
+   "read": 12417,
+   "policy": 11659,
+   "reason": 6,
+   "adjudicate": 4,
+   "fraud": 3,
+   "finalize": 5,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM012": {
+  "usd": 0.042183,
+  "stepMs": {
+   "fetch": 2,
+   "read": 17833,
+   "policy": 16074,
+   "reason": 5,
+   "adjudicate": 4,
+   "fraud": 4,
+   "finalize": 5,
+   "push": 1,
+   "reconcile": 2
+  }
+ },
+ "CLM013": {
+  "usd": 0.040971,
+  "stepMs": {
+   "push": 1,
+   "reconcile": 1,
+   "fetch": 2,
+   "read": 16570,
+   "policy": 5076,
+   "reason": 4,
+   "adjudicate": 4,
+   "fraud": 4,
+   "finalize": 5
+  }
+ },
+ "CLM014": {
+  "usd": 0.025614,
+  "stepMs": {
+   "fetch": 3,
+   "read": 10202,
+   "policy": 8560,
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 5,
+   "finalize": 6,
+   "push": 1,
+   "reconcile": 2
+  }
+ },
+ "CLM015": {
+  "usd": 0.039963,
+  "stepMs": {
+   "fraud": 4,
+   "fetch": 3,
+   "finalize": 6,
+   "read": 15984,
+   "policy": 8045,
+   "push": 1,
+   "reason": 5,
+   "adjudicate": 5,
+   "reconcile": 1
+  }
+ },
+ "CLM016": {
+  "usd": 0.035634,
+  "stepMs": {
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 5,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2,
+   "fetch": 3,
+   "read": 14535,
+   "policy": 9761
+  }
+ },
+ "CLM017": {
+  "usd": 0.038427,
+  "stepMs": {
+   "policy": 7978,
+   "reason": 4,
+   "adjudicate": 4,
+   "fraud": 4,
+   "push": 1,
+   "reconcile": 2,
+   "fetch": 3,
+   "read": 15437,
+   "finalize": 5
+  }
+ },
+ "CLM018": {
+  "usd": 0.028035,
+  "stepMs": {
+   "fetch": 3,
+   "read": 11830,
+   "policy": 10857,
+   "reason": 4,
+   "adjudicate": 4,
+   "fraud": 3,
+   "finalize": 5,
+   "push": 1,
+   "reconcile": 2
+  }
+ },
+ "CLM019": {
+  "usd": 0.055044,
+  "stepMs": {
+   "fetch": 2,
+   "read": 22861,
+   "policy": 6606,
+   "reason": 4,
+   "adjudicate": 5,
+   "fraud": 4,
+   "finalize": 5,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM020": {
+  "usd": 0.032067,
+  "stepMs": {
+   "adjudicate": 4,
+   "fraud": 3,
+   "finalize": 5,
+   "push": 2,
+   "reconcile": 1,
+   "fetch": 3,
+   "read": 13307,
+   "policy": 6542,
+   "reason": 4
+  }
+ },
+ "CLM001": {
+  "usd": 0.029898,
+  "stepMs": {
+   "fetch": 9,
+   "read": 12183,
+   "policy": 10551,
+   "reason": 7,
+   "adjudicate": 19,
+   "fraud": 6,
+   "finalize": 8,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM003": {
+  "usd": 0.041793,
+  "stepMs": {
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 1,
+   "fetch": 4,
+   "read": 12664,
+   "policy": 6683,
+   "reason": 6,
+   "adjudicate": 7,
+   "fraud": 5
+  }
+ },
+ "CLM008": {
+  "usd": 0.026157,
+  "stepMs": {
+   "fetch": 3,
+   "read": 11297,
+   "policy": 6371,
+   "reason": 4,
+   "adjudicate": 4,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 2
+  }
+ }
+}

@@ -32,6 +32,7 @@ export interface PageRead {
   patientName: Field<string>; age: Field<number>; gender: Field<string>
   admissionDate: Field<string>; dischargeDate: Field<string>; diagnosis: Field<string>
   hospital: Field<string>; billNumber: Field<string>; billDate: Field<string>; printedTotal: Field<number>
+  roomType: Field<string>; roomRate: Field<number>; roomDays: Field<number> // bill header, e.g. "ICU @ Rs 5,400/day x 2"
   lineItems: LineItem[]; tamperSigns: string[]; pageSha: string
 }
 

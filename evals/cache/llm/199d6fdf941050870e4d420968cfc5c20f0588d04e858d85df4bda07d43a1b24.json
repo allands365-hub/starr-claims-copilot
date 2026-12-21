@@ -1,0 +1,69 @@
+{
+ "ref": "P1",
+ "pageType": "prescription",
+ "subtype": null,
+ "language": "en",
+ "handwritten": true,
+ "patientName": {
+  "value": "Arvind Chauhan",
+  "quote": "Arvind Chauhan",
+  "box": [
+   208,
+   142,
+   230,
+   321
+  ]
+ },
+ "age": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "gender": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "admissionDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dischargeDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Shree Sai Nursing Home",
+  "quote": "Shree Sai Nursing Home",
+  "box": [
+   166,
+   61,
+   194,
+   236
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

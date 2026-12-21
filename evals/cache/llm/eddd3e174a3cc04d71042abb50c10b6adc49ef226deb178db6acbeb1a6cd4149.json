@@ -1,0 +1,94 @@
+{
+ "ref": "P5",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Iyer",
+  "quote": "Naveen Iyer",
+  "box": [
+   113,
+   303,
+   126,
+   415
+  ]
+ },
+ "age": {
+  "value": 56,
+  "quote": "56 years",
+  "box": [
+   136,
+   303,
+   151,
+   381
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   160,
+   303,
+   172,
+   321
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   204,
+   303,
+   216,
+   404
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-20",
+  "quote": "2026-10-20",
+  "box": [
+   226,
+   303,
+   238,
+   405
+  ]
+ },
+ "diagnosis": {
+  "value": "Pneumonia (J18.9)",
+  "quote": "Pneumonia (J18.9)",
+  "box": [
+   249,
+   303,
+   265,
+   475
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   43,
+   46,
+   67,
+   317
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

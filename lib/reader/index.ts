@@ -7,6 +7,7 @@ import type { PreparedPage } from './prepare'
 
 export interface ReaderProvider {
   name: string; model: string
+  variant?: string // e.g. thinking level: part of the cache key, since it changes what the model returns
   read(pages: PreparedPage[], refs: string[]): Promise<{ json: unknown; inTokens: number; outTokens: number }>
 }
 
@@ -52,6 +53,7 @@ function toPageRead(p: PreparedPage, raw: RawPage): PageRead {
     patientName: f(raw.patientName), age: f(raw.age), gender: f(raw.gender),
     admissionDate: f(raw.admissionDate), dischargeDate: f(raw.dischargeDate), diagnosis: f(raw.diagnosis),
     hospital: f(raw.hospital), billNumber: f(raw.billNumber), billDate: f(raw.billDate), printedTotal: f(raw.printedTotal),
+    roomType: f(raw.roomType), roomRate: f(raw.roomRate), roomDays: f(raw.roomDays),
     lineItems: raw.lineItems.map((l, i) => ({
       id: `${pageRef(p)}#${i}`, description: l.description, amount: l.amount, qty: l.qty, rate: l.rate,
       billKey, source: src(l.quote, l.box),
@@ -98,7 +100,7 @@ export async function readClaim(pages: PreparedPage[], deps: ReadDeps): Promise<
   // Cache is per page content, so the same scan inside a different claim or run is never paid for twice.
   const todo: PreparedPage[] = []
   for (const p of pages) {
-    const hit = (await deps.cache.get(hashKey(PROMPT_VERSION, p.sha))) as RawPage | null
+    const hit = (await deps.cache.get(hashKey(PROMPT_VERSION, deps.primary.variant ?? '', p.sha))) as RawPage | null
     if (hit) rawBySha.set(p.sha, hit)
     else todo.push(p)
   }
@@ -114,7 +116,7 @@ export async function readClaim(pages: PreparedPage[], deps: ReadDeps): Promise<
       if (!raw) { result.unreadable.push(pageRef(p)); continue }
       if (isFallback && raw.language.toLowerCase().startsWith('hi')) { result.deferredHindi.push(pageRef(p)); continue }
       rawBySha.set(p.sha, raw)
-      if (!isFallback) await deps.cache.set(hashKey(PROMPT_VERSION, p.sha), raw) // fallback reads are never cached
+      if (!isFallback) await deps.cache.set(hashKey(PROMPT_VERSION, deps.primary.variant ?? '', p.sha), raw) // fallback reads are never cached
     }
   }
 

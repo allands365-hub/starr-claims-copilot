@@ -1,0 +1,248 @@
+{
+ "ref": "P3",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Joshi",
+  "quote": "Lalitha Joshi",
+  "box": [
+   179,
+   246,
+   194,
+   362
+  ]
+ },
+ "age": {
+  "value": 68,
+  "quote": "68",
+  "box": [
+   204,
+   246,
+   218,
+   269
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   204,
+   296,
+   218,
+   307
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-19",
+  "quote": "2026-11-19",
+  "box": [
+   253,
+   245,
+   266,
+   345
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-20",
+  "quote": "2026-11-20",
+  "box": [
+   278,
+   245,
+   290,
+   345
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   35,
+   52,
+   60,
+   329
+  ]
+ },
+ "billNumber": {
+  "value": "LOT/2026/21853",
+  "quote": "LOT/2026/21853",
+  "box": [
+   129,
+   246,
+   142,
+   396
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-20",
+  "quote": "2026-11-20",
+  "box": [
+   155,
+   246,
+   168,
+   345
+  ]
+ },
+ "printedTotal": {
+  "value": 110300,
+  "quote": "110,300.00",
+  "box": [
+   586,
+   762,
+   601,
+   887
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 3500,
+   "qty": 1,
+   "rate": 3500,
+   "quote": "Room rent 3,500.00",
+   "box": [
+    345,
+    60,
+    362,
+    886
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 800.00",
+   "box": [
+    370,
+    60,
+    387,
+    886
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 1,200.00",
+   "box": [
+    395,
+    60,
+    412,
+    886
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 35000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees 35,000.00",
+   "box": [
+    420,
+    60,
+    437,
+    886
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees 6,000.00",
+   "box": [
+    445,
+    60,
+    462,
+    886
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 18000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges 18,000.00",
+   "box": [
+    470,
+    60,
+    487,
+    886
+   ]
+  },
+  {
+   "description": "Implants",
+   "amount": 32000,
+   "qty": null,
+   "rate": null,
+   "quote": "Implants 32,000.00",
+   "box": [
+    495,
+    60,
+    512,
+    886
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 6400,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 6,400.00",
+   "box": [
+    520,
+    60,
+    537,
+    886
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4300,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 4,300.00",
+   "box": [
+    545,
+    60,
+    562,
+    886
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 2700,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 2,700.00",
+   "box": [
+    570,
+    60,
+    587,
+    886
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant 400.00",
+   "box": [
+    595,
+    60,
+    612,
+    886
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

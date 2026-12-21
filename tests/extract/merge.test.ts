@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { mergeClaim, normDate, normAmount, cleanDiagnosis } from '@/lib/extract/merge'
+import { mergeClaim, normDate, normAmount, cleanDiagnosis, applyRoomInfo, isIcu } from '@/lib/extract/merge'
 import type { ClaimFields, Field, LineItem, PageRead, PageType } from '@/lib/types'
 
 const NULL: Field<never> = { value: null, source: null }
@@ -12,7 +12,7 @@ function pageOf(pageType: PageType, over: Partial<PageRead> = {}): PageRead {
   return {
     fileId, page: 1, pageSha: `sha-${fileId}`, pageType, subtype: null, language: 'en', handwritten: false,
     patientName: NULL, age: NULL, gender: NULL, admissionDate: NULL, dischargeDate: NULL, diagnosis: NULL,
-    hospital: NULL, billNumber: NULL, billDate: NULL, printedTotal: NULL, lineItems: [], tamperSigns: [], ...over,
+    hospital: NULL, billNumber: NULL, billDate: NULL, printedTotal: NULL, roomType: NULL, roomRate: NULL, roomDays: NULL, lineItems: [], tamperSigns: [], ...over,
   }
 }
 
@@ -109,5 +109,29 @@ describe('normalisers', () => {
     expect(cleanDiagnosis('Dengue fever (A90)')).toBe('Dengue fever')
     expect(cleanDiagnosis('Fracture of radius - S52.5')).toBe('Fracture of radius')
     expect(cleanDiagnosis('Pneumonia')).toBe('Pneumonia')
+  })
+})
+
+describe('room information', () => {
+  it('reads the room type, rate and days from the bill header (gold CLM002: "ICU @ Rs 5,400/day x 2")', () => {
+    const bill = pageOf('bill', { roomType: fv('ICU', 'b'), roomRate: fv(5400, 'b'), roomDays: fv(2, 'b') })
+    expect(mergeClaim([bill]).room).toEqual({ icu: true, ratePerDay: 5400, days: 2, source: expect.objectContaining({ fileId: 'b' }) })
+  })
+  it('unknown room type stays unknown', () => {
+    expect(mergeClaim([pageOf('bill')]).room).toEqual({ icu: null, ratePerDay: null, days: null, source: null })
+  })
+  it('recognises ICU wording', () => {
+    for (const s of ['ICU', 'Intensive Care Unit', 'ICCU', 'HDU', 'MICU']) expect(isIcu(s), s).toBe(true)
+    for (const s of ['General ward', 'Private room', 'Semi-private', 'Deluxe']) expect(isIcu(s), s).toBe(false)
+  })
+  it('an ICU stay turns plain room rent lines into ICU rent and fills in the days', () => {
+    const base = { qty: null, rate: null, billKey: 'B', source: { fileId: 'b', page: 1, box: null, quote: '' }, by: 'rule' as const, clauseIds: [], citation: '' }
+    const lines = [
+      { ...base, id: 'r', description: 'Room rent', amount: 10800, category: 'room_rent' as const, days: null },
+      { ...base, id: 'p', description: 'Pharmacy', amount: 4500, category: 'pharmacy' as const, days: null },
+    ]
+    const out = applyRoomInfo(lines, { icu: true, ratePerDay: 5400, days: 2, source: null })
+    expect(out.map(l => [l.category, l.days])).toEqual([['icu_room_rent', 2], ['pharmacy', null]])
+    expect(applyRoomInfo(lines, { icu: null, ratePerDay: null, days: null, source: null })).toEqual(lines)
   })
 })

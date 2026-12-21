@@ -19,7 +19,7 @@ beforeAll(async () => {
 afterAll(async () => { await t.stop() })
 
 const f = (value: unknown) => ({ value, quote: value === null ? null : String(value), box: null })
-const NONE = { patientName: f(null), age: f(null), gender: f(null), admissionDate: f(null), dischargeDate: f(null), diagnosis: f(null), hospital: f(null), billNumber: f(null), billDate: f(null), printedTotal: f(null) }
+const NONE = { patientName: f(null), age: f(null), gender: f(null), admissionDate: f(null), dischargeDate: f(null), diagnosis: f(null), hospital: f(null), billNumber: f(null), billDate: f(null), printedTotal: f(null), roomType: f(null), roomRate: f(null), roomDays: f(null) }
 const DISCHARGE = { pageType: 'discharge', subtype: null, language: 'en', handwritten: false, ...NONE, patientName: f('Geeta Menon'), age: f(52), admissionDate: f('21/11/2026'), dischargeDate: f('27/11/2026'), diagnosis: f('Dengue fever (A90)'), lineItems: [], tamperSigns: [] }
 const BILL = {
   pageType: 'bill', subtype: null, language: 'en', handwritten: false, ...NONE, patientName: f('Geeta Menon'), billNumber: f('APO/9'), hospital: f('Apollo'),

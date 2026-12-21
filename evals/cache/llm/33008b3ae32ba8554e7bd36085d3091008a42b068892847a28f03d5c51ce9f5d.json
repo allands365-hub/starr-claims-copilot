@@ -1,0 +1,278 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Bhatt",
+  "quote": "Anita Bhatt",
+  "box": [
+   181,
+   246,
+   196,
+   362
+  ]
+ },
+ "age": {
+  "value": 59,
+  "quote": "59",
+  "box": [
+   214,
+   247,
+   230,
+   273
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   214,
+   296,
+   230,
+   307
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-16",
+  "quote": "2026-10-16",
+  "box": [
+   278,
+   246,
+   294,
+   359
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   310,
+   246,
+   326,
+   359
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   40,
+   47,
+   69,
+   317
+  ]
+ },
+ "billNumber": {
+  "value": "LOT/2026/94934",
+  "quote": "LOT/2026/94934",
+  "box": [
+   118,
+   246,
+   133,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   150,
+   246,
+   164,
+   359
+  ]
+ },
+ "printedTotal": {
+  "value": 139250,
+  "quote": "139,250.00",
+  "box": [
+   592,
+   770,
+   610,
+   895
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   342,
+   246,
+   358,
+   360
+  ]
+ },
+ "roomRate": {
+  "value": 18000,
+  "quote": "18,000",
+  "box": [
+   342,
+   406,
+   358,
+   471
+  ]
+ },
+ "roomDays": {
+  "value": 1,
+  "quote": "1",
+  "box": [
+   342,
+   545,
+   358,
+   555
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 18000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent 18,000.00",
+   "box": [
+    396,
+    52,
+    412,
+    888
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 800.00",
+   "box": [
+    427,
+    52,
+    444,
+    887
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 1,200.00",
+   "box": [
+    459,
+    52,
+    475,
+    888
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 45000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees 45,000.00",
+   "box": [
+    490,
+    52,
+    507,
+    888
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 9000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees 9,000.00",
+   "box": [
+    522,
+    52,
+    538,
+    888
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 12000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges 12,000.00",
+   "box": [
+    554,
+    52,
+    570,
+    888
+   ]
+  },
+  {
+   "description": "Implants",
+   "amount": 32000,
+   "qty": null,
+   "rate": null,
+   "quote": "Implants 32,000.00",
+   "box": [
+    586,
+    52,
+    602,
+    888
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 11300,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 11,300.00",
+   "box": [
+    617,
+    52,
+    634,
+    888
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 5300,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 5,300.00",
+   "box": [
+    649,
+    52,
+    665,
+    888
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4400,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 4,400.00",
+   "box": [
+    680,
+    52,
+    696,
+    888
+   ]
+  },
+  {
+   "description": "Telephone charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Telephone charges 250.00",
+   "box": [
+    712,
+    52,
+    728,
+    887
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

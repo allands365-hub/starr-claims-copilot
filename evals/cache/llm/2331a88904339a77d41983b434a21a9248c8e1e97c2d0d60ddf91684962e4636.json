@@ -1,0 +1,222 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Das",
+  "quote": "Anita Das",
+  "box": [
+   184,
+   245,
+   196,
+   334
+  ]
+ },
+ "age": {
+  "value": 39,
+  "quote": "39",
+  "box": [
+   207,
+   247,
+   221,
+   269
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   207,
+   282,
+   221,
+   292
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   248,
+   244,
+   260,
+   345
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-18",
+  "quote": "2026-10-18",
+  "box": [
+   269,
+   244,
+   280,
+   344
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Shree Sai Nursing Home",
+  "quote": "Shree Sai Nursing Home",
+  "box": [
+   45,
+   49,
+   70,
+   480
+  ]
+ },
+ "billNumber": {
+  "value": "SHR/2026/11443",
+  "quote": "SHR/2026/11443",
+  "box": [
+   138,
+   247,
+   150,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-18",
+  "quote": "2026-10-18",
+  "box": [
+   160,
+   244,
+   172,
+   345
+  ]
+ },
+ "printedTotal": {
+  "value": 68100,
+  "quote": "68,100.00",
+  "box": [
+   538,
+   775,
+   552,
+   878
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 43200,
+   "qty": 4,
+   "rate": 10800,
+   "quote": "Room rent 43,200.00",
+   "box": [
+    582,
+    59,
+    595,
+    866
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 3200,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 3,200.00",
+   "box": [
+    605,
+    58,
+    621,
+    865
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 4,800.00",
+   "box": [
+    628,
+    59,
+    642,
+    866
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 7000,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 7,000.00",
+   "box": [
+    651,
+    58,
+    666,
+    866
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4600,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 4,600.00",
+   "box": [
+    674,
+    58,
+    688,
+    867
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4100,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 4,100.00",
+   "box": [
+    697,
+    59,
+    709,
+    867
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant 400.00",
+   "box": [
+    719,
+    58,
+    734,
+    867
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries 400.00",
+   "box": [
+    742,
+    58,
+    755,
+    867
+   ]
+  },
+  {
+   "description": "Telephone charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Telephone charges 400.00",
+   "box": [
+    765,
+    59,
+    779,
+    867
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

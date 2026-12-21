@@ -1,0 +1,252 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Dinesh Naidu",
+  "quote": "Dinesh Naidu",
+  "box": [
+   177,
+   241,
+   189,
+   358
+  ]
+ },
+ "age": {
+  "value": 41,
+  "quote": "41",
+  "box": [
+   198,
+   241,
+   211,
+   260
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   199,
+   281,
+   211,
+   295
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-02",
+  "quote": "2026-10-02",
+  "box": [
+   241,
+   240,
+   253,
+   340
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-04",
+  "quote": "2026-10-04",
+  "box": [
+   262,
+   241,
+   275,
+   340
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   42,
+   61,
+   64,
+   561
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/52229",
+  "quote": "SUN/2026/52229",
+  "box": [
+   134,
+   241,
+   147,
+   399
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-04",
+  "quote": "2026-10-04",
+  "box": [
+   155,
+   241,
+   168,
+   340
+  ]
+ },
+ "printedTotal": {
+  "value": 32900,
+  "quote": "32,900.00",
+  "box": [
+   547,
+   775,
+   561,
+   885
+  ]
+ },
+ "roomType": {
+  "value": "ICU",
+  "quote": "ICU",
+  "box": [
+   283,
+   240,
+   296,
+   276
+  ]
+ },
+ "roomRate": {
+  "value": 5400,
+  "quote": "5,400",
+  "box": [
+   283,
+   314,
+   297,
+   365
+  ]
+ },
+ "roomDays": {
+  "value": 2,
+  "quote": "2",
+  "box": [
+   284,
+   442,
+   297,
+   452
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 10800,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n10,800.00",
+   "box": [
+    347,
+    57,
+    365,
+    885
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 1600,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n1,600.00",
+   "box": [
+    368,
+    57,
+    387,
+    884
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n2,400.00",
+   "box": [
+    390,
+    57,
+    408,
+    885
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 4500,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n4,500.00",
+   "box": [
+    411,
+    58,
+    430,
+    884
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 7000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n7,000.00",
+   "box": [
+    433,
+    58,
+    451,
+    885
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3600,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n3,600.00",
+   "box": [
+    454,
+    58,
+    472,
+    884
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries\n1,200.00",
+   "box": [
+    475,
+    58,
+    492,
+    883
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant\n1,200.00",
+   "box": [
+    495,
+    58,
+    513,
+    884
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges\n600.00",
+   "box": [
+    517,
+    58,
+    534,
+    877
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -21,7 +21,8 @@ export interface RulesConfig {
   waitingPeriods: { initialDays: number; specificMonths: number; specificGroups: string[] }
   nonPayableKeywords: string[]
   categoryKeywords: Record<Category, string[]>
-  decision: { approveWhen: string }
+  // approveWhen names a rule in lib/decide.ts; approveMaxNonPayablePct is its threshold (share of the bill).
+  decision: { approveWhen: string; approveMaxNonPayablePct?: number; note?: string }
   plans: Record<Plan, PlanRules>
 }
 

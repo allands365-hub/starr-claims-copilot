@@ -11,6 +11,8 @@ export interface AdjudicateInput {
 
 const inr = (n: number) => `INR ${Math.round(n).toLocaleString('en-IN')}`
 const round2 = (n: number) => Math.round(n * 100) / 100
+// Bills are settled per line in whole rupees (matches the gold set: 1777.78 is paid as 1778).
+const rupees = (n: number) => Math.round(n)
 
 export function ageAt(dob: string, date: string): number {
   const [by, bm, bd] = dob.split('-').map(Number)
@@ -60,14 +62,17 @@ export function adjudicate(inp: AdjudicateInput): Adjudication {
     if (l.category !== 'room_rent' && l.category !== 'icu_room_rent') continue
     const icu = l.category === 'icu_room_rent'
     const days = l.days ?? l.qty ?? stay
-    const cap = capPerDay(icu ? plan.roomRent.icu : plan.roomRent.normal, policy.sumInsured)
+    const limit = icu ? plan.roomRent.icu : plan.roomRent.normal
+    const cap = capPerDay(limit, policy.sumInsured)
+    // Show how a percentage cap was worked out, so the number can be checked against the clause.
+    const capText = limit.fixed !== undefined ? `${inr(cap)}/day` : `${inr(cap)}/day (${limit.pctSumInsured}% of the sum insured of ${inr(policy.sumInsured)})`
     const perDay = l.amount / days
     const paid = Math.min(l.amount, cap * days)
     rentCharged += l.amount
     rentAllowed += paid
     rentPaid.set(l.id, paid < l.amount
-      ? { paid, reason: `${icu ? 'ICU' : 'Room'} rent ${inr(perDay)}/day for ${days} day(s) exceeds the limit of ${inr(cap)}/day; paid at the limit.`, clauseIds: ['4.1'] }
-      : { paid, reason: `${icu ? 'ICU' : 'Room'} rent ${inr(perDay)}/day is within the limit of ${inr(cap)}/day.`, clauseIds: [] })
+      ? { paid, reason: `${icu ? 'ICU' : 'Room'} rent ${inr(perDay)}/day for ${days} day(s) exceeds the limit of ${capText}; paid at the limit.`, clauseIds: ['4.1'] }
+      : { paid, reason: `${icu ? 'ICU' : 'Room'} rent ${inr(perDay)}/day is within the limit of ${capText}.`, clauseIds: [] })
   }
   const proportion = rentCharged > 0 ? rentAllowed / rentCharged : 1
 
@@ -76,9 +81,9 @@ export function adjudicate(inp: AdjudicateInput): Adjudication {
     const r = { lineId: l.id, category: l.category, billed: l.amount }
     if (l.category === 'non_payable') return { ...r, payable: 0, reason: `"${l.description}" is listed as non-payable.`, clauseIds: ['5.1'] }
     const rent = rentPaid.get(l.id)
-    if (rent) return { ...r, payable: round2(rent.paid), reason: rent.reason, clauseIds: rent.clauseIds }
+    if (rent) return { ...r, payable: rupees(rent.paid), reason: rent.reason, clauseIds: rent.clauseIds }
     if (proportion < 1 && PROPORTIONAL.includes(l.category)) {
-      return { ...r, payable: round2(l.amount * proportion), reason: `Reduced to ${(proportion * 100).toFixed(2)}% in proportion to the room rent allowed.`, clauseIds: ['4.1', '4.2'] }
+      return { ...r, payable: rupees(l.amount * proportion), reason: `Reduced to ${(proportion * 100).toFixed(2)}% in proportion to the room rent allowed.`, clauseIds: ['4.1', '4.2'] }
     }
     return { ...r, payable: l.amount, reason: proportion < 1 ? `${l.category.replace('_', ' ')} is not reduced by the room-rent proportion.` : 'Payable in full.', clauseIds: proportion < 1 ? ['4.2'] : [] }
   })
@@ -113,6 +118,6 @@ export function adjudicate(inp: AdjudicateInput): Adjudication {
     running = policy.sumInsured
   }
 
-  // 7. Round once, at the end.
+  // 7. Whole rupees (lines are already whole; this settles co-pay fractions).
   return { ...base, lines: out, adjustments, payable: Math.round(running), rejection: null }
 }

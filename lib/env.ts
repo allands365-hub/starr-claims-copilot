@@ -8,6 +8,7 @@ export const envSchema = z.object({
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
   GEMINI_API_KEY: z.string().min(1),
   GEMINI_MODEL: z.string().min(1),
+  GEMINI_THINKING: z.enum(['minimal', 'low', 'medium', 'high']).optional(),
   CORE_URL: z.url(),
   CORE_USERNAME: z.string().min(1),
   CORE_PASSWORD: z.string().min(1),

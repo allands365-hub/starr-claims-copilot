@@ -1,0 +1,69 @@
+{
+ "ref": "P3",
+ "pageType": "other",
+ "subtype": "lab_report",
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Joshi",
+  "quote": "Naveen Joshi",
+  "box": [
+   87,
+   145,
+   102,
+   276
+  ]
+ },
+ "age": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "gender": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "admissionDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dischargeDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Precision Diagnostics Lab",
+  "quote": "Precision Diagnostics Lab",
+  "box": [
+   40,
+   71,
+   62,
+   483
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

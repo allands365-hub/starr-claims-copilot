@@ -1,0 +1,64 @@
+{
+ "ref": "P1",
+ "pageType": "id",
+ "subtype": "insurance_card",
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Shobha Kulkarni",
+  "quote": "Shobha Kulkarni",
+  "box": [
+   295,
+   330,
+   332,
+   540
+  ]
+ },
+ "age": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "gender": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "admissionDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dischargeDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

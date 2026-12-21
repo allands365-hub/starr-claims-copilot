@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": "discharge_summary",
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Rao",
+  "quote": "Arvind Rao",
+  "box": [
+   89,
+   313,
+   102,
+   411
+  ]
+ },
+ "age": {
+  "value": 35,
+  "quote": "35",
+  "box": [
+   117,
+   313,
+   131,
+   336
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   146,
+   313,
+   156,
+   329
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   203,
+   312,
+   215,
+   410
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-22",
+  "quote": "2026-11-22",
+  "box": [
+   232,
+   313,
+   243,
+   410
+  ]
+ },
+ "diagnosis": {
+  "value": "Dengue fever (A90)",
+  "quote": "Dengue fever (A90)",
+  "box": [
+   260,
+   313,
+   275,
+   486
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   39,
+   78,
+   59,
+   324
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

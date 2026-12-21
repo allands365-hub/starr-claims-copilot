@@ -1,9 +1,22 @@
 // Combines page-level reads into one set of claim fields. Deterministic: picks each field from the most
 // authoritative page type, normalises it, and keeps the source page so the workbench can highlight it.
-import type { ClaimFields, Field, LineItem, PageRead, PageType, Source } from '@/lib/types'
+import type { CategorisedLine, ClaimFields, Field, LineItem, PageRead, PageType, Source } from '@/lib/types'
 
 export interface Bill { billKey: string; printedTotal: number | null; lineSum: number; sources: Source[] }
-export interface Merged { fields: ClaimFields; billLines: LineItem[]; bills: Bill[]; duplicatePages: string[] }
+export interface Room { icu: boolean | null; ratePerDay: number | null; days: number | null; source: Source | null }
+export interface Merged { fields: ClaimFields; billLines: LineItem[]; bills: Bill[]; duplicatePages: string[]; room: Room }
+
+export const isIcu = (roomType: string) => /\b(m|s|n|p|c)?icc?u\b|intensive care|\bhdu\b|high dependency|critical care/i.test(roomType)
+
+// The bill's line usually just says "Room rent"; the header says which room ("ICU @ Rs 5,400/day x 2"),
+// and that decides which cap in clause 4.1 applies.
+export function applyRoomInfo(lines: CategorisedLine[], room: Room): CategorisedLine[] {
+  if (room.icu === null) return lines
+  return lines.map(l => {
+    if (l.category !== 'room_rent' && l.category !== 'icu_room_rent') return l
+    return { ...l, category: room.icu ? 'icu_room_rent' : l.category, days: l.days ?? l.qty ?? room.days }
+  })
+}
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
@@ -89,5 +102,12 @@ export function mergeClaim(reads: PageRead[]): Merged {
     hospital: pick(pages, ['bill', 'discharge'], p => p.hospital, v => v.trim()),
     bill_number: pick(pages, ['bill'], p => p.billNumber, v => v.trim()),
   }
-  return { fields, billLines, bills, duplicatePages }
+  const roomType = pick(pages, ['bill', 'discharge'], p => p.roomType, v => v.trim())
+  const room: Room = {
+    icu: roomType.value === null ? null : isIcu(roomType.value),
+    ratePerDay: pick(pages, ['bill', 'discharge'], p => p.roomRate, v => normAmount(v)).value,
+    days: pick(pages, ['bill', 'discharge'], p => p.roomDays, v => normAmount(v)).value,
+    source: roomType.source,
+  }
+  return { fields, billLines, bills, duplicatePages, room }
 }

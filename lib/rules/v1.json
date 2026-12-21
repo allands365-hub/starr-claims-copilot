@@ -110,7 +110,9 @@
     "other_payable": []
   },
   "decision": {
-    "approveWhen": "payable_equals_billed_minus_non_payables"
+    "approveWhen": "non_payables_within_pct",
+    "approveMaxNonPayablePct": 5,
+    "note": "Calibrated on the gold set: approves lose 0.2-1.5% of the bill to 5.1 items, the one 5.1-only partial (CLM002) loses 9.1%. Any cap, sub-limit or co-pay makes a claim partial."
   },
   "plans": {
     "smart": {

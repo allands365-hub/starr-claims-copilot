@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Prakash Saxena",
+  "quote": "Prakash Saxena",
+  "box": [
+   159,
+   314,
+   172,
+   428
+  ]
+ },
+ "age": {
+  "value": 58,
+  "quote": "58",
+  "box": [
+   186,
+   314,
+   199,
+   336
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   210,
+   313,
+   222,
+   330
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-31",
+  "quote": "2026-10-31",
+  "box": [
+   278,
+   312,
+   290,
+   404
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-03",
+  "quote": "2026-11-03",
+  "box": [
+   300,
+   311,
+   313,
+   406
+  ]
+ },
+ "diagnosis": {
+  "value": "Fracture of radius (S52.5)",
+  "quote": "Fracture of radius (S52.5)",
+  "box": [
+   323,
+   313,
+   340,
+   508
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   48,
+   81,
+   72,
+   532
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

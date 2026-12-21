@@ -1,0 +1,94 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Dinesh Naidu",
+  "quote": "Dinesh Naidu",
+  "box": [
+   169,
+   345,
+   184,
+   461
+  ]
+ },
+ "age": {
+  "value": 41,
+  "quote": "41 years",
+  "box": [
+   194,
+   345,
+   210,
+   421
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   221,
+   345,
+   234,
+   363
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-02",
+  "quote": "2026-10-02",
+  "box": [
+   253,
+   347,
+   267,
+   447
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-04",
+  "quote": "2026-10-04",
+  "box": [
+   275,
+   346,
+   289,
+   448
+  ]
+ },
+ "diagnosis": {
+  "value": "Pneumonia (J18.9)",
+  "quote": "Pneumonia (J18.9)",
+  "box": [
+   299,
+   345,
+   316,
+   513
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   39,
+   82,
+   65,
+   630
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

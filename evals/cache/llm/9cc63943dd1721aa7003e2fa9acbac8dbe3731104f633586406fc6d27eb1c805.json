@@ -1,0 +1,94 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Joshi",
+  "quote": "Lalitha Joshi",
+  "box": [
+   109,
+   296,
+   122,
+   401
+  ]
+ },
+ "age": {
+  "value": 68,
+  "quote": "68 years",
+  "box": [
+   134,
+   296,
+   149,
+   363
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   159,
+   296,
+   172,
+   307
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-19",
+  "quote": "2026-11-19",
+  "box": [
+   204,
+   296,
+   217,
+   396
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-20",
+  "quote": "2026-11-20",
+  "box": [
+   229,
+   296,
+   242,
+   396
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   254,
+   296,
+   269,
+   442
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   38,
+   46,
+   58,
+   326
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

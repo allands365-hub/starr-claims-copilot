@@ -7,7 +7,7 @@ import { audit } from '@/lib/audit'
 import { logLlmCall } from '@/lib/llm'
 import { preparePages, type PreparedPage } from '@/lib/reader/prepare'
 import { readClaim } from '@/lib/reader'
-import { mergeClaim, type Bill } from '@/lib/extract/merge'
+import { mergeClaim, applyRoomInfo, type Bill, type Room } from '@/lib/extract/merge'
 import { categorise } from '@/lib/reason/categorise'
 import { adjudicate } from '@/lib/rules/engine'
 import { rulesFor } from '@/lib/rules/config'
@@ -29,7 +29,7 @@ export type StepResult = { status: 'done' } | { status: 'defer'; reason: string 
 export class StepFatal extends Error {}
 
 interface State {
-  fields: ClaimFields | null; bills: Bill[] | null; lines: LineItem[] | null; policy: PolicyRecord | null
+  fields: ClaimFields | null; bills: Bill[] | null; room: Room | null; lines: LineItem[] | null; policy: PolicyRecord | null
   categorised: CategorisedLine[] | null; diagnosis_map: DiagnosisMap | null; adjudication: Adjudication | null
   fraud: FraudSignal[] | null; decision: string | null; reasons: string[] | null
 }
@@ -110,7 +110,7 @@ async function readStep(ctx: StepCtx): Promise<StepResult> {
   await sql`update files f set pages = (select count(*) from pages p where p.file_id = f.file_id) where run_id = ${ctx.runId}`
 
   const m = mergeClaim(r.reads)
-  await save(ctx.runId, { fields: m.fields, bills: m.bills, lines: m.billLines })
+  await save(ctx.runId, { fields: m.fields, bills: m.bills, lines: m.billLines, room: m.room })
   if (r.deferredHindi.length) await addMissing(ctx.runId, 'hindi_page')
   if (!m.billLines.length) await addMissing(ctx.runId, 'bill')
   if (!m.fields.admission_date.value || !m.fields.discharge_date.value) await addMissing(ctx.runId, 'dates')
@@ -142,7 +142,7 @@ async function reasonStep(ctx: StepCtx): Promise<StepResult> {
   const d = await deps()
   const cfg = rulesFor(ctx.receivedAt)
   const r = await categorise(s.lines, s.fields?.diagnosis.value ?? null, s.policy.plan, cfg, { llm: d.llm(), cache: d.cache, onCall: onLlmCall(ctx.runId, 'reason') })
-  await save(ctx.runId, { categorised: r.lines, diagnosis_map: r.diagnosis })
+  await save(ctx.runId, { categorised: applyRoomInfo(r.lines, s.room ?? { icu: null, ratePerDay: null, days: null, source: null }), diagnosis_map: r.diagnosis })
   return { status: 'done' }
 }
 

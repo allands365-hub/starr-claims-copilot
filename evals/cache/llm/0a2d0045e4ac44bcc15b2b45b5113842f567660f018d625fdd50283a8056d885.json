@@ -1,0 +1,94 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Bhatt",
+  "quote": "Anita Bhatt",
+  "box": [
+   126,
+   321,
+   143,
+   420
+  ]
+ },
+ "age": {
+  "value": 59,
+  "quote": "59",
+  "box": [
+   155,
+   320,
+   175,
+   344
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   186,
+   319,
+   201,
+   331
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-16",
+  "quote": "2026-10-16",
+  "box": [
+   247,
+   318,
+   263,
+   420
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   277,
+   319,
+   292,
+   417
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   308,
+   320,
+   326,
+   477
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   45,
+   49,
+   70,
+   316
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

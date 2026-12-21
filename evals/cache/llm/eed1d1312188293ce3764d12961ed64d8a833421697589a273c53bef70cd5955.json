@@ -1,0 +1,226 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Saxena",
+  "quote": "Geeta Saxena",
+  "box": [
+   179,
+   269,
+   191,
+   375
+  ]
+ },
+ "age": {
+  "value": 71,
+  "quote": "71",
+  "box": [
+   202,
+   268,
+   214,
+   287
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   202,
+   299,
+   214,
+   309
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   248,
+   269,
+   260,
+   355
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   271,
+   269,
+   283,
+   356
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   38,
+   62,
+   58,
+   624
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/64153",
+  "quote": "SUN/2026/64153",
+  "box": [
+   126,
+   269,
+   139,
+   410
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   150,
+   269,
+   162,
+   356
+  ]
+ },
+ "printedTotal": {
+  "value": 70500,
+  "quote": "70,500.00",
+  "box": [
+   506,
+   786,
+   520,
+   884
+  ]
+ },
+ "roomType": {
+  "value": "ICU",
+  "quote": "ICU @ Rs 7,000/day x 6",
+  "box": [
+   293,
+   269,
+   306,
+   465
+  ]
+ },
+ "roomRate": {
+  "value": 7000,
+  "quote": "ICU @ Rs 7,000/day x 6",
+  "box": [
+   293,
+   269,
+   306,
+   465
+  ]
+ },
+ "roomDays": {
+  "value": 6,
+  "quote": "ICU @ Rs 7,000/day x 6",
+  "box": [
+   293,
+   269,
+   306,
+   465
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 42000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n42,000.00",
+   "box": [
+    348,
+    60,
+    363,
+    860
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n4,800.00",
+   "box": [
+    372,
+    60,
+    389,
+    861
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 7200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n7,200.00",
+   "box": [
+    397,
+    60,
+    412,
+    861
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 6700,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n6,700.00",
+   "box": [
+    422,
+    60,
+    436,
+    861
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n6,000.00",
+   "box": [
+    446,
+    60,
+    460,
+    861
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3400,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n3,400.00",
+   "box": [
+    470,
+    60,
+    484,
+    861
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries\n400.00",
+   "box": [
+    495,
+    60,
+    508,
+    861
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

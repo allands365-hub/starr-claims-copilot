@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Iyer",
+  "quote": "Anita Iyer",
+  "box": [
+   118,
+   322,
+   132,
+   399
+  ]
+ },
+ "age": {
+  "value": 60,
+  "quote": "60",
+  "box": [
+   142,
+   322,
+   156,
+   343
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   166,
+   322,
+   179,
+   332
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-05",
+  "quote": "2026-11-05",
+  "box": [
+   214,
+   322,
+   227,
+   418
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-07",
+  "quote": "2026-11-07",
+  "box": [
+   238,
+   322,
+   251,
+   418
+  ]
+ },
+ "diagnosis": {
+  "value": "Acute appendicitis",
+  "quote": "Acute appendicitis",
+  "box": [
+   262,
+   322,
+   276,
+   472
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   38,
+   74,
+   58,
+   549
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

@@ -1,0 +1,94 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Saxena",
+  "quote": "Geeta Saxena",
+  "box": [
+   126,
+   312,
+   138,
+   437
+  ]
+ },
+ "age": {
+  "value": 71,
+  "quote": "71 years",
+  "box": [
+   150,
+   312,
+   164,
+   396
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   175,
+   312,
+   188,
+   323
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   232,
+   312,
+   245,
+   419
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   257,
+   312,
+   270,
+   419
+  ]
+ },
+ "diagnosis": {
+  "value": "Pneumonia (J18.9)",
+  "quote": "Pneumonia (J18.9)",
+  "box": [
+   282,
+   312,
+   298,
+   483
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   48,
+   48,
+   70,
+   592
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

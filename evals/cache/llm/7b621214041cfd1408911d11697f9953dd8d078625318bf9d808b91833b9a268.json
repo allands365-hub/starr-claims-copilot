@@ -1,0 +1,209 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Kavita Saxena",
+  "quote": "Kavita Saxena",
+  "box": [
+   180,
+   245,
+   194,
+   382
+  ]
+ },
+ "age": {
+  "value": 41,
+  "quote": "41",
+  "box": [
+   206,
+   246,
+   222,
+   269
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   206,
+   294,
+   222,
+   306
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-24",
+  "quote": "2026-11-24",
+  "box": [
+   260,
+   244,
+   274,
+   351
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-28",
+  "quote": "2026-11-28",
+  "box": [
+   287,
+   244,
+   301,
+   351
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   37,
+   44,
+   66,
+   357
+  ]
+ },
+ "billNumber": {
+  "value": "CIT/2026/31605",
+  "quote": "CIT/2026/31605",
+  "box": [
+   125,
+   244,
+   140,
+   399
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-28",
+  "quote": "2026-11-28",
+  "box": [
+   152,
+   244,
+   166,
+   350
+  ]
+ },
+ "printedTotal": {
+  "value": 97000,
+  "quote": "97,000.00",
+  "box": [
+   516,
+   762,
+   532,
+   888
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 72000,
+   "qty": 4,
+   "rate": 18000,
+   "quote": "Room rent 72,000.00",
+   "box": [
+    350,
+    68,
+    363,
+    856
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 3200,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 3,200.00",
+   "box": [
+    374,
+    68,
+    388,
+    856
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 4,800.00",
+   "box": [
+    398,
+    68,
+    412,
+    856
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 8900,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 8,900.00",
+   "box": [
+    422,
+    68,
+    436,
+    856
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 4,000.00",
+   "box": [
+    446,
+    68,
+    460,
+    856
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 2500,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 2,500.00",
+   "box": [
+    470,
+    68,
+    484,
+    856
+   ]
+  },
+  {
+   "description": "Documentation charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Documentation charges 1,200.00",
+   "box": [
+    494,
+    68,
+    508,
+    856
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges 400.00",
+   "box": [
+    518,
+    68,
+    532,
+    856
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -1,0 +1,109 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Joshi",
+  "quote": "Naveen Joshi",
+  "box": [
+   121,
+   305,
+   133,
+   412
+  ]
+ },
+ "age": {
+  "value": 75,
+  "quote": "75",
+  "box": [
+   143,
+   306,
+   157,
+   326
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   166,
+   306,
+   177,
+   319
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-15",
+  "quote": "2026-11-15",
+  "box": [
+   211,
+   305,
+   222,
+   396
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-16",
+  "quote": "2026-11-16",
+  "box": [
+   234,
+   306,
+   246,
+   395
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract",
+  "quote": "Cataract",
+  "box": [
+   257,
+   306,
+   270,
+   377
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   47,
+   61,
+   67,
+   321
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

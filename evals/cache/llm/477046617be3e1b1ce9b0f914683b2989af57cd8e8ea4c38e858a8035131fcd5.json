@@ -1,0 +1,109 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Das",
+  "quote": "Naveen Das",
+  "box": [
+   121,
+   357,
+   134,
+   461
+  ]
+ },
+ "age": {
+  "value": 60,
+  "quote": "60 years",
+  "box": [
+   154,
+   357,
+   171,
+   439
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   187,
+   356,
+   199,
+   372
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-02",
+  "quote": "2026-11-02",
+  "box": [
+   252,
+   357,
+   265,
+   463
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-03",
+  "quote": "2026-11-03",
+  "box": [
+   284,
+   357,
+   297,
+   463
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   316,
+   358,
+   332,
+   501
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   48,
+   51,
+   72,
+   319
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

@@ -10,7 +10,7 @@ const page = (fileId: string, n: number, sha: string): PreparedPage =>
 const field = (value: unknown) => ({ value, quote: value === null ? null : String(value), box: null })
 const EMPTY = { patientName: field(null), age: field(null), gender: field(null), admissionDate: field(null),
   dischargeDate: field(null), diagnosis: field(null), hospital: field(null), billNumber: field(null),
-  billDate: field(null), printedTotal: field(null) }
+  billDate: field(null), printedTotal: field(null), roomType: field(null), roomRate: field(null), roomDays: field(null) }
 
 function rawPage(ref: string, over: Record<string, unknown> = {}) {
   return { ref, pageType: 'bill', subtype: null, language: 'en', handwritten: false, ...EMPTY, lineItems: [], tamperSigns: [], ...over }
@@ -47,6 +47,12 @@ describe('readClaim', () => {
     expect(r.provider).toBe('gemini')
   })
 
+  it('carries the room header (type, rate, days) through to the page read', async () => {
+    const primary = provider('gemini', { P1: { roomType: field('ICU'), roomRate: field(5400), roomDays: field(2) } })
+    const r = await readClaim(pages, { primary, fallback: null, cache: memoryCache(), sleep: noSleep })
+    expect([r.reads[0].roomType.value, r.reads[0].roomRate.value, r.reads[0].roomDays.value]).toEqual(['ICU', 5400, 2])
+  })
+
   it('serves a repeat read from the cache, even under new file ids', async () => {
     const cache = memoryCache()
     const primary = provider('gemini')
@@ -55,6 +61,14 @@ describe('readClaim', () => {
     expect(primary.calls).toBe(1)
     expect(again.reads.map(x => x.fileId)).toEqual(['g1', 'g2'])
     expect(again.cached).toBe(true)
+  })
+
+  it('a different reader variant (e.g. thinking level) never reuses a cached read of another variant', async () => {
+    const cache = memoryCache()
+    const low = Object.assign(provider('gemini'), { variant: 'low' })
+    await readClaim(pages, { primary: provider('gemini'), fallback: null, cache, sleep: noSleep })
+    await readClaim(pages, { primary: low, fallback: null, cache, sleep: noSleep })
+    expect(low.calls).toBe(1)
   })
 
   it('falls back after the primary is rate-limited three times', async () => {

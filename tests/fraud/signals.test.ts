@@ -10,7 +10,7 @@ function page(pageType: PageType, fileId: string, over: Partial<PageRead> = {}):
   return {
     fileId, page: 1, pageSha: `sha-${fileId}`, pageType, subtype: null, language: 'en', handwritten: false,
     patientName: NULL, age: NULL, gender: NULL, admissionDate: NULL, dischargeDate: NULL, diagnosis: NULL,
-    hospital: NULL, billNumber: NULL, billDate: NULL, printedTotal: NULL, lineItems: [], tamperSigns: [], ...over,
+    hospital: NULL, billNumber: NULL, billDate: NULL, printedTotal: NULL, roomType: NULL, roomRate: NULL, roomDays: NULL, lineItems: [], tamperSigns: [], ...over,
   }
 }
 

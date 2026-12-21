@@ -43,6 +43,16 @@ describe('decide', () => {
     expect(decide({ adjudication: adj([line(51300, 51300), line(400, 0, ['5.1']), line(250, 0, ['5.1'])]), fraud: [], missing: [], cfg }).decision).toBe('approve')
   })
 
+  it('non-payables above the configured share of the bill make it a partial (gold CLM002: 3000 of 32900)', () => {
+    const a = adj([line(29900, 29900), line(1200, 0, ['5.1']), line(1200, 0, ['5.1']), line(600, 0, ['5.1'])])
+    expect(decide({ adjudication: a, fraud: [], missing: [], cfg }).decision).toBe('partial')
+  })
+
+  it('non-payables within the share stay an approve (gold CLM017: 2050 of 133450)', () => {
+    const a = adj([line(131400, 131400), line(1200, 0, ['5.1']), line(250, 0, ['5.1']), line(600, 0, ['5.1'])])
+    expect(decide({ adjudication: a, fraud: [], missing: [], cfg }).decision).toBe('approve')
+  })
+
   it('a room-rent deduction is a partial', () => {
     expect(decide({ adjudication: adj([line(10000, 6000, ['4.1'])]), fraud: [], missing: [], cfg }).decision).toBe('partial')
   })

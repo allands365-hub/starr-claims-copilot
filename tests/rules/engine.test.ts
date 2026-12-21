@@ -94,6 +94,13 @@ describe('hand-checked amounts (v1)', () => {
     expect(a.payable).toBe(18000)
   })
 
+  it('each line is paid in whole rupees, rounded per line before adding up (gold CLM010)', () => {
+    const a = adjudicate(input(v1, 'family', [line('room_rent', 43200, { qty: 4 }), line('nursing', 3200), line('doctor_visit', 4800),
+      line('pharmacy', 7000), line('diagnostic', 4600), line('consumable', 4100)], { admissionDate: '2026-10-14', dischargeDate: '2026-10-18' }))
+    expect(a.lines.map(l => l.payable)).toEqual([24000, 1778, 2667, 7000, 4600, 4100])
+    expect(a.payable).toBe(44145)
+  })
+
   it('room days fall back to the printed quantity, then the length of stay', () => {
     const byQty = adjudicate(input(v1, 'family', [line('room_rent', 24000, { qty: 3 })]))
     expect(byQty.payable).toBe(18000)
@@ -104,6 +111,11 @@ describe('hand-checked amounts (v1)', () => {
   it('smart: room cap is 1% of sum insured per day', () => {
     const a = adjudicate(input(v1, 'smart', [line('room_rent', 2 * 6000, { days: 2 })], { policy: policy('smart', { sumInsured: 300000 }) }))
     expect(a.payable).toBe(6000)
+  })
+
+  it('a percentage room cap shows its working, so an officer can check it against clause 4.1', () => {
+    const a = adjudicate(input(v1, 'smart', [line('room_rent', 2 * 6000, { days: 2 })], { policy: policy('smart', { sumInsured: 300000 }) }))
+    expect(a.lines[0].reason).toContain('1% of the sum insured of INR 3,00,000')
   })
 
   it('ICU rent uses the ICU cap', () => {

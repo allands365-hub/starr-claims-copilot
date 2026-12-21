@@ -1,0 +1,209 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Iyer",
+  "quote": "Naveen Iyer",
+  "box": [
+   182,
+   269,
+   198,
+   381
+  ]
+ },
+ "age": {
+  "value": 56,
+  "quote": "56",
+  "box": [
+   206,
+   267,
+   219,
+   290
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   206,
+   310,
+   219,
+   327
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   257,
+   267,
+   270,
+   370
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-20",
+  "quote": "2026-10-20",
+  "box": [
+   283,
+   267,
+   295,
+   370
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   43,
+   46,
+   67,
+   303
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/65010",
+  "quote": "APO/2026/65010",
+  "box": [
+   132,
+   269,
+   146,
+   429
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-20",
+  "quote": "2026-10-20",
+  "box": [
+   158,
+   267,
+   170,
+   370
+  ]
+ },
+ "printedTotal": {
+  "value": 84900,
+  "quote": "84,900.00",
+  "box": [
+   562,
+   781,
+   577,
+   888
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 50400,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n50,400.00",
+   "box": [
+    346,
+    47,
+    360,
+    888
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n4,800.00",
+   "box": [
+    372,
+    47,
+    387,
+    888
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 7200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n7,200.00",
+   "box": [
+    397,
+    47,
+    412,
+    888
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 11100,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n11,100.00",
+   "box": [
+    422,
+    47,
+    437,
+    888
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6400,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n6,400.00",
+   "box": [
+    447,
+    47,
+    462,
+    888
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n4,000.00",
+   "box": [
+    472,
+    47,
+    486,
+    888
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries\n400.00",
+   "box": [
+    498,
+    47,
+    510,
+    888
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant\n600.00",
+   "box": [
+    522,
+    47,
+    537,
+    888
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

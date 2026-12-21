@@ -1,12 +1,13 @@
 // Gemini reader: all of a claim's pages in one call, each page as an inline part, JSON out.
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenAI, type ThinkingLevel } from '@google/genai'
 import type { ReaderProvider } from './index'
 import { claimReadJsonSchema, READ_PROMPT } from './schema'
 
-export function geminiReader(apiKey = process.env.GEMINI_API_KEY!, model = process.env.GEMINI_MODEL || 'gemini-3.5-flash'): ReaderProvider {
+export function geminiReader(apiKey = process.env.GEMINI_API_KEY!, model = process.env.GEMINI_MODEL || 'gemini-3.5-flash',
+  thinking = process.env.GEMINI_THINKING || ''): ReaderProvider {
   const ai = new GoogleGenAI({ apiKey })
   return {
-    name: 'gemini', model,
+    name: 'gemini', model, variant: thinking || undefined,
     async read(pages, refs) {
       const parts: object[] = [{ text: READ_PROMPT }]
       pages.forEach((p, i) => {
@@ -16,7 +17,10 @@ export function geminiReader(apiKey = process.env.GEMINI_API_KEY!, model = proce
       const res = await ai.models.generateContent({
         model,
         contents: [{ role: 'user', parts }],
-        config: { temperature: 0, responseMimeType: 'application/json', responseJsonSchema: claimReadJsonSchema() },
+        config: {
+          temperature: 0, responseMimeType: 'application/json', responseJsonSchema: claimReadJsonSchema(),
+          ...(thinking ? { thinkingConfig: { thinkingLevel: thinking.toUpperCase() as ThinkingLevel } } : {}),
+        },
       })
       const u = res.usageMetadata
       let json: unknown = null

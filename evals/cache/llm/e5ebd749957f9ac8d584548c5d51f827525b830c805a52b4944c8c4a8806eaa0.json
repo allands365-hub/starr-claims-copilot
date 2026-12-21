@@ -1,0 +1,196 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Joshi",
+  "quote": "Anita Joshi",
+  "box": [
+   179,
+   255,
+   192,
+   356
+  ]
+ },
+ "age": {
+  "value": 50,
+  "quote": "50",
+  "box": [
+   201,
+   256,
+   214,
+   277
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   201,
+   290,
+   213,
+   301
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-15",
+  "quote": "2026-11-15",
+  "box": [
+   246,
+   255,
+   258,
+   359
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   268,
+   256,
+   280,
+   357
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   45,
+   60,
+   65,
+   622
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/96594",
+  "quote": "SUN/2026/96594",
+  "box": [
+   134,
+   256,
+   148,
+   417
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   157,
+   256,
+   169,
+   358
+  ]
+ },
+ "printedTotal": {
+  "value": 45150,
+  "quote": "45,150.00",
+  "box": [
+   519,
+   788,
+   532,
+   888
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 21600,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n21,600.00",
+   "box": [
+    356,
+    56,
+    371,
+    856
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 1600,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n1,600.00",
+   "box": [
+    379,
+    56,
+    394,
+    857
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n2,400.00",
+   "box": [
+    401,
+    56,
+    417,
+    858
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 8400,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n8,400.00",
+   "box": [
+    424,
+    56,
+    439,
+    857
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6800,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n6,800.00",
+   "box": [
+    446,
+    56,
+    461,
+    858
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4100,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n4,100.00",
+   "box": [
+    469,
+    57,
+    484,
+    858
+   ]
+  },
+  {
+   "description": "Documentation charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Documentation charges\n250.00",
+   "box": [
+    491,
+    57,
+    506,
+    858
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

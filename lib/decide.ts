@@ -4,10 +4,15 @@ import type { Adjudication, Decision, FraudSignal } from '@/lib/types'
 import type { RulesConfig } from '@/lib/rules/config'
 
 // Named rules for when a claim with deductions still counts as "approve"; the rules config picks one.
-export const APPROVE_PREDICATES: Record<string, (a: Adjudication) => boolean> = {
-  // Paid in full, apart from items the policy never pays for (5.1). Caps, sub-limits and co-pay make it partial.
-  payable_equals_billed_minus_non_payables: a =>
-    a.adjustments.length === 0 && a.lines.every(l => l.payable === l.billed || l.clauseIds.every(id => id === '5.1')),
+const onlyNonPayables = (a: Adjudication) =>
+  a.adjustments.length === 0 && a.lines.every(l => l.payable === l.billed || l.clauseIds.every(id => id === '5.1'))
+
+export const APPROVE_PREDICATES: Record<string, (a: Adjudication, cfg: RulesConfig) => boolean> = {
+  // Paid in full apart from items the policy never pays for (5.1). Caps, sub-limits and co-pay make it partial.
+  payable_equals_billed_minus_non_payables: a => onlyNonPayables(a),
+  // As above, but only while the 5.1 items are a small share of the bill (threshold in the rules config).
+  non_payables_within_pct: (a, cfg) =>
+    onlyNonPayables(a) && (a.totalBilled - a.payable) <= (a.totalBilled * (cfg.decision.approveMaxNonPayablePct ?? 0)) / 100,
   paid_in_full: a => a.payable >= a.totalBilled,
 }
 
@@ -26,6 +31,6 @@ export function decide(a: { adjudication: Adjudication | null; fraud: FraudSigna
   if (adj.payable <= 0) return { decision: 'reject', reasons: ['Nothing in the bill is payable under the policy'] }
   const approve = APPROVE_PREDICATES[a.cfg.decision.approveWhen]
   if (!approve) throw new Error(`Unknown approve rule ${a.cfg.decision.approveWhen}`)
-  if (approve(adj)) return { decision: 'approve', reasons: ['Payable as per policy'] }
+  if (approve(adj, a.cfg)) return { decision: 'approve', reasons: ['Payable as per policy'] }
   return { decision: 'partial', reasons: [...new Set([...adj.lines.filter(l => l.payable < l.billed).map(l => l.reason), ...adj.adjustments.map(x => x.reason)])] }
 }

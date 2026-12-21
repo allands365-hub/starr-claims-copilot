@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Shobha Kulkarni",
+  "quote": "Shobha Kulkarni",
+  "box": [
+   156,
+   348,
+   169,
+   492
+  ]
+ },
+ "age": {
+  "value": 58,
+  "quote": "58",
+  "box": [
+   186,
+   348,
+   201,
+   370
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   218,
+   348,
+   229,
+   358
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-25",
+  "quote": "2026-10-25",
+  "box": [
+   280,
+   348,
+   292,
+   446
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-28",
+  "quote": "2026-10-28",
+  "box": [
+   310,
+   348,
+   323,
+   448
+  ]
+ },
+ "diagnosis": {
+  "value": "Acute appendicitis (K35.8)",
+  "quote": "Acute appendicitis (K35.8)",
+  "box": [
+   342,
+   347,
+   359,
+   567
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   40,
+   51,
+   61,
+   570
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

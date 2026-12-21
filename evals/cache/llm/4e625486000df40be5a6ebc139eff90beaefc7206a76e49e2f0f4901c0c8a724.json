@@ -1,0 +1,209 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Mohan Joshi",
+  "quote": "Mohan Joshi",
+  "box": [
+   192,
+   239,
+   207,
+   350
+  ]
+ },
+ "age": {
+  "value": 36,
+  "quote": "36",
+  "box": [
+   220,
+   239,
+   236,
+   260
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   220,
+   281,
+   236,
+   298
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-04",
+  "quote": "2026-10-04",
+  "box": [
+   276,
+   239,
+   291,
+   331
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-07",
+  "quote": "2026-10-07",
+  "box": [
+   304,
+   239,
+   320,
+   331
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   48,
+   56,
+   73,
+   604
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/42934",
+  "quote": "SUN/2026/42934",
+  "box": [
+   136,
+   239,
+   155,
+   399
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-07",
+  "quote": "2026-10-07",
+  "box": [
+   164,
+   239,
+   180,
+   331
+  ]
+ },
+ "printedTotal": {
+  "value": 53200,
+  "quote": "53,200.00",
+  "box": [
+   622,
+   762,
+   642,
+   863
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 32400,
+   "qty": 3,
+   "rate": 10800,
+   "quote": "Room rent\n32,400.00",
+   "box": [
+    383,
+    62,
+    403,
+    856
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n2,400.00",
+   "box": [
+    411,
+    62,
+    432,
+    857
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 3600,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n3,600.00",
+   "box": [
+    439,
+    63,
+    461,
+    857
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 7700,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n7,700.00",
+   "box": [
+    468,
+    62,
+    489,
+    857
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 2900,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n2,900.00",
+   "box": [
+    497,
+    62,
+    519,
+    857
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 1800,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n1,800.00",
+   "box": [
+    525,
+    62,
+    546,
+    857
+   ]
+  },
+  {
+   "description": "Admission kit",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Admission kit\n1,200.00",
+   "box": [
+    553,
+    62,
+    574,
+    857
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges\n1,200.00",
+   "box": [
+    582,
+    62,
+    603,
+    857
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

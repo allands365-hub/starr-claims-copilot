@@ -3,7 +3,7 @@
 import { z } from 'zod'
 
 // Bump when the prompt or schema changes: it is part of the read cache key.
-export const PROMPT_VERSION = 'read-v1'
+export const PROMPT_VERSION = 'read-v2'
 
 const box = z.array(z.number()).length(4).nullable()
 const text = z.object({ value: z.string().nullable(), quote: z.string().nullable(), box })
@@ -18,6 +18,7 @@ export const rawPageSchema = z.object({
   patientName: text, age: num, gender: text,
   admissionDate: text, dischargeDate: text, diagnosis: text,
   hospital: text, billNumber: text, billDate: text, printedTotal: num,
+  roomType: text, roomRate: num, roomDays: num,
   lineItems: z.array(z.object({
     description: z.string(), amount: z.number(), qty: z.number().nullable(), rate: z.number().nullable(),
     quote: z.string().nullable(), box,
@@ -44,6 +45,7 @@ Rules:
 - Copy values exactly as printed (dates as printed, names as printed). Amounts are numbers in rupees with no commas or currency symbols.
 - Never add up amounts and never compute a total. printedTotal is only the grand total printed on a bill.
 - pageType must be one of bill, discharge, prescription, id, other. Lab and investigation reports are "other" with subtype "lab_report".
+- roomType, roomRate, roomDays: the room the patient stayed in, as printed on the bill or discharge summary (e.g. "Room: ICU @ Rs 5,400/day x 2" gives roomType "ICU", roomRate 5400, roomDays 2). roomType as printed (ICU, General ward, Private, ...).
 - lineItems: every charge line on a bill, in printed order. qty and rate only when printed (e.g. "3 days @ 8,000" gives qty 3, rate 8000).
 - For every value give "quote", the exact text it came from, and "box", its position as [ymin, xmin, ymax, xmax] normalised to 0-1000.
 - language: the main language of the page as an ISO code (en, hi, ...). If the page is in Hindi, give values in English (transliterate names, translate the diagnosis) and keep the original text in quote.
