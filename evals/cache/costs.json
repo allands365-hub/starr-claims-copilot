@@ -278,5 +278,19 @@
    "push": 2,
    "reconcile": 2
   }
+ },
+ "CLM-H01": {
+  "usd": 0.013046,
+  "stepMs": {
+   "fetch": 70,
+   "read": 448,
+   "policy": 6608,
+   "reason": 5731,
+   "adjudicate": 34,
+   "fraud": 11,
+   "finalize": 15,
+   "push": 3,
+   "reconcile": 6
+  }
  }
 }

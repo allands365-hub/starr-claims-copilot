@@ -1,0 +1,58 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "category": "room_rent",
+   "clauseIds": [
+    "2.1",
+    "4.1"
+   ],
+   "citation": "room rent"
+  },
+  {
+   "id": "L2",
+   "category": "nursing",
+   "clauseIds": [
+    "2.1",
+    "4.2"
+   ],
+   "citation": "nursing"
+  },
+  {
+   "id": "L3",
+   "category": "doctor_visit",
+   "clauseIds": [
+    "2.1",
+    "4.2"
+   ],
+   "citation": "doctor visit charges"
+  },
+  {
+   "id": "L4",
+   "category": "pharmacy",
+   "clauseIds": [
+    "2.1",
+    "4.2"
+   ],
+   "citation": "Pharmacy"
+  },
+  {
+   "id": "L5",
+   "category": "diagnostic",
+   "clauseIds": [
+    "2.1",
+    "4.2"
+   ],
+   "citation": "diagnostics"
+  },
+  {
+   "id": "L6",
+   "category": "non_payable",
+   "clauseIds": [
+    "5.1"
+   ],
+   "citation": "diet charges for attendant"
+  }
+ ],
+ "diagnosis": null
+}

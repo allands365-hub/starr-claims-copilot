@@ -18,7 +18,9 @@ import type { ReaderProvider } from '../lib/reader'
 import type { TextLLM } from '../lib/reason/categorise'
 import type { EvalResult, GoldClaim, Plan } from '../lib/types'
 
-const GOLD_DIR = 'evals/gold', CACHE = 'evals/cache/llm', JUDGE_CACHE = 'evals/cache/judge', CORE_FX = 'evals/core-fixtures'
+// --set hindi switches to evals/hindi (synthetic Hindi claims); the default is the pack's 20-claim gold set.
+const SET = process.argv.includes('--set') ? process.argv[process.argv.indexOf('--set') + 1] : 'gold'
+const GOLD_DIR = `evals/${SET}`, CACHE = 'evals/cache/llm', JUDGE_CACHE = 'evals/cache/judge', CORE_FX = 'evals/core-fixtures'
 const COSTS = 'evals/cache/costs.json'
 const arg = (name: string) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : undefined)
 const USD_INR = Number(process.env.USD_INR ?? 85)
@@ -180,7 +182,7 @@ function markdown(s: ReturnType<typeof summarise>, rows: EvalRow[], mode: string
 async function main() {
   const record = process.argv.includes('--record'), target = arg('--target'), only = arg('--only')?.split(',')
   const mode = target ? `target ${target}` : record ? 'record' : 'offline'
-  let gold = JSON.parse(readFileSync(path.join(GOLD_DIR, 'gold_set_20.json'), 'utf8')) as GoldClaim[]
+  let gold = JSON.parse(readFileSync(path.join(GOLD_DIR, SET === 'gold' ? 'gold_set_20.json' : 'gold_set.json'), 'utf8')) as GoldClaim[]
   if (only) gold = gold.filter(g => only.includes(g.claim_id))
   const index = new Map((JSON.parse(readFileSync(path.join(GOLD_DIR, 'claims_index.json'), 'utf8')) as { claim_id: string; policy_number: string }[]).map(c => [c.claim_id, c.policy_number]))
   mkdirSync(CORE_FX, { recursive: true })
@@ -193,7 +195,7 @@ async function main() {
   const s = summarise(rows, judged)
   const md = markdown(s, rows, mode, arg('--label') ?? '')
   console.log('\n' + md)
-  if (!only) {
+  if (!only && SET === 'gold') {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)
     mkdirSync('evals/results', { recursive: true })
     writeFileSync(`evals/results/${stamp}.json`, JSON.stringify({ mode, summary: s, rows }, null, 1))

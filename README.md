@@ -84,7 +84,7 @@ These are pilot test accounts for synthetic data only, published here because th
 | G2 | Audit trail of every automated and human decision | Done | `audit_events`, `/audit`, per-claim trail |
 | Bonus | Docker Compose install for on-prem | Done | `docker compose up -d --build` (Postgres 16 + app, files on a local volume, migrations on start) |
 | Bonus | Officer chat grounded on one claim's documents | Done | "Ask about this claim" on the claim view; answers cite pages and are audited |
-| Bonus | Handwritten Hindi documents | Reader supports it (Gemini only, never the fallback) | No Hindi pages in the pack to measure on |
+| Bonus | Handwritten Hindi documents | Done | Synthetic Hindi claim ([evals/hindi](evals/hindi/README.md)): handwritten Hindi prescription, Hindi bill and discharge summary with Devanagari dates. 100% fields, payable and decision; `npm run eval -- --set hindi`. Hindi pages are never accepted from the fallback reader. |
 
 **Test hook** (enabled by `EVAL_HOOK_ENABLED=true`):
 - `POST /api/eval/claims` takes `{claim_id, policy_number, files, network}` and returns `{status_url}`.

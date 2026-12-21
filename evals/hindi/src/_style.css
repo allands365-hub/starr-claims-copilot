@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700&family=Kalam:wght@400;700&display=swap');
+body { margin: 0; background: #fff; }
+.page { width: 794px; min-height: 1123px; padding: 60px 64px; box-sizing: border-box; font-family: 'Noto Sans Devanagari', sans-serif; color: #111; font-size: 18px; }
+h1 { font-size: 30px; margin: 0 0 4px; } h2 { font-size: 22px; margin: 28px 0 14px; }
+.muted { color: #555; font-size: 15px; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; } td { padding: 6px 0; } td.r { text-align: right; font-family: monospace; font-size: 18px; }
+tr.total td { border-top: 2px solid #111; font-weight: 700; padding-top: 10px; }
+.kv td:first-child { font-weight: 700; width: 210px; }
+.hand { font-family: 'Kalam', cursive; font-size: 30px; line-height: 1.7; color: #1a1a3a; }
+.card { width: 620px; min-height: 0; border: 2px solid #333; border-radius: 12px; padding: 0; font-family: Arial, sans-serif; }
+.card .band { background: #333; color: #fff; padding: 18px 24px; font-size: 26px; font-weight: 700; }
+.card table { margin: 18px 24px; width: auto; } .card td { padding: 6px 18px 6px 0; font-size: 20px; }

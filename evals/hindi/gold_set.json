@@ -1,0 +1,14 @@
+[
+ {
+  "claim_id": "CLM-H01",
+  "decision": "approve",
+  "payable_amount": 26700,
+  "reason": "Payable as per policy (attendant diet 300 non-payable, 1.1% of the bill)",
+  "policy_clauses": ["5.1"],
+  "patient_name": "Geeta Menon",
+  "admission_date": "2026-12-01",
+  "discharge_date": "2026-12-04",
+  "diagnosis": "Dengue fever",
+  "total_billed": 27000
+ }
+]

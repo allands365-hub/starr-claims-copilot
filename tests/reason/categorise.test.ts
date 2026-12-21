@@ -65,7 +65,7 @@ describe('categorise', () => {
     const cache = memoryCache()
     const lines = [li('Room rent'), li('Bio-medical waste handling')]
     const llm = fakeLLM(() => ({
-      lines: [{ id: lines[1].id, category: 'consumable', clauseIds: ['4.2'], citation: 'Pharmacy, implants, consumables and diagnostics are not reduced.' }],
+      lines: [{ id: 'L1', category: 'consumable', clauseIds: ['4.2'], citation: 'Pharmacy, implants, consumables and diagnostics are not reduced.' }],
       diagnosis: null,
     }))
     const r = await categorise(lines, 'Dengue fever', 'family', cfg, { llm, cache })
@@ -73,6 +73,18 @@ describe('categorise', () => {
     expect(r.lines[1]).toMatchObject({ category: 'consumable', by: 'llm', clauseIds: ['4.2'] })
     await categorise(lines, 'Dengue fever', 'family', cfg, { llm, cache })
     expect(llm.calls).toBe(1)
+  })
+
+  it('the cache hits for the same bill lines in a different run (line ids carry random file ids)', async () => {
+    const cache = memoryCache()
+    const runA = [{ ...li('Bio-medical waste handling', 700), id: 'fileA#1#0' }]
+    const runB = [{ ...li('Bio-medical waste handling', 700), id: 'fileB#1#0' }]
+    const llm = fakeLLM(p => ({ lines: [{ id: p.includes('L1') ? 'L1' : 'x', category: 'consumable', clauseIds: [], citation: '' }], diagnosis: null }))
+    const a = await categorise(runA, 'Dengue fever', 'family', cfg, { llm, cache })
+    const b = await categorise(runB, 'Dengue fever', 'family', cfg, { llm, cache })
+    expect(llm.calls).toBe(1)
+    expect([a.lines[0].category, b.lines[0].category]).toEqual(['consumable', 'consumable'])
+    expect(b.lines[0].id).toBe('fileB#1#0')
   })
 
   it('never lets the LLM override a non-payable keyword', async () => {
@@ -83,14 +95,14 @@ describe('categorise', () => {
 
   it('replaces a citation that is not real policy text with the verbatim clause', async () => {
     const lines = [li('Mystery item')]
-    const llm = fakeLLM(() => ({ lines: [{ id: lines[0].id, category: 'non_payable', clauseIds: ['5.1'], citation: 'Mystery items are excluded.' }], diagnosis: null }))
+    const llm = fakeLLM(() => ({ lines: [{ id: 'L1', category: 'non_payable', clauseIds: ['5.1'], citation: 'Mystery items are excluded.' }], diagnosis: null }))
     const r = await categorise(lines, null, 'senior', cfg, { llm, cache: memoryCache() })
     expect(r.lines[0].citation).toBe(clauseText(cfg, 'senior', '5.1'))
   })
 
   it('drops clause ids that do not exist and categories outside the list', async () => {
     const lines = [li('Mystery item')]
-    const llm = fakeLLM(() => ({ lines: [{ id: lines[0].id, category: 'luxury', clauseIds: ['9.9'], citation: '' }], diagnosis: null }))
+    const llm = fakeLLM(() => ({ lines: [{ id: 'L1', category: 'luxury', clauseIds: ['9.9'], citation: '' }], diagnosis: null }))
     const r = await categorise(lines, null, 'family', cfg, { llm, cache: memoryCache() })
     expect(r.lines[0]).toMatchObject({ category: 'other_payable', clauseIds: [] })
   })

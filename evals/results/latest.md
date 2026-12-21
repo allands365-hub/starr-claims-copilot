@@ -1,4 +1,4 @@
-# Gold-set eval — 2026-12-21T10:45Z (target https://starr-claims-copilot.vercel.app, live Vercel black-box)
+# Gold-set eval — 2026-12-21T11:19Z (offline)
 
 Claims: 20
 
@@ -13,11 +13,19 @@ Claims: 20
 | Field F1 discharge_date | 95.0% |
 | Field F1 diagnosis | 100.0% |
 | Field F1 total_billed | 100.0% |
-| Diagnosis, judged same/narrower | n/a% |
-| Citations supporting their deduction (judged) | n/a% |
+| Diagnosis, judged same/narrower | 100% |
+| Citations supporting their deduction (judged) | 100% |
 | Fraud flags precision / recall | 100% / 100% (tp 2, fp 0, fn 0) |
-| Cost per claim (first read, uncached) | INR 0 |
-| Median latency end_to_end | 24.4 s |
+| Cost per claim (first read, uncached) | INR 3.06 |
+| Median latency fetch | 0.0 s |
+| Median latency read | 13.2 s |
+| Median latency policy | 8.0 s |
+| Median latency reason | 0.0 s |
+| Median latency adjudicate | 0.0 s |
+| Median latency fraud | 0.0 s |
+| Median latency finalize | 0.0 s |
+| Median latency push | 0.0 s |
+| Median latency reconcile | 0.0 s |
 
 | Claim | Decision (got / gold) | Payable (got / gold) | Flags |
 |---|---|---|---|

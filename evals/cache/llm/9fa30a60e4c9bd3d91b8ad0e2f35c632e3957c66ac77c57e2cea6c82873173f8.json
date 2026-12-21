@@ -1,0 +1,213 @@
+{
+ "ref": "P1",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "hi",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Menon",
+  "quote": "गीता मेनन",
+  "box": [
+   234,
+   345,
+   248,
+   422
+  ]
+ },
+ "age": {
+  "value": 52,
+  "quote": "52",
+  "box": [
+   264,
+   345,
+   277,
+   363
+  ]
+ },
+ "gender": {
+  "value": "Female",
+  "quote": "महिला",
+  "box": [
+   264,
+   381,
+   277,
+   434
+  ]
+ },
+ "admissionDate": {
+  "value": "01/12/2026",
+  "quote": "01/12/2026",
+  "box": [
+   325,
+   345,
+   339,
+   452
+  ]
+ },
+ "dischargeDate": {
+  "value": "04/12/2026",
+  "quote": "04/12/2026",
+  "box": [
+   355,
+   345,
+   368,
+   452
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "सनराइज़ मल्टीस्पेशलिटी अस्पताल",
+  "box": [
+   57,
+   79,
+   81,
+   575
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/77001",
+  "quote": "SUN/2026/77001",
+  "box": [
+   178,
+   345,
+   191,
+   502
+  ]
+ },
+ "billDate": {
+  "value": "04/12/2026",
+  "quote": "04/12/2026",
+  "box": [
+   208,
+   345,
+   221,
+   452
+  ]
+ },
+ "printedTotal": {
+  "value": 27000,
+  "quote": "27,000.00",
+  "box": [
+   645,
+   807,
+   658,
+   919
+  ]
+ },
+ "roomType": {
+  "value": "General ward",
+  "quote": "सामान्य वार्ड",
+  "box": [
+   384,
+   345,
+   399,
+   431
+  ]
+ },
+ "roomRate": {
+  "value": 4500,
+  "quote": "4,500",
+  "box": [
+   384,
+   477,
+   399,
+   526
+  ]
+ },
+ "roomDays": {
+  "value": 3,
+  "quote": "3",
+  "box": [
+   385,
+   589,
+   398,
+   599
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "कमरे का किराया",
+   "amount": 13500,
+   "qty": null,
+   "rate": null,
+   "quote": "कमरे का किराया\t13,500.00",
+   "box": [
+    456,
+    80,
+    471,
+    919
+   ]
+  },
+  {
+   "description": "नरसिंग शुल्क",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "नरसिंग शुल्क\t2,400.00",
+   "box": [
+    486,
+    80,
+    502,
+    919
+   ]
+  },
+  {
+   "description": "डॉक्टर विज़िट शुल्क",
+   "amount": 3000,
+   "qty": null,
+   "rate": null,
+   "quote": "डॉक्टर विज़िट शुल्क\t3,000.00",
+   "box": [
+    517,
+    80,
+    532,
+    919
+   ]
+  },
+  {
+   "description": "फार्मेसी",
+   "amount": 4200,
+   "qty": null,
+   "rate": null,
+   "quote": "फार्मेसी\t4,200.00",
+   "box": [
+    548,
+    80,
+    561,
+    919
+   ]
+  },
+  {
+   "description": "जांच (डायग्नोस्टिक्स)",
+   "amount": 3600,
+   "qty": null,
+   "rate": null,
+   "quote": "जांच (डायग्नोस्टिक्स)\t3,600.00",
+   "box": [
+    577,
+    80,
+    592,
+    919
+   ]
+  },
+  {
+   "description": "परिचारक के लिए भोजन",
+   "amount": 300,
+   "qty": null,
+   "rate": null,
+   "quote": "परिचारक के लिए भोजन\t300.00",
+   "box": [
+    608,
+    80,
+    622,
+    919
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

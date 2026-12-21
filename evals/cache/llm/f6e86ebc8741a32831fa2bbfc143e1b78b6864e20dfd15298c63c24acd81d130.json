@@ -1,0 +1,54 @@
+{
+ "lines": [
+  {
+   "id": "5a43ddd7-fc83-4798-bfe0-38df17d84fa3#1#0",
+   "category": "room_rent",
+   "clauseIds": [
+    "2.1",
+    "4.1"
+   ],
+   "citation": "room rent"
+  },
+  {
+   "id": "5a43ddd7-fc83-4798-bfe0-38df17d84fa3#1#1",
+   "category": "nursing",
+   "clauseIds": [
+    "2.1"
+   ],
+   "citation": "nursing"
+  },
+  {
+   "id": "5a43ddd7-fc83-4798-bfe0-38df17d84fa3#1#2",
+   "category": "doctor_visit",
+   "clauseIds": [
+    "2.1"
+   ],
+   "citation": "doctor and surgeon fees"
+  },
+  {
+   "id": "5a43ddd7-fc83-4798-bfe0-38df17d84fa3#1#3",
+   "category": "pharmacy",
+   "clauseIds": [
+    "2.1"
+   ],
+   "citation": "medicines"
+  },
+  {
+   "id": "5a43ddd7-fc83-4798-bfe0-38df17d84fa3#1#4",
+   "category": "diagnostic",
+   "clauseIds": [
+    "2.1"
+   ],
+   "citation": "diagnostics"
+  },
+  {
+   "id": "5a43ddd7-fc83-4798-bfe0-38df17d84fa3#1#5",
+   "category": "non_payable",
+   "clauseIds": [
+    "5.1"
+   ],
+   "citation": "diet charges for attendant"
+  }
+ ],
+ "diagnosis": null
+}

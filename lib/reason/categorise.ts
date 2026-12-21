@@ -11,7 +11,8 @@ export interface TextLLM {
   json(prompt: string, schema: object): Promise<{ json: unknown; inTokens: number; outTokens: number }>
 }
 
-export const REASON_PROMPT_VERSION = 'reason-v1'
+// Bump when the prompt changes: it is part of the cache key.
+export const REASON_PROMPT_VERSION = 'reason-v2'
 
 const words = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `
 // Whole-word match, also accepting a plural ("Diagnostics" matches "diagnostic").
@@ -69,7 +70,7 @@ For each line, choose a category from: ${CATEGORIES.join(', ')}.
 ${diagnosis ? `\nAlso map the diagnosis "${diagnosis}": waitingGroup is one of cataract, hernia, knee, hysterectomy, kidney_stone, none (per clause 3.2); accident true if caused by an accident or injury; cataractEyes is the number of eyes operated (0 if not cataract).` : '\nSet diagnosis to null.'}
 
 Lines:
-${lines.map(l => `${l.id}: ${l.description} (INR ${l.amount})`).join('\n')}`
+${lines.map((l, i) => `L${i + 1}: ${l.description} (INR ${l.amount})`).join('\n')}`
 }
 
 function checkCitation(cfg: RulesConfig, plan: Plan, clauseIds: string[], citation: string) {
@@ -99,7 +100,8 @@ export async function categorise(lines: LineItem[], diagnosis: string | null, pl
   let llmCalled = false
   if (unknown.length || askDiagnosis) {
     if (!deps.llm) throw new Error('LLM needed to categorise lines but none configured')
-    const key = hashKey(REASON_PROMPT_VERSION, cfg.version, plan, JSON.stringify(unknown.map(l => [l.id, l.description, l.amount])), askDiagnosis ? diagnosis! : '')
+    // Keyed on what the lines say, not their ids (which carry per-run file ids), so a reprocessed or resent claim hits.
+    const key = hashKey(REASON_PROMPT_VERSION, cfg.version, plan, JSON.stringify(unknown.map(l => [l.description, l.amount])), askDiagnosis ? diagnosis! : '')
     let answer = (await deps.cache.get(key)) as z.infer<typeof llmAnswer> | null
     if (!answer) {
       const t0 = Date.now()
@@ -111,8 +113,8 @@ export async function categorise(lines: LineItem[], diagnosis: string | null, pl
       await deps.cache.set(key, answer)
       llmCalled = true
     }
-    for (const l of unknown) {
-      const a = answer.lines.find(x => x.id === l.id)
+    for (const [i, l] of unknown.entries()) {
+      const a = answer.lines.find(x => x.id === `L${i + 1}`)
       const category = (CATEGORIES as readonly string[]).includes(a?.category ?? '') ? (a!.category as Category) : 'other_payable'
       const cite = checkCitation(cfg, plan, a?.clauseIds ?? [], a?.citation ?? '')
       out.set(l.id, { ...l, category, days: null, by: 'llm', ...cite })

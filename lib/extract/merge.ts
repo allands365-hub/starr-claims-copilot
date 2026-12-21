@@ -20,9 +20,12 @@ export function applyRoomInfo(lines: CategorisedLine[], room: Room): Categorised
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
 
+// Hindi documents often print digits in Devanagari (०१/१२/२०२६): map them to ASCII before parsing.
+const asciiDigits = (s: string) => s.replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x0966))
+
 export function normDate(s: string | null): string | null {
   if (!s) return null
-  const t = s.trim().toLowerCase()
+  const t = asciiDigits(s).trim().toLowerCase()
   const iso = (y: number, m: number, d: number) => {
     if (y < 100) y += 2000
     const dt = new Date(Date.UTC(y, m - 1, d))
@@ -40,7 +43,7 @@ export function normDate(s: string | null): string | null {
 export function normAmount(s: string | number | null): number | null {
   if (s === null || s === undefined) return null
   if (typeof s === 'number') return Math.round(s)
-  const m = s.replace(/rs\.?|inr|₹|\/-|,|\s/gi, '').match(/-?\d+(\.\d+)?/)
+  const m = asciiDigits(s).replace(/rs\.?|inr|₹|\/-|,|\s/gi, '').match(/-?\d+(\.\d+)?/)
   return m ? Math.round(Number(m[0])) : null
 }
 

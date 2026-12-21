@@ -99,6 +99,10 @@ describe('normalisers', () => {
     expect(normDate('not a date')).toBeNull()
     expect(normDate(null)).toBeNull()
   })
+  it('dates and amounts written in Devanagari digits (Hindi discharge summary in evals/hindi)', () => {
+    expect(normDate('०१/१२/२०२६')).toBe('2026-12-01')
+    expect(normAmount('२७,०००')).toBe(27000)
+  })
   it('amounts', () => {
     expect(normAmount('₹ 51,950.00')).toBe(51950)
     expect(normAmount('Rs. 1,20,000/-')).toBe(120000)
