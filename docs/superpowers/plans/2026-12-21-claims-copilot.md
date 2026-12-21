@@ -23,6 +23,7 @@
 - `jose` (session cookie)
 - `pdfjs-dist` (browser only)
 - `vitest`
+- `@electric-sql/pglite` plus `@electric-sql/pglite-socket` (dev only). These run an in-process Postgres for DB tests and the offline eval, so no Docker and no cloud DB are needed. `lib/db.ts` connects to whatever `DATABASE_URL` points at.
 - Tailwind
 
 **Spec:** `docs/superpowers/specs/2026-12-21-claims-copilot-design.md`. Read it first; section numbers below (§) refer to it.
@@ -119,7 +120,8 @@ export const PROPORTIONAL: readonly Category[] = ['nursing','doctor_visit','surg
 export type Box = [number, number, number, number]          // Gemini [ymin,xmin,ymax,xmax], 0–1000
 export interface Source { fileId: string; page: number; box: Box | null; quote: string }
 export interface Field<T> { value: T | null; source: Source | null }
-export interface LineItem { id: string; description: string; amount: number; billKey: string; source: Source }
+export interface LineItem { id: string; description: string; amount: number; qty: number | null; rate: number | null;  // qty/rate as printed (e.g. "3 days @ 8,000")
+  billKey: string; source: Source }
 export interface PageRead { fileId: string; page: number; pageType: PageType; subtype: string | null;
   language: string; handwritten: boolean; patientName: Field<string>; age: Field<number>; gender: Field<string>;
   admissionDate: Field<string>; dischargeDate: Field<string>; diagnosis: Field<string>; hospital: Field<string>;
@@ -157,7 +159,7 @@ export interface EvalResult { decision: Decision; payable_amount: number; fields
   - `runs (run_id uuid PK, claim_id, source 'eval'|'internal_eval'|'officer'|'seed', policy_number, network bool, status, progress int, total_steps int, result jsonb, error text, received_at, ready_at, decided_at, pushed_at)`
   - `files`, `pages`, `fields`, `line_items`, `adjudications`, `fraud_flags`, `officer_actions`
   - `core_sessions`, `core_submissions (request_id PK)`
-  - `jobs (run_id, step, attempts, next_run_at, locked_until, last_error, done_at, PK(run_id, step))`
+  - `jobs (run_id, step, attempts, next_run_at, locked_until, last_error, started_at, done_at, PK(run_id, step))`. `started_at` and `done_at` give G1's latency per step.
   - `audit_events`, `officers`, `llm_calls`, `llm_cache (key PK, value jsonb)`
 
 - [ ] **Step 1: Scaffold.** `npx create-next-app@latest . --ts --app --tailwind --eslint --src-dir=false --import-alias "@/*"`. Then add the dependencies listed in Tech Stack, plus `vitest`.
@@ -173,7 +175,7 @@ export interface EvalResult { decision: Decision; payable_amount: number; fields
   - `scripts/migrate.ts` applies `db/migrations/*.sql` in order and records them in a `_migrations` table.
   - `app/api/health/route.ts` returns `{ok: true, db: <select 1 result>}`.
 - [ ] **Step 5: Run the tests.** Expected: PASS.
-- [ ] **Step 6: Provision.**
+- [ ] **Step 6: Provision.** Steps 6 and 8 touch Allan's accounts, so **ask Allan before doing them.**
   - Create a Supabase project in `ap-south-1` and a private Storage bucket `claims`.
   - Copy `GEMINI_API_KEY` from `F:\Claude_Files\edmik_modules\edmik_CA\tools\ocr-eval\.env` into the local `.env`. **Never into a tracked file.**
   - Run `npx tsx scripts/migrate.ts`.
@@ -247,7 +249,7 @@ export function ageAt(dob: string, date: string): number
 - **Order is fixed (spec §6.3):**
   1. Waiting periods (3.1 initial, unless accident; 3.2 specific group within 24 months) mean a `rejection` and `payable` 0.
   2. Non-payable lines are paid 0 (5.1).
-  3. Room-rent cap (4.1). The per-day cap comes from `fixed` or from `pctSumInsured × sumInsured / 100`. `days` is the line's `days`, or else the stay length (discharge − admission, minimum 1). The proportion is `min(1, cap/actualPerDay)`. Rent lines are paid at `cap × days`, and `PROPORTIONAL` lines are multiplied by the proportion (4.2).
+  3. Room-rent cap (4.1). The per-day cap comes from `fixed` or from `pctSumInsured × sumInsured / 100`. `days` is the line's `days`, then the printed `qty`, or else the stay length (discharge − admission, minimum 1). The proportion is `min(1, cap/actualPerDay)`. Rent lines are paid at `cap × days`, and `PROPORTIONAL` lines are multiplied by the proportion (4.2).
   4. Cataract sub-limit (4.3) at `cataractEyes × cataractPerEye`, applied to the sum after the earlier steps.
   5. Co-pay (6.1). The first matching `coPay` rule, using `ageAt(policy.dateOfBirth, admissionDate)`.
   6. Sum-insured ceiling.
@@ -464,6 +466,8 @@ export function nameMatch(a: string, b: string): number   // 0..1 token-set simi
   - `name_age_mismatch`:
     - any two page names, or a page name versus `policy.memberName`, with `nameMatch < 0.8`
     - or the age on any page differs from `ageAt(dob, admission)` by more than 1
+    - **Family Floater exception:** the patient may be any insured family member, not the policyholder. For `plan === 'family'`, compare names and ages **across documents only**, never against the core member record. This avoids false alarms on legitimate dependant claims.
+    - Test: a family-plan fixture whose patient differs from `memberName`, but is consistent across its documents, raises nothing.
   - The thresholds are constants exported for tuning in Task 10.
 
 - [ ] **Step 1: Write the failing tests.**
@@ -516,7 +520,7 @@ export function toEvalResponse(run: RunRow): { status: RunStatus; result: EvalRe
 
 - [ ] **Step 1: Write the failing tests.**
   - **Hook contract:** `toEvalResponse` on a ready run has exactly the keys in Global Constraints. Assert `Object.keys(result.fields)` equals the 5 contract names, deep-equal and sorted. `fraud_flags ⊆ FRAUD_FLAGS`, and `result === null` when not ready.
-  - **Lease:** two concurrent `advance(runId)` calls against a test database (`TEST_DATABASE_URL`, a local Postgres or a Supabase branch) give exactly one `'progressed'` and one `'idle'` (Review Focus 3).
+  - **Lease:** two concurrent `advance(runId)` calls against a test database (`tests/helpers/pgTest.ts` starts PGlite with a socket server on a random port, runs the migrations, and sets `DATABASE_URL`) give exactly one `'progressed'` and one `'idle'` (Review Focus 3).
   - **Retry:** a step that throws 4 times leaves the run `failed` with `error` set, never `processing` (Review Focus 1).
   - **POLICY_NOT_FOUND:** the run is ready with decision `query` (Review Focus 4).
   - **Same claim id twice:** `createRun` for the same `claimId` twice gives two different runIds (Review Focus 5).
@@ -548,7 +552,13 @@ export function summarise(rows: { claimId: string; pred: EvalResult; gold: GoldC
 - **`npm run eval -- [--live] [--target <baseUrl>]`:**
   - It sends each gold claim through the **real hook** of the target, with `source=internal_eval` via the header `x-eval-source: internal` (accepted only with `EVAL_INTERNAL_TOKEN`).
   - It writes `evals/results/<ISO>.json` and `.md`.
-  - Without `--live`, the reader and reasoning caches must hit. Any cache miss aborts with a list of the missing claims.
+  - **Offline mode (the default) needs no keys, no network and no cloud.**
+    - It runs the pipeline in-process against PGlite.
+    - The reader and reasoning results come from the committed `evals/cache/`.
+    - The core comes from `evals/core-fixtures/`: GetPolicy XML recorded per gold policy during the `--live` run, served through a `CoreTransport` built from those fixtures.
+    - Any cache miss aborts with a list of the missing claims.
+  - This is what makes G1 reproducible for a grader who clones the repo.
+  - `--live --target <url>` exercises the real deployed hook instead.
 - **Normalisation:** names are case- and honorific-insensitive. Dates use ISO equality. Amounts are integer-equal. Diagnosis uses case-insensitive token containment.
 - **Gold fraud truth:** a gold `reason` containing "7.4" maps to its flag ("does not match its line items" → `total_mismatch`, "Discharge date before admission" → `impossible_dates`).
 
@@ -718,8 +728,8 @@ export function turnaround(runs: RunRow[]): { p50ReceivedToReadyS: number; p50Re
 | Day | Tasks |
 |---|---|
 | 21 Dec | 1, 2, 3, 4 |
-| 22 Dec | 5, 6, 7, 8, 9 (live) |
-| 23 Dec | 15 at 10:00, then 10 |
+| 22 Dec | 5, 6, 7, 8, 9 (live), 10 (the harness and the first gold run, so the change request lands on a measured baseline) |
+| 23 Dec | 15 at 10:00, then the rest of 10's calibration |
 | 24 Dec | 11, 12 |
 | 25 Dec | 13, 14 |
 | 26 Dec | 16, 17 |
