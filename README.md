@@ -8,7 +8,7 @@ A claims copilot for a health insurer.
 - **Officers.** It puts everything in front of an officer, with every number linked to the spot on the page it came from.
 - **Core system.** It pushes the officer's decision to the insurer's SOAP core.
 
-**Live:** _deployment URL goes here once Vercel is connected_ · **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md) · **Rollout plan:** [docs/ROLLOUT.md](docs/ROLLOUT.md) · **Evals:** [evals/](evals/README.md) · **Changes:** [CHANGELOG.md](CHANGELOG.md)
+**Live:** https://starr-claims-copilot.vercel.app (sign in with a test login below) · **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md) · **Rollout plan:** [docs/ROLLOUT.md](docs/ROLLOUT.md) · **Evals:** [evals/](evals/README.md) · **Changes:** [CHANGELOG.md](CHANGELOG.md)
 
 ## How it decides (the short version)
 
