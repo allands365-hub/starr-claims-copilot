@@ -1,0 +1,84 @@
+{
+ "ref": "P3",
+ "pageType": "prescription",
+ "subtype": null,
+ "language": "en",
+ "handwritten": true,
+ "patientName": {
+  "value": "Geeta Das",
+  "quote": "Geeta Das",
+  "box": [
+   232,
+   218,
+   258,
+   321
+  ]
+ },
+ "age": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "gender": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "admissionDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dischargeDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   117,
+   137,
+   133,
+   252
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

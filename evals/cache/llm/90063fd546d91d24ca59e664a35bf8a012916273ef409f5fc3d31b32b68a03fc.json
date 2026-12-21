@@ -1,0 +1,109 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Naidu",
+  "quote": "Arvind Naidu",
+  "box": [
+   146,
+   345,
+   160,
+   452
+  ]
+ },
+ "age": {
+  "value": 68,
+  "quote": "68 years",
+  "box": [
+   168,
+   345,
+   185,
+   417
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   191,
+   345,
+   204,
+   360
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   239,
+   344,
+   252,
+   439
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-23",
+  "quote": "2026-11-23",
+  "box": [
+   262,
+   344,
+   276,
+   442
+  ]
+ },
+ "diagnosis": {
+  "value": "Dengue fever (A90)",
+  "quote": "Dengue fever (A90)",
+  "box": [
+   272,
+   344,
+   287,
+   502
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   83,
+   126,
+   110,
+   574
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

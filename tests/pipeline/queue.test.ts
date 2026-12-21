@@ -244,3 +244,24 @@ describe('officer upload', () => {
     await expect(handleUpload(fd)).rejects.toBeInstanceOf(UploadError)
   })
 })
+
+describe('duplicate pool and seeded pack claims', () => {
+  it('by default a seeded pack claim does not make a new claim with the same bill a duplicate', async () => {
+    const seed = await newRun('CLM701', 'seed')
+    await advanceLoop(seed)
+    const hidden = await newRun('H-701')
+    await advanceLoop(hidden)
+    expect((await getRun(hidden))?.result?.fraud_flags).toEqual([])
+  })
+
+  it('with DUPLICATE_POOL_INCLUDES_SEED=true it does', async () => {
+    process.env.DUPLICATE_POOL_INCLUDES_SEED = 'true'
+    try {
+      const seed = await newRun('CLM702', 'seed')
+      await advanceLoop(seed)
+      const hidden = await newRun('H-702')
+      await advanceLoop(hidden)
+      expect((await getRun(hidden))?.result?.fraud_flags).toEqual(['duplicate_bill'])
+    } finally { delete process.env.DUPLICATE_POOL_INCLUDES_SEED }
+  })
+})

@@ -1,0 +1,109 @@
+{
+ "ref": "P5",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Mohan Pillai",
+  "quote": "Mohan Pillai",
+  "box": [
+   113,
+   323,
+   124,
+   437
+  ]
+ },
+ "age": {
+  "value": 31,
+  "quote": "31",
+  "box": [
+   136,
+   323,
+   150,
+   345
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   159,
+   323,
+   169,
+   338
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-06",
+  "quote": "2026-10-06",
+  "box": [
+   204,
+   323,
+   216,
+   431
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-10",
+  "quote": "2026-10-10",
+  "box": [
+   227,
+   323,
+   239,
+   431
+  ]
+ },
+ "diagnosis": {
+  "value": "Acute appendicitis (K35.8)",
+  "quote": "Acute appendicitis (K35.8)",
+  "box": [
+   250,
+   322,
+   266,
+   567
+  ]
+ },
+ "hospital": {
+  "value": "Shree Sai Nursing Home",
+  "quote": "Shree Sai Nursing Home",
+  "box": [
+   40,
+   78,
+   62,
+   463
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

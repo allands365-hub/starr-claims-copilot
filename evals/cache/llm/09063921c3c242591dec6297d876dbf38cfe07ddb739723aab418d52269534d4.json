@@ -1,0 +1,109 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Menon",
+  "quote": "Naveen Menon",
+  "box": [
+   121,
+   305,
+   134,
+   439
+  ]
+ },
+ "age": {
+  "value": 57,
+  "quote": "57",
+  "box": [
+   151,
+   305,
+   166,
+   327
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   182,
+   305,
+   194,
+   319
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-11",
+  "quote": "2026-10-11",
+  "box": [
+   243,
+   305,
+   256,
+   401
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   274,
+   305,
+   287,
+   401
+  ]
+ },
+ "diagnosis": {
+  "value": "Kidney stones",
+  "quote": "Kidney stones",
+  "box": [
+   305,
+   305,
+   320,
+   433
+  ]
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   37,
+   72,
+   60,
+   315
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

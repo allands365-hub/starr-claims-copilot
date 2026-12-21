@@ -1,0 +1,109 @@
+{
+ "ref": "P1",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Ramesh Iyer",
+  "quote": "Ramesh Iyer",
+  "box": [
+   146,
+   362,
+   163,
+   474
+  ]
+ },
+ "age": {
+  "value": 52,
+  "quote": "52",
+  "box": [
+   166,
+   362,
+   180,
+   381
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   187,
+   361,
+   199,
+   375
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-05",
+  "quote": "2026-11-05",
+  "box": [
+   226,
+   360,
+   240,
+   458
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-11",
+  "quote": "2026-11-11",
+  "box": [
+   249,
+   361,
+   262,
+   457
+  ]
+ },
+ "diagnosis": {
+  "value": "Typhoid fever (A01.0)",
+  "quote": "Typhoid fever (A01.0)",
+  "box": [
+   267,
+   356,
+   287,
+   536
+  ]
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   69,
+   149,
+   99,
+   407
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

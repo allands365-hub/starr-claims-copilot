@@ -1,0 +1,109 @@
+{
+ "ref": "P5",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Menon",
+  "quote": "Arvind Menon",
+  "box": [
+   113,
+   326,
+   126,
+   456
+  ]
+ },
+ "age": {
+  "value": 39,
+  "quote": "39",
+  "box": [
+   135,
+   324,
+   149,
+   347
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   159,
+   326,
+   172,
+   340
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-30",
+  "quote": "2026-10-30",
+  "box": [
+   204,
+   326,
+   217,
+   432
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-31",
+  "quote": "2026-10-31",
+  "box": [
+   226,
+   326,
+   240,
+   431
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   249,
+   326,
+   264,
+   477
+  ]
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   40,
+   83,
+   58,
+   347
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "lineItems": [],
+ "tamperSigns": []
+}

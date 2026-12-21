@@ -1,0 +1,291 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Das",
+  "quote": "Geeta Das",
+  "box": [
+   183,
+   245,
+   197,
+   335
+  ]
+ },
+ "age": {
+  "value": 42,
+  "quote": "42",
+  "box": [
+   207,
+   246,
+   222,
+   269
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   207,
+   281,
+   222,
+   290
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-23",
+  "quote": "2026-10-23",
+  "box": [
+   257,
+   246,
+   270,
+   347
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-26",
+  "quote": "2026-10-26",
+  "box": [
+   283,
+   246,
+   296,
+   347
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   39,
+   58,
+   62,
+   394
+  ]
+ },
+ "billNumber": {
+  "value": "CIT/2026/71245",
+  "quote": "CIT/2026/71245",
+  "box": [
+   130,
+   247,
+   146,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-26",
+  "quote": "2026-10-26",
+  "box": [
+   157,
+   247,
+   171,
+   348
+  ]
+ },
+ "printedTotal": {
+  "value": 107000,
+  "quote": "107,000.00",
+  "box": [
+   609,
+   762,
+   625,
+   888
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   309,
+   247,
+   325,
+   355
+  ]
+ },
+ "roomRate": {
+  "value": 9000,
+  "quote": "9,000",
+  "box": [
+   309,
+   406,
+   325,
+   456
+  ]
+ },
+ "roomDays": {
+  "value": 3,
+  "quote": "3",
+  "box": [
+   310,
+   542,
+   323,
+   552
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 27000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n27,000.00",
+   "box": [
+    323,
+    58,
+    345,
+    856
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n2,400.00",
+   "box": [
+    348,
+    59,
+    370,
+    846
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 3600,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n3,600.00",
+   "box": [
+    374,
+    59,
+    396,
+    846
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 35000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\n35,000.00",
+   "box": [
+    400,
+    59,
+    421,
+    856
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 9000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\n9,000.00",
+   "box": [
+    426,
+    59,
+    447,
+    846
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 12000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\n12,000.00",
+   "box": [
+    452,
+    59,
+    474,
+    856
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 9600,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n9,600.00",
+   "box": [
+    478,
+    59,
+    499,
+    846
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n4,000.00",
+   "box": [
+    504,
+    59,
+    525,
+    846
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 2200,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n2,200.00",
+   "box": [
+    530,
+    59,
+    550,
+    846
+   ]
+  },
+  {
+   "description": "Admission kit",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Admission kit\n600.00",
+   "box": [
+    555,
+    60,
+    574,
+    831
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges\n400.00",
+   "box": [
+    579,
+    59,
+    601,
+    831
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges\n1,200.00",
+   "box": [
+    605,
+    59,
+    627,
+    846
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

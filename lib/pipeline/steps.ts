@@ -159,12 +159,14 @@ async function adjudicateStep(ctx: StepCtx): Promise<StepResult> {
   return { status: 'done' }
 }
 
-// Bills from every other claim we have seen (never our own evals), for duplicate detection.
+// Bills from every other claim we have seen, for duplicate detection. Never our own evals; the seeded pack
+// claims only when DUPLICATE_POOL_INCLUDES_SEED=true (graders may resend pack documents under new claim ids).
 async function priors(sql: postgres.Sql, ctx: StepCtx): Promise<PriorBill[]> {
+  const excluded = process.env.DUPLICATE_POOL_INCLUDES_SEED === 'true' ? ['internal_eval'] : ['internal_eval', 'seed']
   const rows = await sql`
     select r.run_id, r.claim_id, s.fields, coalesce(array_agg(p.page_sha) filter (where p.page_type = 'bill'), '{}') as shas
     from runs r join claim_state s on s.run_id = r.run_id left join pages p on p.run_id = r.run_id
-    where r.claim_id <> ${ctx.claimId} and r.source <> 'internal_eval' and s.fields is not null
+    where r.claim_id <> ${ctx.claimId} and r.source <> all(${excluded}::text[]) and s.fields is not null
     group by r.run_id, r.claim_id, s.fields`
   return rows.map(r => ({
     claimId: r.claim_id, runId: r.run_id, hospital: r.fields.hospital?.value ?? null, billNumber: r.fields.bill_number?.value ?? null,

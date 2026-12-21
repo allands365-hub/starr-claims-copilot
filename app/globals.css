@@ -1,26 +1,89 @@
 @import "tailwindcss";
 
+/* Starr claims workbench. Cool paper, navy ink, violet rubber-stamp ink for decisions,
+   highlighter yellow for "this is where the number came from". Flags are the only warm colours. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f5f7fa;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --muted: #5b6475;
+  --rule: #dce1e8;
+  --stamp: #5b3fa8;
+  --stamp-soft: #efeafb;
+  --marker: #ffe45c;
+  --warn: #b54708;
+  --warn-soft: #fef0c7;
+  --bad: #b42318;
+  --bad-soft: #fee4e2;
+  --good: #067647;
+  --good-soft: #dcfae6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-stamp: var(--stamp);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-marker: var(--marker);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The decision stamp: the one decorative element. */
+.stamp {
+  display: inline-block;
+  border: 2.5px solid currentColor;
+  border-radius: 6px;
+  padding: 0.15rem 0.7rem;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  transform: rotate(-3deg);
+  color: var(--stamp);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+}
+.stamp[data-decision="query"] { color: var(--warn); }
+.stamp[data-decision="reject"] { color: var(--bad); }
+
+/* Highlighter box over a source page. */
+.marker-box {
+  position: absolute;
+  background: color-mix(in srgb, var(--marker) 45%, transparent);
+  outline: 2px solid color-mix(in srgb, var(--marker) 90%, #b08900);
+  mix-blend-mode: multiply;
+  border-radius: 2px;
+  animation: mark 420ms ease-out;
+}
+@keyframes mark {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker-box { animation: none; }
 }

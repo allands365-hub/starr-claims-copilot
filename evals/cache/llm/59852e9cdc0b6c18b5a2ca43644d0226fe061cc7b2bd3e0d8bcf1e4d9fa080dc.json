@@ -1,0 +1,291 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Menon",
+  "quote": "Arvind Menon",
+  "box": [
+   182,
+   246,
+   196,
+   368
+  ]
+ },
+ "age": {
+  "value": 39,
+  "quote": "39",
+  "box": [
+   206,
+   245,
+   219,
+   269
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   206,
+   287,
+   219,
+   303
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-30",
+  "quote": "2026-10-30",
+  "box": [
+   245,
+   246,
+   259,
+   349
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-31",
+  "quote": "2026-10-31",
+  "box": [
+   267,
+   245,
+   281,
+   349
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   45,
+   59,
+   73,
+   349
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/22422",
+  "quote": "APO/2026/22422",
+  "box": [
+   138,
+   246,
+   154,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-31",
+  "quote": "2026-10-31",
+  "box": [
+   160,
+   246,
+   174,
+   349
+  ]
+ },
+ "printedTotal": {
+  "value": 103700,
+  "quote": "103,700.00",
+  "box": [
+   602,
+   744,
+   618,
+   868
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   287,
+   246,
+   303,
+   355
+  ]
+ },
+ "roomRate": {
+  "value": 5400,
+  "quote": "5,400",
+  "box": [
+   287,
+   403,
+   303,
+   452
+  ]
+ },
+ "roomDays": {
+  "value": 1,
+  "quote": "1",
+  "box": [
+   287,
+   513,
+   300,
+   523
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 5400,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n5,400.00",
+   "box": [
+    342,
+    60,
+    357,
+    853
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n800.00",
+   "box": [
+    366,
+    60,
+    381,
+    853
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n1,200.00",
+   "box": [
+    388,
+    60,
+    403,
+    853
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 25000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\n25,000.00",
+   "box": [
+    411,
+    59,
+    426,
+    853
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\n6,000.00",
+   "box": [
+    433,
+    59,
+    449,
+    853
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 18000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\n18,000.00",
+   "box": [
+    456,
+    58,
+    471,
+    853
+   ]
+  },
+  {
+   "description": "Implants",
+   "amount": 32000,
+   "qty": null,
+   "rate": null,
+   "quote": "Implants\n32,000.00",
+   "box": [
+    478,
+    59,
+    493,
+    853
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 8000,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n8,000.00",
+   "box": [
+    501,
+    59,
+    516,
+    853
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 3200,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n3,200.00",
+   "box": [
+    523,
+    60,
+    538,
+    853
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 2300,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n2,300.00",
+   "box": [
+    546,
+    59,
+    560,
+    853
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges\n1,200.00",
+   "box": [
+    555,
+    60,
+    570,
+    853
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant\n600.00",
+   "box": [
+    571,
+    60,
+    588,
+    853
+   ]
+  }
+ ],
+ "tamperSigns": []
+}
