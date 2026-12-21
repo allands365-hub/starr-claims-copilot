@@ -1,0 +1,32 @@
+# Every push: typecheck, the full test suite, the offline gold-set eval (no keys or network needed:
+# model answers and core responses come from the committed caches), and a production build.
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit -p .
+      - name: Tests
+        run: npx vitest run
+      - name: Gold-set eval (offline, reproducible)
+        run: npx tsx scripts/eval.ts --label ci | tee eval.log
+      - name: Fail if the gold results regress
+        run: |
+          grep -q "| Decision accuracy | 100% |" eval.log
+          grep -q "| Payable exact match | 100% |" eval.log
+      - name: Production build
+        run: npx next build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
