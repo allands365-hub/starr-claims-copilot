@@ -1,0 +1,130 @@
+[
+ {
+  "claim_id": "CLM001-sideways",
+  "policy_number": "STH2400074",
+  "files": [
+   "IMG_4265.jpg",
+   "IMG_5569.jpg",
+   "scan_01.jpg",
+   "scan_03.jpg",
+   "scan_05.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM002-upside-down",
+  "policy_number": "STH2401147",
+  "files": [
+   "IMG_2771.jpg",
+   "IMG_3993.jpg",
+   "scan_01.jpg",
+   "scan_03.jpg",
+   "scan_04.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM003-skewed",
+  "policy_number": "STH2402405",
+  "files": [
+   "IMG_2242.jpg",
+   "IMG_6233.jpg",
+   "scan_01.jpg",
+   "scan_03.jpg",
+   "scan_05.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM005-blurred",
+  "policy_number": "STH2402479",
+  "files": [
+   "IMG_4207.jpg",
+   "IMG_8235.jpg",
+   "IMG_8625.jpg",
+   "scan_04.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM008-low-res",
+  "policy_number": "STH2402072",
+  "files": [
+   "IMG_6120.jpg",
+   "IMG_9360.jpg",
+   "scan_02.jpg",
+   "scan_04.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM009-dim",
+  "policy_number": "STH2400555",
+  "files": [
+   "IMG_2913.jpg",
+   "IMG_8265.jpg",
+   "scan_01.jpg",
+   "scan_03.jpg",
+   "scan_05.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM010-sideways",
+  "policy_number": "STH2402960",
+  "files": [
+   "IMG_3977.jpg",
+   "IMG_8420.jpg",
+   "IMG_9203.jpg",
+   "scan_04.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM012-upside-down",
+  "policy_number": "STH2401961",
+  "files": [
+   "IMG_2842.jpg",
+   "IMG_4314.jpg",
+   "IMG_9023.jpg",
+   "scan_01.jpg",
+   "scan_05.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM013-skewed",
+  "policy_number": "STH2401702",
+  "files": [
+   "IMG_3673.jpg",
+   "IMG_9797.jpg",
+   "scan_01.jpg",
+   "scan_04.jpg",
+   "scan_05.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM014-blurred",
+  "policy_number": "STH2400962",
+  "files": [
+   "IMG_5240.jpg",
+   "IMG_5907.jpg",
+   "scan_03.jpg",
+   "scan_04.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM016-low-res",
+  "policy_number": "STH2402368",
+  "files": [
+   "IMG_1269.jpg",
+   "IMG_8833.jpg",
+   "scan_01.jpg",
+   "scan_02.jpg"
+  ]
+ },
+ {
+  "claim_id": "CLM019-dim",
+  "policy_number": "STH2401591",
+  "files": [
+   "IMG_4928.jpg",
+   "IMG_5247.jpg",
+   "IMG_8427.jpg",
+   "scan_03.jpg",
+   "scan_04.jpg",
+   "scan_05.jpg"
+  ]
+ }
+]

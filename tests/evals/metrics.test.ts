@@ -63,6 +63,10 @@ describe('summarise', () => {
   it('fraud precision and recall', () => {
     expect(s.fraud).toEqual({ tp: 1, fp: 1, fn: 0, precision: 50, recall: 100 })
   })
+  it('fraud precision and recall are n/a (null) when nothing was flagged or expected', () => {
+    const clean = summarise([row(pred())])
+    expect(clean.fraud).toEqual({ tp: 0, fp: 0, fn: 0, precision: null, recall: null })
+  })
   it('cost and median latency', () => {
     expect(s.costPerClaimInr).toBe(6)
     expect(s.p50StepMs.read).toBe(2000)

@@ -28,6 +28,8 @@ jobs:
           grep -q "| Payable exact match | 100% |" eval.log
       - name: Hindi claim set (offline)
         run: npx tsx scripts/eval.ts --set hindi | tee hindi.log && grep -q "| Payable exact match | 100% |" hindi.log
+      - name: Robustness set, degraded photos (offline)
+        run: npx tsx scripts/eval.ts --set robust | tee robust.log && grep -q "| Payable exact match | 100% |" robust.log
       - name: Production build
         run: npx next build
         env:

@@ -292,5 +292,173 @@
    "push": 3,
    "reconcile": 6
   }
+ },
+ "CLM001-sideways": {
+  "usd": 0.032781,
+  "stepMs": {
+   "fetch": 14,
+   "read": 12300,
+   "policy": 9015,
+   "reason": 8,
+   "adjudicate": 21,
+   "fraud": 6,
+   "finalize": 10,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM002-upside-down": {
+  "usd": 0.04224,
+  "stepMs": {
+   "fetch": 4,
+   "read": 44216,
+   "policy": 10589,
+   "reason": 7,
+   "adjudicate": 9,
+   "fraud": 7,
+   "finalize": 9,
+   "push": 2,
+   "reconcile": 3
+  }
+ },
+ "CLM003-skewed": {
+  "usd": 0.032964,
+  "stepMs": {
+   "reason": 7,
+   "adjudicate": 9,
+   "fraud": 5,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2,
+   "fetch": 4,
+   "read": 11987,
+   "policy": 8170
+  }
+ },
+ "CLM005-blurred": {
+  "usd": 0.027837,
+  "stepMs": {
+   "fetch": 4,
+   "read": 12928,
+   "policy": 9036,
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 5,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM008-low-res": {
+  "usd": 0.035106,
+  "stepMs": {
+   "fetch": 4,
+   "read": 13426,
+   "policy": 7751,
+   "reason": 6,
+   "adjudicate": 5,
+   "fraud": 5,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM009-dim": {
+  "usd": 0.043656,
+  "stepMs": {
+   "adjudicate": 5,
+   "fetch": 4,
+   "reconcile": 1,
+   "read": 14615,
+   "fraud": 5,
+   "policy": 7037,
+   "reason": 6,
+   "finalize": 7,
+   "push": 1
+  }
+ },
+ "CLM010-sideways": {
+  "usd": 0.038268,
+  "stepMs": {
+   "fetch": 6,
+   "read": 13670,
+   "policy": 6354,
+   "reason": 4,
+   "adjudicate": 6,
+   "fraud": 4,
+   "finalize": 7,
+   "push": 3,
+   "reconcile": 2
+  }
+ },
+ "CLM012-upside-down": {
+  "usd": 0.043698,
+  "stepMs": {
+   "policy": 13594,
+   "adjudicate": 5,
+   "fetch": 3,
+   "read": 15142,
+   "reason": 5,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM013-skewed": {
+  "usd": 0.045726,
+  "stepMs": {
+   "fetch": 3,
+   "read": 16315,
+   "policy": 7265,
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 4,
+   "finalize": 5,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM014-blurred": {
+  "usd": 0.036456,
+  "stepMs": {
+   "push": 1,
+   "reconcile": 1,
+   "fetch": 3,
+   "read": 14631,
+   "policy": 11085,
+   "reason": 4,
+   "adjudicate": 5,
+   "fraud": 4,
+   "finalize": 6
+  }
+ },
+ "CLM016-low-res": {
+  "usd": 0.037719,
+  "stepMs": {
+   "fetch": 4,
+   "read": 15207,
+   "policy": 6237,
+   "reason": 4,
+   "adjudicate": 4,
+   "fraud": 5,
+   "finalize": 10,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM019-dim": {
+  "usd": 0.04296,
+  "stepMs": {
+   "read": 13602,
+   "policy": 8644,
+   "reason": 4,
+   "adjudicate": 4,
+   "fraud": 5,
+   "finalize": 6,
+   "fetch": 2,
+   "push": 2,
+   "reconcile": 2
+  }
  }
 }

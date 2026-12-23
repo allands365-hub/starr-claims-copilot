@@ -170,7 +170,7 @@ function markdown(s: ReturnType<typeof summarise>, rows: EvalRow[], mode: string
     ...(['patient_name', 'admission_date', 'discharge_date', 'diagnosis', 'total_billed'] as const).map(k => `| Field F1 ${k} | ${f(s.fieldF1[k])}% |`),
     `| Diagnosis, judged same/narrower | ${s.diagnosisJudgedPct ?? 'n/a'}% |`,
     `| Citations supporting their deduction (judged) | ${s.citationSupportPct ?? 'n/a'}% |`,
-    `| Fraud flags precision / recall | ${s.fraud.precision}% / ${s.fraud.recall}% (tp ${s.fraud.tp}, fp ${s.fraud.fp}, fn ${s.fraud.fn}) |`,
+    `| Fraud flags precision / recall | ${s.fraud.precision ?? 'n/a'}${s.fraud.precision === null ? '' : '%'} / ${s.fraud.recall ?? 'n/a'}${s.fraud.recall === null ? '' : '%'} (tp ${s.fraud.tp}, fp ${s.fraud.fp}, fn ${s.fraud.fn}) |`,
     `| Cost per claim (first read, uncached) | INR ${s.costPerClaimInr} |`,
     ...Object.entries(s.p50StepMs).map(([k, v]) => `| Median latency ${k} | ${(v / 1000).toFixed(1)} s |`),
     '', '| Claim | Decision (got / gold) | Payable (got / gold) | Flags |', '|---|---|---|---|',

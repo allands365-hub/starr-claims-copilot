@@ -1,0 +1,239 @@
+{
+ "ref": "P3",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Menon",
+  "quote": "Geeta Menon",
+  "box": [
+   245,
+   792,
+   344,
+   807
+  ]
+ },
+ "age": {
+  "value": 52,
+  "quote": "52",
+  "box": [
+   244,
+   765,
+   267,
+   781
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   245,
+   737,
+   255,
+   752
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   245,
+   706,
+   339,
+   722
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   246,
+   678,
+   338,
+   693
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   75,
+   936,
+   347,
+   966
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/17113",
+  "quote": "APO/2026/17113",
+  "box": [
+   244,
+   850,
+   362,
+   866
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   245,
+   822,
+   339,
+   836
+  ]
+ },
+ "printedTotal": {
+  "value": 51950,
+  "quote": "51,950.00",
+  "box": [
+   763,
+   458,
+   882,
+   477
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   245,
+   649,
+   341,
+   666
+  ]
+ },
+ "roomRate": {
+  "value": 5000,
+  "quote": "5,000",
+  "box": [
+   471,
+   649,
+   513,
+   665
+  ]
+ },
+ "roomDays": {
+  "value": 6,
+  "quote": "6",
+  "box": [
+   566,
+   649,
+   574,
+   662
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 30000,
+   "qty": 6,
+   "rate": 5000,
+   "quote": "Room rent 30,000.00",
+   "box": [
+    766,
+    646,
+    864,
+    680
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 4,800.00",
+   "box": [
+    766,
+    620,
+    864,
+    637
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 7200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 7,200.00",
+   "box": [
+    766,
+    592,
+    864,
+    608
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 5300,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 5,300.00",
+   "box": [
+    766,
+    563,
+    864,
+    579
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 2800,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 2,800.00",
+   "box": [
+    766,
+    535,
+    864,
+    551
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 1,200.00",
+   "box": [
+    778,
+    507,
+    863,
+    523
+   ]
+  },
+  {
+   "description": "Diet charges for attendant",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Diet charges for attendant 400.00",
+   "box": [
+    811,
+    478,
+    864,
+    494
+   ]
+  },
+  {
+   "description": "Gloves",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Gloves 250.00",
+   "box": [
+    811,
+    450,
+    864,
+    466
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

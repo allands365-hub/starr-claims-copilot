@@ -1,0 +1,226 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Joshi",
+  "quote": "Anita Joshi",
+  "box": [
+   180,
+   267,
+   192,
+   356
+  ]
+ },
+ "age": {
+  "value": 50,
+  "quote": "50",
+  "box": [
+   204,
+   268,
+   216,
+   290
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   204,
+   304,
+   215,
+   313
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-15",
+  "quote": "2026-11-15",
+  "box": [
+   280,
+   268,
+   291,
+   363
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   305,
+   268,
+   316,
+   363
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   47,
+   85,
+   71,
+   631
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/96594",
+  "quote": "SUN/2026/96594",
+  "box": [
+   130,
+   268,
+   142,
+   417
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   155,
+   268,
+   166,
+   363
+  ]
+ },
+ "printedTotal": {
+  "value": 45150,
+  "quote": "45,150.00",
+  "box": [
+   510,
+   770,
+   524,
+   880
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   330,
+   267,
+   345,
+   372
+  ]
+ },
+ "roomRate": {
+  "value": 10800,
+  "quote": "10,800",
+  "box": [
+   331,
+   417,
+   344,
+   477
+  ]
+ },
+ "roomDays": {
+  "value": 2,
+  "quote": "2",
+  "box": [
+   331,
+   553,
+   342,
+   563
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 21600,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n21,600.00",
+   "box": [
+    321,
+    93,
+    335,
+    878
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 1600,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n1,600.00",
+   "box": [
+    346,
+    92,
+    360,
+    866
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 2400,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n2,400.00",
+   "box": [
+    371,
+    92,
+    385,
+    867
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 8400,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n8,400.00",
+   "box": [
+    396,
+    93,
+    409,
+    866
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6800,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n6,800.00",
+   "box": [
+    420,
+    93,
+    434,
+    867
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4100,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\n4,100.00",
+   "box": [
+    445,
+    93,
+    458,
+    867
+   ]
+  },
+  {
+   "description": "Documentation charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Documentation charges\n250.00",
+   "box": [
+    470,
+    92,
+    484,
+    866
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -92,7 +92,8 @@ export function summarise(rows: EvalRow[], judged: Judgements = {}) {
     payableExactPct: pct(exact, rows.length),
     decisionAcc: pct(decisionOk, rows.length),
     confusion,
-    fraud: { ...fraud, precision: pct(fraud.tp, fraud.tp + fraud.fp), recall: pct(fraud.tp, fraud.tp + fraud.fn) },
+    // n/a (null) rather than 0% when the set has no fraud to find and none was raised.
+    fraud: { ...fraud, precision: fraud.tp + fraud.fp ? pct(fraud.tp, fraud.tp + fraud.fp) : null, recall: fraud.tp + fraud.fn ? pct(fraud.tp, fraud.tp + fraud.fn) : null },
     costPerClaimInr: rows.length ? Math.round((rows.reduce((s, r) => s + r.costInr, 0) / rows.length) * 100) / 100 : 0,
     p50StepMs: Object.fromEntries(Object.entries(steps).map(([s, xs]) => [s, median(xs)])),
     diagnosisJudgedPct: dx.length ? pct(dx.filter(v => v === 'same' || v === 'narrower').length, dx.length) : null,

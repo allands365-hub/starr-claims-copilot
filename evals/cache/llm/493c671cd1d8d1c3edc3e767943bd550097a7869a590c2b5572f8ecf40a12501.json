@@ -1,0 +1,278 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Chauhan",
+  "quote": "Arvind Chauhan",
+  "box": [
+   179,
+   246,
+   192,
+   397
+  ]
+ },
+ "age": {
+  "value": 63,
+  "quote": "63",
+  "box": [
+   208,
+   247,
+   220,
+   268
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   208,
+   287,
+   220,
+   302
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-22",
+  "quote": "2026-10-22",
+  "box": [
+   237,
+   246,
+   249,
+   357
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-28",
+  "quote": "2026-10-28",
+  "box": [
+   266,
+   246,
+   278,
+   357
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Shree Sai Nursing Home",
+  "quote": "Shree Sai Nursing Home",
+  "box": [
+   39,
+   49,
+   62,
+   491
+  ]
+ },
+ "billNumber": {
+  "value": "SHR/2026/73141",
+  "quote": "SHR/2026/73141",
+  "box": [
+   121,
+   246,
+   134,
+   407
+  ]
+ },
+ "billDate": {
+  "value": "2026-10-28",
+  "quote": "2026-10-28",
+  "box": [
+   150,
+   246,
+   163,
+   356
+  ]
+ },
+ "printedTotal": {
+  "value": 125700,
+  "quote": "125,700.00",
+  "box": [
+   587,
+   770,
+   601,
+   892
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   287,
+   246,
+   303,
+   359
+  ]
+ },
+ "roomRate": {
+  "value": 3500,
+  "quote": "3,500",
+  "box": [
+   287,
+   406,
+   301,
+   458
+  ]
+ },
+ "roomDays": {
+  "value": 6,
+  "quote": "6",
+  "box": [
+   287,
+   517,
+   299,
+   529
+  ]
+ },
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 21000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\t21,000.00",
+   "box": [
+    326,
+    49,
+    342,
+    874
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\t4,800.00",
+   "box": [
+    355,
+    49,
+    370,
+    866
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 7200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\t7,200.00",
+   "box": [
+    384,
+    49,
+    399,
+    866
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 25000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees\t25,000.00",
+   "box": [
+    413,
+    49,
+    428,
+    874
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 9000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees\t9,000.00",
+   "box": [
+    442,
+    49,
+    456,
+    866
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 18000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges\t18,000.00",
+   "box": [
+    471,
+    49,
+    485,
+    874
+   ]
+  },
+  {
+   "description": "Implants",
+   "amount": 28000,
+   "qty": null,
+   "rate": null,
+   "quote": "Implants\t28,000.00",
+   "box": [
+    500,
+    49,
+    514,
+    874
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 6600,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\t6,600.00",
+   "box": [
+    529,
+    49,
+    543,
+    866
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4100,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\t4,100.00",
+   "box": [
+    558,
+    49,
+    572,
+    866
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 1400,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables\t1,400.00",
+   "box": [
+    587,
+    49,
+    601,
+    866
+   ]
+  },
+  {
+   "description": "Attendant charges",
+   "amount": 600,
+   "qty": null,
+   "rate": null,
+   "quote": "Attendant charges\t600.00",
+   "box": [
+    616,
+    49,
+    630,
+    850
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

@@ -104,6 +104,8 @@ Gold set: 20 labelled claims. Offline, with no keys (`npm run eval`):
 | Cost per claim, first read | ₹3.06 |
 | Median latency | 13 s reading, 8 s core policy lookup, everything else under 0.1 s |
 
+**Robustness** ([evals/robust](evals/robust/README.md)): the same claims re-made as sideways, upside-down, skewed, blurred, low-res and dim phone photos. 12/12 decisions and exact payable amounts, field F1 98.3%. **Hindi** ([evals/hindi](evals/hindi/README.md)): a synthetic claim with a handwritten Hindi prescription. 100%. All three sets run offline in CI.
+
 Full table and method: [evals/README.md](evals/README.md) and [evals/results/latest.md](evals/results/latest.md).
 
 ## AI usage log
@@ -117,3 +119,5 @@ Built with Claude Code (Claude Opus 5.5) as a pair. I set the direction, made th
 | 21 Dec | Ran the gold eval. It found that ICU stays are stated only in the bill header, and that gold rounds each line to whole rupees. It fixed both, test-first. | Agreed to the `low` thinking level after the comparison showed identical results at lower cost. |
 | 21 Dec | Automated security review flagged SSRF (IPv6-embedded IPv4, DNS rebinding), an open redirect after sign-in, and inline file serving. All fixed, with tests. | |
 | 21 Dec | Built the workbench: highlighter boxes on the scanned page, overrides, turnaround metrics, audit trail. | Visual direction: violet stamp ink, highlighter yellow. |
+| 21 Dec | Independent code review of the whole branch; fixed every finding with a failing test first. Deployed to Vercel and ran the gold set through the live hook (20/20). Added CI and a synthetic Hindi claim (100%), which exposed two bugs, both fixed. | Asked for the review; chose which bonus items to pursue. |
+| 23 Dec | Built a robustness set of degraded photos (12/12) and wrote the walkthrough study guide ([docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)). | Waiting on the change request (M7), which hadn't appeared in the portal or by email at 10:00 IST. |
