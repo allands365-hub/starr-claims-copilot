@@ -20,5 +20,5 @@ export const flagLabel: Record<string, string> = {
 
 export const missingLabel: Record<string, string> = {
   bill: 'No bill read', dates: 'Dates missing', policy: 'Policy not in core', hindi_page: 'Waiting for Hindi reader',
-  unreadable: 'A file could not be read', reasoning: 'Line categories unavailable', adjudication: 'Not adjudicated', fraud_check: 'Fraud check skipped',
+  unreadable: 'A file could not be read', network: 'Network status unknown', reasoning: 'Line categories unavailable', adjudication: 'Not adjudicated', fraud_check: 'Fraud check skipped',
 }

@@ -33,6 +33,7 @@ export interface PageRead {
   admissionDate: Field<string>; dischargeDate: Field<string>; diagnosis: Field<string>
   hospital: Field<string>; billNumber: Field<string>; billDate: Field<string>; printedTotal: Field<number>
   roomType: Field<string>; roomRate: Field<number>; roomDays: Field<number> // bill header, e.g. "ICU @ Rs 5,400/day x 2"
+  dayCare?: boolean | null // M7: the page describes the treatment as day care
   lineItems: LineItem[]; tamperSigns: string[]; pageSha: string
 }
 
@@ -62,7 +63,7 @@ export interface DiagnosisMap {
 export interface LineResult { lineId: string; category: Category; billed: number; payable: number; reason: string; clauseIds: string[] }
 export interface Adjustment { kind: 'sub_limit' | 'co_pay' | 'ceiling'; amount: number; reason: string; clauseIds: string[] }
 export interface Adjudication {
-  rulesVersion: string; lines: LineResult[]; adjustments: Adjustment[]; totalBilled: number
+  rulesVersion: string; claimType?: string; lines: LineResult[]; adjustments: Adjustment[]; totalBilled: number
   payable: number; rejection: { reason: string; clauseIds: string[] } | null
 }
 
@@ -73,12 +74,13 @@ export type RunStatus = 'queued' | 'processing' | 'ready' | 'failed'
 
 export interface EvalResult {
   decision: Decision; payable_amount: number
+  claim_type: 'inpatient' | 'daycare' // M7
   fields: { patient_name: string | null; admission_date: string | null; discharge_date: string | null; diagnosis: string | null; total_billed: number | null }
   fraud_flags: FraudFlag[]
 }
 
 export interface RunRow {
-  runId: string; claimId: string; source: RunSource; policyNumber: string; network: boolean; status: RunStatus
+  runId: string; claimId: string; source: RunSource; policyNumber: string; network: boolean | null; status: RunStatus
   progress: number; totalSteps: number; result: EvalResult | null; error: string | null; decisionVersion: number
   receivedAt: string; readyAt: string | null; decidedAt: string | null; pushedAt: string | null
 }

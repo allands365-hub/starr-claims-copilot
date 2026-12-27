@@ -59,7 +59,7 @@ function goldFiles(claimId: string) {
   })
 }
 
-async function inProcess(gold: GoldClaim[], index: Map<string, string>, record: boolean) {
+async function inProcess(gold: GoldClaim[], index: Map<string, { policy_number: string; network?: boolean }>, record: boolean) {
   const tdb = await startTestDb()
   const storage = new Map<string, Uint8Array>()
   const cache: Cache = fileCache(CACHE)
@@ -81,7 +81,8 @@ async function inProcess(gold: GoldClaim[], index: Map<string, string>, record: 
   const misses: string[] = []
 
   for (const g of gold) {
-    const runId = await createRun({ claimId: g.claim_id, policyNumber: index.get(g.claim_id)!, network: true, source: 'internal_eval', files: goldFiles(g.claim_id) })
+    const entry = index.get(g.claim_id)!
+    const runId = await createRun({ claimId: g.claim_id, policyNumber: entry.policy_number, network: entry.network ?? true, source: 'internal_eval', files: goldFiles(g.claim_id) })
     await advanceLoop(runId)
     const run = await getRun(runId)
     const errors = await tdb.sql`select step, last_error from jobs where run_id = ${runId} and last_error is not null`
@@ -98,7 +99,7 @@ async function inProcess(gold: GoldClaim[], index: Map<string, string>, record: 
     const [{ usd }] = await tdb.sql`select coalesce(sum(cost_usd), 0)::float as usd from llm_calls where run_id = ${runId}`
     if (record && usd > 0) costs[g.claim_id] = { usd, stepMs: Object.fromEntries(timing.map(t => [t.step, Math.round(Number(t.ms))])) }
     const c = costs[g.claim_id]
-    const pred: EvalResult = run?.result ?? { decision: 'query', payable_amount: 0, fields: { patient_name: null, admission_date: null, discharge_date: null, diagnosis: null, total_billed: null }, fraud_flags: [] }
+    const pred: EvalResult = run?.result ?? { decision: 'query', payable_amount: 0, claim_type: 'inpatient', fields: { patient_name: null, admission_date: null, discharge_date: null, diagnosis: null, total_billed: null }, fraud_flags: [] }
     rows.push({ claimId: g.claim_id, pred, gold: g, costInr: (c?.usd ?? 0) * USD_INR, stepMs: c?.stepMs ?? {} })
 
     // Judges: diagnosis meaning, and whether each deduction's clause supports its reason.
@@ -150,7 +151,7 @@ async function blackBox(gold: GoldClaim[], target: string) {
       if (out.status === 'ready' || out.status === 'failed') break
       await new Promise(r => setTimeout(r, 3000))
     }
-    const pred = out.result ?? { decision: 'query' as const, payable_amount: 0, fields: { patient_name: null, admission_date: null, discharge_date: null, diagnosis: null, total_billed: null }, fraud_flags: [] }
+    const pred = out.result ?? { decision: 'query' as const, payable_amount: 0, claim_type: 'inpatient' as const, fields: { patient_name: null, admission_date: null, discharge_date: null, diagnosis: null, total_billed: null }, fraud_flags: [] }
     rows.push({ claimId: g.claim_id, pred, gold: g, costInr: 0, stepMs: { end_to_end: Date.now() - t0 } })
     console.log(`${pred.decision === g.decision && pred.payable_amount === g.payable_amount ? '✓' : '✗'} ${g.claim_id} ${out.status} ${pred.decision}/${g.decision} ${pred.payable_amount}/${g.payable_amount} ${Date.now() - t0}ms`)
   }
@@ -184,7 +185,8 @@ async function main() {
   const mode = target ? `target ${target}` : record ? 'record' : 'offline'
   let gold = JSON.parse(readFileSync(path.join(GOLD_DIR, SET === 'gold' ? 'gold_set_20.json' : 'gold_set.json'), 'utf8')) as GoldClaim[]
   if (only) gold = gold.filter(g => only.includes(g.claim_id))
-  const index = new Map((JSON.parse(readFileSync(path.join(GOLD_DIR, 'claims_index.json'), 'utf8')) as { claim_id: string; policy_number: string }[]).map(c => [c.claim_id, c.policy_number]))
+  // network: per claim in the index (M7 cases); the pack's claims are network claims.
+  const index = new Map((JSON.parse(readFileSync(path.join(GOLD_DIR, 'claims_index.json'), 'utf8')) as { claim_id: string; policy_number: string; network?: boolean }[]).map(c => [c.claim_id, c]))
   mkdirSync(CORE_FX, { recursive: true })
 
   const { rows, judged, misses } = target ? await blackBox(gold, target) : await inProcess(gold, index, record)

@@ -19,6 +19,7 @@ export const APPROVE_PREDICATES: Record<string, (a: Adjudication, cfg: RulesConf
 const MISSING_TEXT: Record<string, string> = {
   bill: 'No hospital bill could be read', dates: 'Admission or discharge date missing', policy: 'Policy not found in core',
   hindi_page: 'A Hindi page could not be read yet', unreadable: 'Some pages could not be read',
+  network: "Whether the hospital is in Starr's network is not known yet",
 }
 
 export function decide(a: { adjudication: Adjudication | null; fraud: FraudSignal[]; missing: string[]; cfg: RulesConfig }):
@@ -31,6 +32,8 @@ export function decide(a: { adjudication: Adjudication | null; fraud: FraudSigna
   if (adj.payable <= 0) return { decision: 'reject', reasons: ['Nothing in the bill is payable under the policy'] }
   const approve = APPROVE_PREDICATES[a.cfg.decision.approveWhen]
   if (!approve) throw new Error(`Unknown approve rule ${a.cfg.decision.approveWhen}`)
-  if (approve(adj, a.cfg)) return { decision: 'approve', reasons: ['Payable as per policy'] }
-  return { decision: 'partial', reasons: [...new Set([...adj.lines.filter(l => l.payable < l.billed).map(l => l.reason), ...adj.adjustments.map(x => x.reason)])] }
+  // M7: the decision reason names the claim type.
+  const type = adj.claimType === 'daycare' ? ['Day-care claim.'] : []
+  if (approve(adj, a.cfg)) return { decision: 'approve', reasons: [...type, 'Payable as per policy'] }
+  return { decision: 'partial', reasons: [...type, ...new Set([...adj.lines.filter(l => l.payable < l.billed).map(l => l.reason), ...adj.adjustments.map(x => x.reason)])] }
 }

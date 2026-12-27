@@ -34,6 +34,7 @@ export async function queue(filter: { status?: string; flagged?: boolean; q?: st
 
 export interface ClaimView {
   run: { runId: string; claimId: string; source: string; status: string; error: string | null; policyNumber: string; rulesVersion: string | null
+    network: boolean | null; claimType: 'inpatient' | 'daycare'
     receivedAt: string; readyAt: string | null; decidedAt: string | null; decisionVersion: number; missing: string[]; result: EvalResult | null }
   fields: ClaimFields | null; bills: Bill[]; room: Room | null; policy: PolicyRecord | null
   lines: CategorisedLine[]; diagnosis: DiagnosisMap | null; adjudication: Adjudication | null; fraud: FraudSignal[]; reasons: string[]
@@ -58,6 +59,7 @@ export async function claimView(runId: string): Promise<ClaimView | null> {
   return {
     run: {
       runId, claimId: r.claim_id, source: r.source, status: r.status, error: r.error, policyNumber: r.policy_number, rulesVersion: r.rules_version,
+      network: r.network ?? null, claimType: s?.claim_type === 'daycare' ? 'daycare' : 'inpatient',
       receivedAt: iso(r.received_at)!, readyAt: iso(r.ready_at), decidedAt: iso(r.decided_at), decisionVersion: r.decision_version, missing: r.missing ?? [], result: r.result,
     },
     fields: s?.fields ?? null, bills: s?.bills ?? [], room: s?.room ?? null, policy: s?.policy ?? null,

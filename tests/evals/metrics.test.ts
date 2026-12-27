@@ -7,7 +7,7 @@ const gold: GoldClaim = {
   patient_name: 'Geeta Menon', admission_date: '2026-11-21', discharge_date: '2026-11-27', diagnosis: 'Dengue fever', total_billed: 51950,
 }
 const pred = (over: Partial<EvalResult['fields']> = {}, rest: Partial<EvalResult> = {}): EvalResult => ({
-  decision: 'approve', payable_amount: 51300, fraud_flags: [],
+  decision: 'approve', payable_amount: 51300, claim_type: 'inpatient', fraud_flags: [],
   fields: { patient_name: 'Geeta Menon', admission_date: '2026-11-21', discharge_date: '2026-11-27', diagnosis: 'Dengue fever', total_billed: 51950, ...over },
   ...rest,
 })

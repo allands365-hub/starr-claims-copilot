@@ -53,7 +53,7 @@ function toPageRead(p: PreparedPage, raw: RawPage): PageRead {
     patientName: f(raw.patientName), age: f(raw.age), gender: f(raw.gender),
     admissionDate: f(raw.admissionDate), dischargeDate: f(raw.dischargeDate), diagnosis: f(raw.diagnosis),
     hospital: f(raw.hospital), billNumber: f(raw.billNumber), billDate: f(raw.billDate), printedTotal: f(raw.printedTotal),
-    roomType: f(raw.roomType), roomRate: f(raw.roomRate), roomDays: f(raw.roomDays),
+    roomType: f(raw.roomType), roomRate: f(raw.roomRate), roomDays: f(raw.roomDays), dayCare: raw.dayCare ?? null,
     lineItems: raw.lineItems.map((l, i) => ({
       id: `${pageRef(p)}#${i}`, description: l.description, amount: l.amount, qty: l.qty, rate: l.rate,
       billKey, source: src(l.quote, l.box),

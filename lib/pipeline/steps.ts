@@ -9,7 +9,8 @@ import { preparePages, type PreparedPage } from '@/lib/reader/prepare'
 import { readClaim } from '@/lib/reader'
 import { mergeClaim, applyRoomInfo, type Bill, type Room } from '@/lib/extract/merge'
 import { categorise } from '@/lib/reason/categorise'
-import { adjudicate } from '@/lib/rules/engine'
+import { adjudicate, claimTypeOf } from '@/lib/rules/engine'
+import { lookupNetwork, rememberNetwork } from './network'
 import { rulesFor } from '@/lib/rules/config'
 import { fraudSignals, type PriorBill } from '@/lib/fraud/signals'
 import { decide } from '@/lib/decide'
@@ -20,7 +21,7 @@ import { deps } from './deps'
 import { PermanentFetchError } from './fetchFile'
 
 export interface StepCtx {
-  runId: string; claimId: string; source: RunSource; policyNumber: string; network: boolean
+  runId: string; claimId: string; source: RunSource; policyNumber: string; network: boolean | null // null: not known yet (M7)
   receivedAt: string; decisionVersion: number; defers: number
   attempt: number; lastAttempt: boolean
 }
@@ -33,6 +34,7 @@ interface State {
   fields: ClaimFields | null; bills: Bill[] | null; room: Room | null; lines: LineItem[] | null; policy: PolicyRecord | null
   categorised: CategorisedLine[] | null; diagnosis_map: DiagnosisMap | null; adjudication: Adjudication | null
   fraud: FraudSignal[] | null; decision: string | null; reasons: string[] | null
+  claim_type: string | null; day_care_noted: boolean | null
 }
 
 async function state(runId: string): Promise<State> {
@@ -43,7 +45,7 @@ async function state(runId: string): Promise<State> {
 async function save(runId: string, values: Partial<Record<keyof State, unknown>>) {
   const sql = db()
   for (const [col, v] of Object.entries(values)) {
-    const val = v === null || v === undefined ? null : typeof v === 'string' ? v : sql.json(v as never)
+    const val = v === null || v === undefined ? null : typeof v === 'string' || typeof v === 'boolean' ? v : sql.json(v as never)
     await sql`insert into claim_state ${sql({ run_id: runId, [col]: val } as Record<string, unknown>)}
       on conflict (run_id) do update set ${sql({ [col]: val } as Record<string, unknown>)}`
   }
@@ -114,7 +116,7 @@ async function readStep(ctx: StepCtx): Promise<StepResult> {
   await sql`update files f set pages = (select count(*) from pages p where p.file_id = f.file_id) where run_id = ${ctx.runId}`
 
   const m = mergeClaim(r.reads)
-  await save(ctx.runId, { fields: m.fields, bills: m.bills, lines: m.billLines, room: m.room })
+  await save(ctx.runId, { fields: m.fields, bills: m.bills, lines: m.billLines, room: m.room, day_care_noted: m.dayCareNoted })
   if (r.deferredHindi.length) await addMissing(ctx.runId, 'hindi_page')
   if (!m.billLines.length) await addMissing(ctx.runId, 'bill')
   if (!m.fields.admission_date.value || !m.fields.discharge_date.value) await addMissing(ctx.runId, 'dates')
@@ -139,12 +141,15 @@ async function policyStep(ctx: StepCtx): Promise<StepResult> {
   return { status: 'done' }
 }
 
+// M7: rules follow the admission date; the date received stands in only when no admission date was read.
+const rulesForClaim = (s: State, ctx: StepCtx) => rulesFor(s.fields?.admission_date.value ?? ctx.receivedAt)
+
 // 4. reason: categorise bill lines (keywords first, LLM for the rest) and map the diagnosis.
 async function reasonStep(ctx: StepCtx): Promise<StepResult> {
   const s = await state(ctx.runId)
   if (!s.policy || !s.lines?.length) return { status: 'done' }
   const d = await deps()
-  const cfg = rulesFor(ctx.receivedAt)
+  const cfg = rulesForClaim(s, ctx)
   const r = await categorise(s.lines, s.fields?.diagnosis.value ?? null, s.policy.plan, cfg, { llm: d.llm(), cache: d.cache, onCall: onLlmCall(ctx.runId, 'reason') })
   await save(ctx.runId, { categorised: applyRoomInfo(r.lines, s.room ?? { icu: null, ratePerDay: null, days: null, source: null }), diagnosis_map: r.diagnosis })
   return { status: 'done' }
@@ -154,9 +159,21 @@ async function reasonStep(ctx: StepCtx): Promise<StepResult> {
 async function adjudicateStep(ctx: StepCtx): Promise<StepResult> {
   const s = await state(ctx.runId)
   const adm = s.fields?.admission_date.value, dis = s.fields?.discharge_date.value
+  const cfg = rulesForClaim(s, ctx)
+  const claimType = adm && dis ? claimTypeOf(cfg, adm, dis, !!s.day_care_noted) : 'inpatient'
+  await save(ctx.runId, { claim_type: claimType })
   if (!s.policy || !s.categorised || !s.diagnosis_map || !adm || !dis) return { status: 'done' }
-  const cfg = rulesFor(ctx.receivedAt)
-  const a = adjudicate({ cfg, policy: s.policy, lines: s.categorised, diagnosis: s.diagnosis_map, admissionDate: adm, dischargeDate: dis, claimType: 'inpatient', network: ctx.network })
+  // M7: network status from the hook or an officer; else what we know of the hospital; else it must be asked.
+  const hospital = s.fields?.hospital.value
+  let network = ctx.network
+  if (network !== null) await rememberNetwork(hospital, network, 'claim')
+  else {
+    network = await lookupNetwork(hospital)
+    if (network !== null) await db()`update runs set network = ${network} where run_id = ${ctx.runId}`
+  }
+  const networkMatters = Object.values(cfg.plans).some(p => p.coPay.some(c => c.when.network !== undefined))
+  if (network === null && networkMatters) await addMissing(ctx.runId, 'network')
+  const a = adjudicate({ cfg, policy: s.policy, lines: s.categorised, diagnosis: s.diagnosis_map, admissionDate: adm, dischargeDate: dis, claimType, network: network ?? true })
   await save(ctx.runId, { adjudication: a })
   await db()`update runs set rules_version = ${cfg.version} where run_id = ${ctx.runId}`
   await audit({ actor: 'system', claimId: ctx.claimId, runId: ctx.runId, event: 'adjudicate', rulesVersion: cfg.version, after: { payable: a.payable, totalBilled: a.totalBilled } })
@@ -196,12 +213,13 @@ async function fraudStep(ctx: StepCtx): Promise<StepResult> {
 async function finalizeStep(ctx: StepCtx): Promise<StepResult> {
   const s = await state(ctx.runId)
   const miss = await missing(ctx.runId)
-  const cfg = rulesFor(ctx.receivedAt)
+  const cfg = rulesForClaim(s, ctx)
   const d = decide({ adjudication: s.adjudication, fraud: s.fraud ?? [], missing: miss, cfg })
   const f = s.fields
   const result: EvalResult = {
     decision: d.decision,
     payable_amount: s.adjudication?.payable ?? 0,
+    claim_type: s.claim_type === 'daycare' ? 'daycare' : 'inpatient',
     fields: {
       patient_name: f?.patient_name.value ?? null, admission_date: f?.admission_date.value ?? null,
       discharge_date: f?.discharge_date.value ?? null, diagnosis: f?.diagnosis.value ?? null, total_billed: f?.total_billed.value ?? null,

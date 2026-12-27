@@ -99,9 +99,9 @@ describe('fraudSignals', () => {
     expect(fraudSignals(input(reads))).toEqual([])
   })
 
-  it('a stay that ends in the future is impossible', () => {
-    const reads = cleanReads({ dis: { dischargeDate: fv('2027-01-05', 'dis') }, bill: { billDate: fv('2027-01-05', 'bill') } })
-    expect(fraudSignals(input(reads)).map(s => s.flag)).toEqual(['impossible_dates'])
+  it('a stay dated after today is not flagged: M7 claims are admitted from 1 Jan 2027 and may be tested before then', () => {
+    const reads = cleanReads({ dis: { admissionDate: fv('2027-01-03', 'dis'), dischargeDate: fv('2027-01-05', 'dis') }, bill: { billDate: fv('2027-01-05', 'bill') } })
+    expect(fraudSignals(input(reads))).toEqual([])
   })
 })
 

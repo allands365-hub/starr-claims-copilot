@@ -25,6 +25,13 @@ export function UploadClaim() {
         <label className="font-medium">Claim id<input name="claim_id" required pattern="[\w-]{1,40}" className="mt-1 w-full rounded border border-rule px-2 py-1.5" /></label>
         <label className="font-medium">Policy number<input name="policy_number" required pattern="[\w-]{1,40}" className="mt-1 w-full rounded border border-rule px-2 py-1.5" /></label>
       </div>
+      <label className="block font-medium">Is the hospital in Starr's network?
+        <select name="network" defaultValue="" className="mt-1 w-full rounded border border-rule px-2 py-1.5">
+          <option value="">Not sure: look it up from the hospital</option>
+          <option value="true">Yes, a network hospital</option>
+          <option value="false">No, not in the network</option>
+        </select>
+      </label>
       <label className="block font-medium">Documents (PDF or photos, up to 10)
         <input name="files" type="file" multiple required accept="application/pdf,image/jpeg,image/png" className="mt-1 block w-full" />
       </label>

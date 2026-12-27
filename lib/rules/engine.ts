@@ -30,6 +30,12 @@ function addMonths(iso: string, months: number): string {
   return t.toISOString().slice(0, 10)
 }
 
+// M7: day-care when the rules version knows the type and the discharge summary says so or the stay is same-day.
+export function claimTypeOf(cfg: RulesConfig, admissionDate: string, dischargeDate: string, dayCareNoted: boolean): 'inpatient' | 'daycare' {
+  if (!cfg.claimTypes.includes('daycare')) return 'inpatient'
+  return dayCareNoted || admissionDate === dischargeDate ? 'daycare' : 'inpatient'
+}
+
 function capPerDay(limit: Limit, sumInsured: number): number {
   return limit.fixed ?? ((limit.pctSumInsured ?? 0) * sumInsured) / 100
 }
@@ -38,7 +44,8 @@ export function adjudicate(inp: AdjudicateInput): Adjudication {
   const { cfg, policy, lines, diagnosis, admissionDate, dischargeDate } = inp
   const plan = cfg.plans[policy.plan]
   const totalBilled = lines.reduce((s, l) => s + l.amount, 0)
-  const base = { rulesVersion: cfg.version, totalBilled }
+  const base = { rulesVersion: cfg.version, totalBilled, claimType: inp.claimType }
+  const dayCareNoCap = inp.claimType === 'daycare' && !!cfg.dayCare?.noRoomRentLimits
 
   // 1. Waiting periods (3.1, 3.2): the whole claim is not payable.
   const sinceStart = daysBetween(policy.firstPolicyStartDate, admissionDate)
@@ -60,6 +67,11 @@ export function adjudicate(inp: AdjudicateInput): Adjudication {
   const rentPaid = new Map<string, { paid: number; reason: string; clauseIds: string[] }>()
   for (const l of lines) {
     if (l.category !== 'room_rent' && l.category !== 'icu_room_rent') continue
+    if (dayCareNoCap) {
+      // M7: there is no room stay on a day-care claim, so neither the cap nor the 4.2 proportion applies.
+      rentPaid.set(l.id, { paid: l.amount, reason: 'Day-care claim: room-rent limits do not apply.', clauseIds: [cfg.dayCare!.clauseId] })
+      continue
+    }
     const icu = l.category === 'icu_room_rent'
     const days = Math.max(1, l.days || l.qty || stay) // 0 or missing falls back to the length of stay
     const limit = icu ? plan.roomRent.icu : plan.roomRent.normal
@@ -102,13 +114,18 @@ export function adjudicate(inp: AdjudicateInput): Adjudication {
 
   // 5. Co-pay (6.1), after all other deductions and sub-limits.
   const age = ageAt(policy.dateOfBirth, admissionDate)
-  const coPay = plan.coPay.find(c =>
+  // Every matching rule applies and their rates add up, capped per plan (M7: age + non-network, at most 30%).
+  const matched = plan.coPay.filter(c =>
     (c.when.minAge === undefined || age >= c.when.minAge)
     && (c.when.claimType === undefined || c.when.claimType === inp.claimType)
     && (c.when.network === undefined || c.when.network === inp.network))
-  if (coPay && running > 0) {
-    const amount = round2(running * coPay.rate)
-    adjustments.push({ kind: 'co_pay', amount, reason: `Co-payment of ${coPay.rate * 100}%${coPay.when.minAge !== undefined ? ` (insured aged ${age} at admission)` : ''}.`, clauseIds: [coPay.clauseId] })
+  const summed = matched.reduce((t, c) => t + c.rate, 0)
+  const rate = Math.min(summed, plan.coPayCap ?? 1)
+  if (matched.length && running > 0) {
+    const amount = round2(running * rate)
+    const parts = matched.map(c => `${Math.round(c.rate * 100)}%${c.when.minAge !== undefined ? ` (insured aged ${age} at admission)` : c.when.network === false ? ' (non-network hospital)' : ''}`)
+    const capped = rate < summed ? `, ${Math.round(summed * 100)}% capped at ${Math.round(rate * 100)}%` : ''
+    adjustments.push({ kind: 'co_pay', amount, reason: `Co-payment of ${parts.join(' + ')}${capped}.`, clauseIds: [...new Set(matched.map(c => c.clauseId))] })
     running -= amount
   }
 

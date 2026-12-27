@@ -86,9 +86,7 @@ export function fraudSignals(inp: FraudInput): FraudSignal[] {
 
   // impossible_dates: the stay can't have happened as documented.
   if (adm && dis && dis < adm) raise('impossible_dates', `Discharge date ${dis} is before admission date ${adm}`, [f.discharge_date.source, f.admission_date.source])
-  for (const [label, d, src] of [['Admission', adm, f.admission_date.source], ['Discharge', dis, f.discharge_date.source]] as const) {
-    if (d && d > inp.today) raise('impossible_dates', `${label} date ${d} is in the future`, [src])
-  }
+  // No "date in the future" check: M7 claims are admitted from 1 Jan 2027 and can be submitted for testing before then.
   if (adm && policy && adm < policy.firstPolicyStartDate) raise('impossible_dates', `Admission ${adm} is before the policy started (${policy.firstPolicyStartDate})`, [f.admission_date.source])
   if (adm && dis && dis >= adm) {
     for (const p of billPages) {

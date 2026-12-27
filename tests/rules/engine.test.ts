@@ -60,7 +60,7 @@ const PATHS: Path[] = [
   },
   {
     name: '6.1 co-pay', expect: ['6.1'],
-    build: (c, p) => c.plans[p].coPay.length
+    build: (c, p) => c.plans[p].coPay.some(r => r.clauseId === '6.1') // plans with an age or flat co-pay (6.1); the non-network 6.2 is covered in m7.test
       ? input(c, p, [line('pharmacy', 50000)], { policy: policy(p, { dateOfBirth: '1950-01-01' }) })
       : null,
   },

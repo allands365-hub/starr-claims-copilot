@@ -4,7 +4,7 @@ import type { CategorisedLine, ClaimFields, Field, LineItem, PageRead, PageType,
 
 export interface Bill { billKey: string; printedTotal: number | null; lineSum: number; sources: Source[] }
 export interface Room { icu: boolean | null; ratePerDay: number | null; days: number | null; source: Source | null }
-export interface Merged { fields: ClaimFields; billLines: LineItem[]; bills: Bill[]; duplicatePages: string[]; room: Room }
+export interface Merged { fields: ClaimFields; billLines: LineItem[]; bills: Bill[]; duplicatePages: string[]; room: Room; dayCareNoted: boolean }
 
 export const isIcu = (roomType: string) => /\b(m|s|n|p|c)?icc?u\b|intensive care|\bhdu\b|high dependency|critical care/i.test(roomType)
 
@@ -112,5 +112,7 @@ export function mergeClaim(reads: PageRead[]): Merged {
     days: pick(pages, ['bill', 'discharge'], p => p.roomDays, v => normAmount(v)).value,
     source: roomType.source,
   }
-  return { fields, billLines, bills, duplicatePages, room }
+  // M7: the discharge summary (or, failing that, the bill) calling it day care.
+  const dayCareNoted = pages.some(p => (p.pageType === 'discharge' || p.pageType === 'bill') && p.dayCare === true)
+  return { fields, billLines, bills, duplicatePages, room, dayCareNoted }
 }

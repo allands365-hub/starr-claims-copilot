@@ -7,6 +7,7 @@ import { sniffMime } from '@/lib/reader/prepare'
 import { STEPS, type EvalResult, type RunRow, type RunSource, type RunStatus, type Step } from '@/lib/types'
 import { deps } from './deps'
 import { ON_GIVE_UP, STEP_FNS, StepFatal, addMissing, type StepCtx } from './steps'
+import { rememberNetwork } from './network'
 
 export { setPipelineDeps, resetPipelineDeps } from './deps'
 
@@ -17,7 +18,7 @@ export const MAX_FILES = 10
 
 export interface NewFile { url?: string; upload?: { name: string; bytes: Uint8Array; mime: string } }
 
-export async function createRun(a: { claimId: string; policyNumber: string; network: boolean; source: RunSource; files: NewFile[] }): Promise<string> {
+export async function createRun(a: { claimId: string; policyNumber: string; network: boolean | null; source: RunSource; files: NewFile[] }): Promise<string> {
   const sql = db(), d = await deps()
   const runId = randomUUID()
   await sql`insert into claims (claim_id) values (${a.claimId}) on conflict do nothing`
@@ -60,14 +61,17 @@ export async function handleUpload(form: FormData): Promise<{ runId: string }> {
     if (!mime) throw new UploadError(`${f.name} is not a PDF or image`)
     uploads.push({ upload: { name: f.name, bytes, mime } })
   }
-  return { runId: await createRun({ claimId, policyNumber, network: true, source: 'officer', files: uploads }) }
+  // M7: the officer says whether the hospital is in Starr's network, or leaves it unknown for us to look up.
+  const n = String(form.get('network') ?? '')
+  const network = n === 'true' ? true : n === 'false' ? false : null
+  return { runId: await createRun({ claimId, policyNumber, network, source: 'officer', files: uploads }) }
 }
 
 function rowToRun(r: Record<string, unknown>): RunRow {
   const iso = (v: unknown) => (v ? new Date(v as string).toISOString() : null)
   return {
     runId: r.run_id as string, claimId: r.claim_id as string, source: r.source as RunSource, policyNumber: r.policy_number as string,
-    network: r.network as boolean, status: r.status as RunStatus, progress: r.progress as number, totalSteps: r.total_steps as number,
+    network: (r.network as boolean | null) ?? null, status: r.status as RunStatus, progress: r.progress as number, totalSteps: r.total_steps as number,
     result: (r.result as EvalResult) ?? null, error: (r.error as string) ?? null, decisionVersion: r.decision_version as number,
     receivedAt: iso(r.received_at)!, readyAt: iso(r.ready_at), decidedAt: iso(r.decided_at), pushedAt: iso(r.pushed_at),
   }
@@ -85,7 +89,7 @@ export function toEvalResponse(run: RunRow): { status: RunStatus; result: EvalRe
   return {
     status: run.status,
     result: r && {
-      decision: r.decision, payable_amount: r.payable_amount,
+      decision: r.decision, payable_amount: r.payable_amount, claim_type: r.claim_type ?? 'inpatient',
       fields: {
         patient_name: r.fields.patient_name, admission_date: r.fields.admission_date, discharge_date: r.fields.discharge_date,
         diagnosis: r.fields.diagnosis, total_billed: r.fields.total_billed,
@@ -183,6 +187,22 @@ export async function advanceLoop(runId: string, opts: { budgetMs?: number; rech
     await d.sleep(wait + 50)
   }
   opts.rechain?.()
+}
+
+// M7: an officer sets the hospital's network status. It is remembered for the hospital, and the claim is
+// re-adjudicated from that step on (earlier steps, including the document read, are kept).
+export async function setNetwork(runId: string, officerId: string, network: boolean): Promise<void> {
+  const sql = db()
+  const [run] = await sql`select r.claim_id, r.source, r.network, s.fields from runs r left join claim_state s using (run_id) where r.run_id = ${runId}`
+  if (!run) throw new Error('Unknown claim')
+  await sql`update runs set network = ${network}, missing = array_remove(missing, 'network'), status = 'processing' where run_id = ${runId}`
+  await rememberNetwork(run.fields?.hospital?.value, network, 'officer')
+  const from = STEPS.indexOf('adjudicate')
+  const hold = run.source === 'officer'
+  await sql`update jobs set done_at = null, attempts = 0, last_error = null, locked_until = null,
+    next_run_at = case when ${hold} and step in ('push', 'reconcile') then 'infinity'::timestamptz else now() end
+    where run_id = ${runId} and seq >= ${from}`
+  await audit({ actor: officerId, claimId: run.claim_id, runId, event: 'network.set', before: { network: run.network }, after: { network } })
 }
 
 // Runs with work that is due and not leased: the status poll and the cron call this to restart stalled runs.

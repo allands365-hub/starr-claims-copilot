@@ -6,6 +6,7 @@ import { decisionLabel, flagLabel, inr, missingLabel, when } from '@/lib/format'
 import { PageViewer } from './PageViewer'
 import { DecisionPanel } from './DecisionPanel'
 import { ClaimChat } from './ClaimChat'
+import { ClaimTypeAndNetwork } from './ClaimTypeAndNetwork'
 
 const FIELD_LABELS: [keyof NonNullable<ClaimView['fields']>, string][] = [
   ['patient_name', 'Patient'], ['age', 'Age'], ['admission_date', 'Admitted'], ['discharge_date', 'Discharged'],
@@ -64,6 +65,7 @@ export function ClaimWorkspace({ view, clauses }: { view: ClaimView; clauses: Re
                 Policy {run.policyNumber}{policy && <>, {policy.plan === 'smart' ? 'Smart Health' : policy.plan === 'family' ? 'Family Floater' : 'Senior Care'}, sum insured {inr(policy.sumInsured)}, member {policy.memberName}</>}
               </p>
               <p className="text-sm text-muted">Received {when(run.receivedAt)}{run.rulesVersion && <>, rules {run.rulesVersion}</>}</p>
+              <ClaimTypeAndNetwork runId={run.runId} claimType={run.claimType} network={run.network} rulesVersion={run.rulesVersion} />
             </div>
             {run.status === 'ready' && run.result ? (
               <div className="flex flex-col items-end text-right">

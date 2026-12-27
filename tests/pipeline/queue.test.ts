@@ -2,7 +2,7 @@ import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest'
 import sharp from 'sharp'
 import { startTestDb, type TestDb } from '../helpers/pgTest'
 import { FakeCore, FIXTURES } from '../core/fakeCore'
-import { createRun, advance, advanceLoop, getRun, setPipelineDeps, resetPipelineDeps, handleUpload, UploadError } from '@/lib/pipeline/queue'
+import { createRun, advance, advanceLoop, getRun, setPipelineDeps, resetPipelineDeps, handleUpload, UploadError, setNetwork } from '@/lib/pipeline/queue'
 import { coreClient, memoryStore } from '@/lib/core/client'
 import { memoryCache } from '@/lib/llm'
 import { STEPS } from '@/lib/types'
@@ -46,7 +46,7 @@ let core: FakeCore
 let storage: Map<string, Uint8Array>
 beforeEach(async () => {
   // Each test starts from an empty database: earlier claims with the same bill would (rightly) be flagged as duplicates.
-  await t.sql`truncate claims, runs, files, pages, claim_state, jobs, officer_actions, core_sessions, core_submissions, audit_events, llm_calls, llm_cache`
+  await t.sql`truncate claims, runs, files, pages, claim_state, jobs, officer_actions, core_sessions, core_submissions, audit_events, llm_calls, llm_cache, hospital_network`
   core = new FakeCore()
   storage = new Map()
   resetPipelineDeps()
@@ -84,7 +84,7 @@ describe('pipeline', () => {
     const run = await getRun(id)
     expect(run?.status).toBe('ready')
     expect(run?.result).toEqual({
-      decision: 'approve', payable_amount: 35000,
+      decision: 'approve', payable_amount: 35000, claim_type: 'inpatient',
       fields: { patient_name: 'Geeta Menon', admission_date: '2026-11-21', discharge_date: '2026-11-27', diagnosis: 'Dengue fever', total_billed: 35250 },
       fraud_flags: [],
     })
@@ -284,5 +284,55 @@ describe('duplicate pool and seeded pack claims', () => {
       await advanceLoop(hidden)
       expect((await getRun(hidden))?.result?.fraud_flags).toEqual(['duplicate_bill'])
     } finally { delete process.env.DUPLICATE_POOL_INCLUDES_SEED }
+  })
+})
+
+describe('M7 in the pipeline', () => {
+  const DIS27 = { ...DISCHARGE, admissionDate: f('12/01/2027'), dischargeDate: f('12/01/2027'), diagnosis: f('Senile cataract, right eye') }
+  const BILL27 = { ...BILL, billDate: f('12/01/2027'), printedTotal: f(5250), lineItems: [
+    { description: 'Pharmacy', amount: 5000, qty: null, rate: null, quote: null, box: null },
+    { description: 'Gloves', amount: 250, qty: null, rate: null, quote: null, box: null }] }
+
+  it('a same-day claim admitted in 2027 is day-care under rules v2, and the hook says so', async () => {
+    setPipelineDeps({ reader: () => ({ primary: reader({ pages: [DIS27, BILL27] }), fallback: null }) })
+    const id = await newRun('CLM801')
+    await advanceLoop(id)
+    const run = await getRun(id)
+    expect(run?.result?.claim_type).toBe('daycare')
+    const [r] = await t.sql`select rules_version from runs where run_id = ${id}`
+    expect(r.rules_version).toBe('v2')
+  })
+
+  it('a 2026 claim keeps rules v1 and is inpatient', async () => {
+    const id = await newRun('CLM802')
+    await advanceLoop(id)
+    expect((await getRun(id))?.result?.claim_type).toBe('inpatient')
+    const [r] = await t.sql`select rules_version from runs where run_id = ${id}`
+    expect(r.rules_version).toBe('v1')
+  })
+
+  it('a 2027 officer upload with unknown network waits for an officer, then uses the answer', async () => {
+    setPipelineDeps({ reader: () => ({ primary: reader({ pages: [DIS27, BILL27] }), fallback: null }) })
+    const id = await createRun({ claimId: 'CLM803', policyNumber: 'STH2400074', network: null, source: 'officer', files: [upload('a.jpg'), upload('b.jpg', JPG2)] })
+    await advanceLoop(id)
+    const before = await getRun(id)
+    expect(before?.result?.decision).toBe('query')
+    await setNetwork(id, 'officer1', false)
+    await advanceLoop(id)
+    const after = await getRun(id)
+    expect(after?.result?.decision).not.toBe('query')
+    expect(after?.network).toBe(false)
+  })
+
+  it('the hospital remembers its network status from earlier claims', async () => {
+    setPipelineDeps({ reader: () => ({ primary: reader({ pages: [DIS27, BILL27] }), fallback: null }) })
+    const known = await createRun({ claimId: 'CLM804', policyNumber: 'STH2400074', network: false, source: 'eval', files: [upload('a.jpg'), upload('b.jpg', JPG2)] })
+    await advanceLoop(known)
+    const unknown = await createRun({ claimId: 'CLM805', policyNumber: 'STH2400074', network: null, source: 'officer', files: [upload('a.jpg'), upload('b.jpg', JPG2)] })
+    await advanceLoop(unknown)
+    const run = await getRun(unknown)
+    expect(run?.network).toBe(false) // taken from the hospital, so no officer question
+    const [m] = await t.sql`select missing from runs where run_id = ${unknown}`
+    expect(m.missing).not.toContain('network')
   })
 })
