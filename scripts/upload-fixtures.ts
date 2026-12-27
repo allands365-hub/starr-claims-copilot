@@ -18,7 +18,7 @@ export async function uploadClaim(claimId: string, pack = 'data/pack') {
     if (error) throw new Error(`${key}: ${error.message}`)
     urls.push(sb.storage.from('eval-fixtures').getPublicUrl(key).data.publicUrl)
   }
-  return { claim_id: claimId, policy_number: entry.policy_number, files: urls, network: true }
+  return { claim_id: claimId, policy_number: entry.policy_number, files: urls, network: (entry as { network?: boolean }).network ?? true }
 }
 
 async function main() {

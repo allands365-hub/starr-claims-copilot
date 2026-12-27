@@ -53,7 +53,8 @@ flowchart LR
 | Approve / partial / reject / query | `lib/decide.ts` | The decision follows from the numbers, the flags and what is missing. The rule is named in the rules file. |
 | Fraud flags | `lib/fraud/signals.ts` | Raising a flag accuses someone, so it needs evidence that points at a page. The model's `tamperSigns` are shown as hints only. |
 | Which room cap applies | Header text plus `isIcu()` | A regex over what the bill prints is checkable; a judgement isn't. |
-| Policy limits and clause text | `lib/rules/v1.json`, extracted verbatim from the PDFs | Scope changes, like the mid-week change request, become data changes with a version. |
+| Policy limits and clause text | `lib/rules/v1.json` and `v2.json`, extracted verbatim from the PDFs plus the change-request wording | Scope changes become data changes with a version. v2 (the M7 change request) applies to claims admitted from 1 Jan 2027. |
+| Claim type (in-patient or day-care) | `claimTypeOf()`: the discharge summary says day care, or it's same-day | The model only reports the wording on the page; the rule decides. |
 
 The model does two things: **reading** (fields, lines and the room header, each with a quote and a box) and **classifying lines that no keyword matches**. It must cite a clause for each line it classifies, and if the cited text isn't actually in that clause, the verbatim clause replaces it.
 
@@ -81,6 +82,7 @@ The model does two things: **reading** (fields, lines and the room header, each 
 | `core_submissions` | Every decision pushed to the core, keyed by `RequestId = sha256(run, decision version)`, with the reference number and the reconcile result. |
 | `audit_events` | Append-only trail: actor, claim, event, before, after, reason, rules version, model. |
 | `llm_calls` | Every model call: purpose, model, tokens, time, cost. Feeds ₹ per claim. |
+| `hospital_network` | M7: whether each hospital is in Starr's network, learned from claims (the hook sends it) and set by officers. Officer uploads with unknown network look it up here. |
 | `llm_cache` | Content-addressed cache of reads and categorisations, keyed by page hash plus prompt version plus reader variant. |
 
 ## SOAP core adapter

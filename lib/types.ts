@@ -88,4 +88,5 @@ export interface RunRow {
 export interface GoldClaim {
   claim_id: string; decision: Decision; payable_amount: number; reason: string; policy_clauses: string[]
   patient_name: string; admission_date: string; discharge_date: string; diagnosis: string; total_billed: number
+  claim_type?: 'inpatient' | 'daycare' // M7 eval cases state it
 }

@@ -141,7 +141,7 @@ async function blackBox(gold: GoldClaim[], target: string) {
   const { uploadClaim } = await import('./upload-fixtures')
   const rows: EvalRow[] = []
   for (const g of gold) {
-    const body = await uploadClaim(g.claim_id, 'data/pack')
+    const body = await uploadClaim(g.claim_id, SET === 'gold' ? 'data/pack' : GOLD_DIR)
     const t0 = Date.now()
     const res = await fetch(`${target}/api/eval/claims`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-eval-internal-token': process.env.EVAL_INTERNAL_TOKEN ?? '' }, body: JSON.stringify(body) })
     const { status_url } = await res.json() as { status_url: string }
@@ -166,6 +166,7 @@ function markdown(s: ReturnType<typeof summarise>, rows: EvalRow[], mode: string
     '| Metric | Value |', '|---|---|',
     `| Decision accuracy | ${s.decisionAcc}% |`,
     `| Payable exact match | ${s.payableExactPct}% |`,
+    ...(s.claimTypeAcc === null ? [] : [`| Claim type (M7) | ${s.claimTypeAcc}% |`]),
     `| Payable mean absolute error | INR ${s.payableMae} |`,
     `| Field F1 (overall) | ${f(s.fieldF1.overall)}% |`,
     ...(['patient_name', 'admission_date', 'discharge_date', 'diagnosis', 'total_billed'] as const).map(k => `| Field F1 ${k} | ${f(s.fieldF1[k])}% |`),
@@ -174,8 +175,8 @@ function markdown(s: ReturnType<typeof summarise>, rows: EvalRow[], mode: string
     `| Fraud flags precision / recall | ${s.fraud.precision ?? 'n/a'}${s.fraud.precision === null ? '' : '%'} / ${s.fraud.recall ?? 'n/a'}${s.fraud.recall === null ? '' : '%'} (tp ${s.fraud.tp}, fp ${s.fraud.fp}, fn ${s.fraud.fn}) |`,
     `| Cost per claim (first read, uncached) | INR ${s.costPerClaimInr} |`,
     ...Object.entries(s.p50StepMs).map(([k, v]) => `| Median latency ${k} | ${(v / 1000).toFixed(1)} s |`),
-    '', '| Claim | Decision (got / gold) | Payable (got / gold) | Flags |', '|---|---|---|---|',
-    ...rows.map(r => `| ${r.claimId} | ${r.pred.decision} / ${r.gold.decision} | ${r.pred.payable_amount} / ${r.gold.payable_amount} | ${r.pred.fraud_flags.join(', ')} |`),
+    '', '| Claim | Type | Decision (got / gold) | Payable (got / gold) | Flags |', '|---|---|---|---|---|',
+    ...rows.map(r => `| ${r.claimId} | ${r.pred.claim_type ?? ''} | ${r.pred.decision} / ${r.gold.decision} | ${r.pred.payable_amount} / ${r.gold.payable_amount} | ${r.pred.fraud_flags.join(', ')} |`),
   ]
   return lines.join('\n') + '\n'
 }

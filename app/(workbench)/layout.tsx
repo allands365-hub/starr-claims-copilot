@@ -16,7 +16,7 @@ export default function WorkbenchLayout({ children }: { children: React.ReactNod
   return (
     <div className="min-h-screen">
       <header className="border-b border-rule bg-surface">
-        <div className="mx-auto flex max-w-[1500px] items-center gap-8 px-5 py-3">
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-x-8 gap-y-2 px-5 py-3">
           <Link href="/queue" className="text-[15px] font-extrabold tracking-tight">
             Starr <span className="font-medium text-muted">claims copilot</span>
           </Link>

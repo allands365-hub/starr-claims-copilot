@@ -83,6 +83,7 @@ export function summarise(rows: EvalRow[], judged: Judgements = {}) {
   }
 
   const all = Object.values(counts).reduce((a, c) => ({ tp: a.tp + c.tp, fp: a.fp + c.fp, fn: a.fn + c.fn }), { tp: 0, fp: 0, fn: 0 })
+  const typed = rows.filter(r => r.gold.claim_type)
   const dx = Object.values(judged.diagnosis ?? {})
   const cites = judged.citations ?? []
   return {
@@ -91,6 +92,7 @@ export function summarise(rows: EvalRow[], judged: Judgements = {}) {
     payableMae: rows.length ? Math.round((absErr / rows.length) * 100) / 100 : 0,
     payableExactPct: pct(exact, rows.length),
     decisionAcc: pct(decisionOk, rows.length),
+    claimTypeAcc: typed.length ? pct(typed.filter(r => r.pred.claim_type === r.gold.claim_type).length, typed.length) : null,
     confusion,
     // n/a (null) rather than 0% when the set has no fraud to find and none was raised.
     fraud: { ...fraud, precision: fraud.tp + fraud.fp ? pct(fraud.tp, fraud.tp + fraud.fp) : null, recall: fraud.tp + fraud.fn ? pct(fraud.tp, fraud.tp + fraud.fn) : null },

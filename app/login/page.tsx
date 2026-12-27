@@ -7,6 +7,8 @@ async function LoginForm({ searchParams }: { searchParams: Promise<{ error?: str
       <div>
         <h1 className="text-xl font-bold">Sign in to the claims workbench</h1>
         <p className="mt-1 text-sm text-muted">Starr Health pilot. Use your officer id, for example officer1.</p>
+        {/* Only on a demo deployment holding synthetic data: the hint comes from the environment, never the code. */}
+        {process.env.DEMO_LOGIN_HINT && <p className="mt-2 rounded bg-paper px-3 py-2 text-sm">{process.env.DEMO_LOGIN_HINT}</p>}
       </div>
       {sp.error && <p className="rounded bg-bad-soft px-3 py-2 text-sm text-bad">That officer id and password don&apos;t match. Check both and try again.</p>}
       <input type="hidden" name="next" value={sp.next ?? '/queue'} />

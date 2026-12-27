@@ -51,8 +51,9 @@ async function Metrics() {
       <div className="grid gap-6 lg:grid-cols-3">
         <section className="rounded-lg border border-rule bg-surface p-5">
           <h2 className="font-semibold">Officer agreement</h2>
-          <p className="mt-3 text-3xl font-bold">{m.decided ? `${(100 - m.overrideRatePct).toFixed(1)}%` : '—'}</p>
-          <p className="text-sm text-muted">of {m.decided} decided claims kept the copilot’s decision and amount. Pilot target: 90%.</p>
+          {/* A rate over a handful of decisions says nothing; show it from 10 decided claims. */}
+          <p className="mt-3 text-3xl font-bold">{m.decided >= 10 ? `${(100 - m.overrideRatePct).toFixed(1)}%` : '—'}</p>
+          <p className="text-sm text-muted">{m.decided >= 10 ? `of ${m.decided} decided claims kept the copilot’s decision and amount.` : `Too few decided claims to measure yet (${m.decided}). Shown from 10.`} Pilot target: 90%.</p>
           <p className="mt-4 text-sm"><span className="text-muted">Core records that disagree after sending:</span> <span className="font-semibold">{m.reconcileMismatches}</span></p>
           <p className="text-sm"><span className="text-muted">Model spend so far:</span> <span className="font-semibold">{inr(m.llmCostInr)}</span>{m.received > 0 && <span className="text-muted"> ({inr(m.llmCostInr / m.received)} per claim)</span>}</p>
         </section>

@@ -78,14 +78,29 @@ Six layers. Say them in this order:
 
 ### Q3. How did you handle the change request?
 
-> *(Fill in once M7 is shipped.)* Design point to make: **I planned for it on day one.** Rules are versioned data (`lib/rules/vN.json`), selected by the date the claim was received (`rulesFor`). Co-pay rules already take conditions (age, claim type, network), and the hook's `network` flag is stored. So the change request was:
-> - a new rules file
-> - one import line
-> - new engine tests, which pick up the new version automatically because the config and engine tests loop over **every** rules version
-> - a changelog entry
-> - an eval re-run with before and after numbers
+> **I planned for it on day one.** Rules were already versioned data, and co-pay rules already took conditions (age, claim type, network). The hook's `network` flag was stored but unused. So M7 was mostly data:
 >
-> Old claims keep the version they were decided under. `scripts/reprocess.ts` re-runs a claim from a chosen step if needed.
+> - **`lib/rules/v2.json`**, effective 1 Jan 2027: `claimTypes: [inpatient, daycare]`, a `dayCare` block, a 15% `{network: false}` co-pay rule per plan, `coPayCap: 0.30`, and clauses 1.4 and 6.2 with the change-request wording.
+> - **Small engine changes** (`lib/rules/engine.ts`):
+>   - `claimTypeOf()`: the summary says day care, or it's same-day.
+>   - Day-care skips the room cap and 4.2.
+>   - Co-pay rules now **add up** and are capped, instead of first-match. v1 is unaffected, because each v1 plan has at most one rule.
+> - **Rule selection by admission date** (`rulesFor(admissionDate)`). The change request said "admitted on or after 1 Jan 2027".
+> - **The reader notes "day care" wording** on each page (prompt `read-v3`), because the wording can matter even when the stay crosses midnight (case CR02).
+> - **Network status for uploads:** from the hospital (`hospital_network`, learned from claims and officers), or the officer sets it. Unknown means query on a v2 claim.
+> - **`claim_type` in the hook**, additive.
+>
+> **Without breaking claims in the queue** (they ask this explicitly):
+> 1. v1 is frozen, and the version is chosen per claim by admission date, so every 2026 claim, queued or new, gets identical rules. The gold, robustness and Hindi sets scored the same before and after.
+> 2. `rules_version` is stored per run, so past decisions aren't silently recomputed.
+> 3. The migration is additive and ran before the deploy.
+> 4. The hook change is additive.
+> 5. The prompt version was bumped, so old cached reads aren't reused.
+> 6. CI gates all four eval sets.
+>
+> **A trap I caught:** `impossible_dates` flagged any date in the future. Every 2027 claim tested before 1 Jan 2027 would have become a query, so I removed that sub-check. The planted cases (discharge before admission) are unaffected.
+>
+> **Tests:** `tests/rules/m7.test.ts` covers the cut-off on 31 Dec vs 1 Jan, day-care detection both ways, no room cap on day-care, waiting periods and the sub-limit still applying, the change request's own example (Senior, ₹50,000 non-network → ₹35,000), and the 30% cap on every plan in every rules version. The six new eval cases are in `evals/cr`.
 
 ---
 

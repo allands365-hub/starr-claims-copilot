@@ -67,6 +67,12 @@ describe('summarise', () => {
     const clean = summarise([row(pred())])
     expect(clean.fraud).toEqual({ tp: 0, fp: 0, fn: 0, precision: null, recall: null })
   })
+  it('claim type accuracy counts only gold claims that state a claim type (M7 set)', () => {
+    const g = { ...gold, claim_type: 'daycare' as const }
+    const s = summarise([row(pred({}, { claim_type: 'daycare' }), g), row(pred({}, { claim_type: 'inpatient' }), g), row(pred())])
+    expect(s.claimTypeAcc).toBe(50)
+    expect(summarise([row(pred())]).claimTypeAcc).toBeNull()
+  })
   it('cost and median latency', () => {
     expect(s.costPerClaimInr).toBe(6)
     expect(s.p50StepMs.read).toBe(2000)

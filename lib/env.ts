@@ -22,6 +22,7 @@ export const envSchema = z.object({
   FALLBACK_MODEL: z.string().optional(),
   OPENAI_API_KEY: z.string().optional(),
   DUPLICATE_POOL_INCLUDES_SEED: bool,
+  DEMO_LOGIN_HINT: z.string().optional(),
   STORAGE_DRIVER: z.enum(['supabase', 'fs']).default('supabase'),
   STORAGE_DIR: z.string().optional(),
 })

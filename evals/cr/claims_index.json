@@ -1,0 +1,62 @@
+[
+ {
+  "claim_id": "CR01-daycare-cataract",
+  "policy_number": "STH2400074",
+  "network": true,
+  "files": [
+   "bill.jpg",
+   "discharge.jpg",
+   "id.jpg"
+  ]
+ },
+ {
+  "claim_id": "CR02-daycare-by-summary",
+  "policy_number": "STH2402516",
+  "network": true,
+  "files": [
+   "bill.jpg",
+   "discharge.jpg",
+   "id.jpg"
+  ]
+ },
+ {
+  "claim_id": "CR03-nonnetwork-family",
+  "policy_number": "STH2400222",
+  "network": false,
+  "files": [
+   "bill.jpg",
+   "discharge.jpg",
+   "id.jpg"
+  ]
+ },
+ {
+  "claim_id": "CR04-nonnetwork-senior-cap",
+  "policy_number": "STH2400814",
+  "network": false,
+  "files": [
+   "bill.jpg",
+   "discharge.jpg",
+   "id.jpg"
+  ]
+ },
+ {
+  "claim_id": "CR05-daycare-and-nonnetwork",
+  "policy_number": "STH2400962",
+  "network": false,
+  "files": [
+   "bill.jpg",
+   "discharge.jpg",
+   "id.jpg"
+  ]
+ },
+ {
+  "claim_id": "CR06-before-cutoff",
+  "policy_number": "STH2402405",
+  "network": false,
+  "files": [
+   "bill.jpg",
+   "discharge.jpg",
+   "id.jpg"
+  ]
+ }
+]

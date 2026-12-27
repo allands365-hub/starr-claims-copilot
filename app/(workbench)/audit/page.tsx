@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Suspense } from 'react'
 import { db } from '@/lib/db'
 import { when } from '@/lib/format'
+import { describeChange } from '@/lib/workbench/describe'
 
 type Search = { claim?: string; actor?: string; event?: string }
 
@@ -17,12 +18,6 @@ async function Trail({ searchParams }: { searchParams: Promise<Search> }) {
       ${sp.actor === 'officers' ? sql`and a.actor <> 'system'` : sp.actor === 'system' ? sql`and a.actor = 'system'` : sql``}
       ${sp.event ? sql`and a.event ilike ${sp.event + '%'}` : sql``}
     order by a.id desc limit 300`
-  const brief = (v: unknown) => {
-    if (!v) return null
-    const o = v as Record<string, unknown>
-    if ('decision' in o) return `${o.decision}, ₹${Number(o.payable ?? o.payable_amount ?? 0).toLocaleString('en-IN')}`
-    return JSON.stringify(v).slice(0, 120)
-  }
   return (
     <div className="overflow-x-auto rounded-lg border border-rule bg-surface">
       <table className="w-full text-sm">
@@ -38,8 +33,8 @@ async function Trail({ searchParams }: { searchParams: Promise<Search> }) {
               <td className="px-4 py-2">{a.actor}</td>
               <td className="px-4 py-2">{a.run_id ? <Link href={`/claims/${a.run_id}`} className="text-stamp hover:underline">{a.claim_id}</Link> : '—'}</td>
               <td className="px-4 py-2 font-medium">{a.event}{a.model && <span className="block text-xs font-normal text-muted">{a.model}</span>}{a.rules_version && <span className="block text-xs font-normal text-muted">rules {a.rules_version}</span>}</td>
-              <td className="px-4 py-2">{a.before && <span className="text-muted line-through">{brief(a.before)}</span>} {brief(a.after)}</td>
-              <td className="max-w-md px-4 py-2 text-muted">{a.reason}</td>
+              <td className="px-4 py-2">{describeChange(a.event, a.before, a.after)}</td>
+              <td className="max-w-md px-4 py-2 text-muted"><span className="line-clamp-3" title={a.reason ?? undefined}>{a.reason}</span></td>
             </tr>
           ))}
         </tbody>

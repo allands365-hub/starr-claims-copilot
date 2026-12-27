@@ -57,6 +57,7 @@ To load the 60-claim pack into the workbench: unzip it to `data/pack/`, then run
 | `OFFICER_PASSWORD` | Password for the five pilot officer accounts, created on first sign-in. |
 | `USD_INR` | Exchange rate for cost reporting. Default 85. |
 | `FALLBACK_PROVIDER`, `FALLBACK_MODEL`, `OPENAI_API_KEY` | Optional OpenAI reader, used only if Gemini stays rate-limited. Hindi pages are never accepted from it. |
+| `DEMO_LOGIN_HINT` | Demo deployments only: a sign-in hint on the login page (the live pilot shows the test login). |
 | `DUPLICATE_POOL_INCLUDES_SEED` | Whether the seeded 60-claim pack counts as earlier claims for `duplicate_bill`. Default `false`. |
 | `POSTGRES_PASSWORD` | Docker Compose only: the bundled Postgres password. Compose refuses to start without it. |
 | `STORAGE_DRIVER`, `STORAGE_DIR` | `supabase`, or `fs` with a directory for the Docker Compose on-prem install. |
@@ -79,7 +80,7 @@ These are pilot test accounts for synthetic data only, published here because th
 | M4 | Fraud and quality signals | Done | `lib/fraud/signals.ts` |
 | M5 | Officer workbench: queue, field to source page, approve or override with logged reason, turnaround metrics | Done | `/queue`, `/claims/[id]`, `/metrics` |
 | M6 | SOAP adapter: sessions, retries, idempotency, push and reconcile | Done | `lib/core` |
-| M7 | Change request: new claim type, new co-pay rule | Pending (unlocks 23 Dec, 10:00 IST) | Will ship as `lib/rules/v2.json`, see CHANGELOG |
+| M7 | Change request: day-care claim type, 15% non-network co-pay (from 1 Jan 2027) | Done (shipped 27 Dec) | `lib/rules/v2.json`, `tests/rules/m7.test.ts`, [CHANGELOG](CHANGELOG.md), `evals/cr`; hook adds `claim_type` |
 | G1 | Reproducible evals: field F1, payable error, decision accuracy, ₹ per claim, latency per step | Done | `npm run eval`, [evals/](evals/README.md) |
 | G2 | Audit trail of every automated and human decision | Done | `audit_events`, `/audit`, per-claim trail |
 | Bonus | Docker Compose install for on-prem | Done | `docker compose up -d --build` (Postgres 16 + app, files on a local volume, migrations on start) |
