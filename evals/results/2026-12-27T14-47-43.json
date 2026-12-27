@@ -1,0 +1,934 @@
+{
+ "mode": "offline",
+ "summary": {
+  "claims": 20,
+  "fieldF1": {
+   "patient_name": 1,
+   "admission_date": 1,
+   "discharge_date": 0.95,
+   "diagnosis": 1,
+   "total_billed": 1,
+   "overall": 0.99
+  },
+  "payableMae": 0,
+  "payableExactPct": 100,
+  "decisionAcc": 100,
+  "claimTypeAcc": null,
+  "confusion": {
+   "approve": {
+    "approve": 6,
+    "partial": 0,
+    "reject": 0,
+    "query": 0
+   },
+   "partial": {
+    "approve": 0,
+    "partial": 12,
+    "reject": 0,
+    "query": 0
+   },
+   "reject": {
+    "approve": 0,
+    "partial": 0,
+    "reject": 0,
+    "query": 0
+   },
+   "query": {
+    "approve": 0,
+    "partial": 0,
+    "reject": 0,
+    "query": 2
+   }
+  },
+  "fraud": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 100,
+   "recall": 100
+  },
+  "costPerClaimInr": 3.06,
+  "p50StepMs": {
+   "fetch": 3.5,
+   "read": 13848.5,
+   "policy": 9381,
+   "reason": 5,
+   "adjudicate": 7,
+   "fraud": 5,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2
+  },
+  "diagnosisJudgedPct": 100,
+  "citationSupportPct": 100
+ },
+ "rows": [
+  {
+   "claimId": "CLM001",
+   "pred": {
+    "fields": {
+     "diagnosis": "Dengue fever",
+     "patient_name": "Geeta Menon",
+     "total_billed": 51950,
+     "admission_date": "2026-11-21",
+     "discharge_date": "2026-11-27"
+    },
+    "decision": "approve",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 51300
+   },
+   "gold": {
+    "claim_id": "CLM001",
+    "decision": "approve",
+    "payable_amount": 51300,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "5.1"
+    ],
+    "patient_name": "Geeta Menon",
+    "admission_date": "2026-11-21",
+    "discharge_date": "2026-11-27",
+    "diagnosis": "Dengue fever",
+    "total_billed": 51950
+   },
+   "costInr": 3.321545,
+   "stepMs": {
+    "fetch": 13,
+    "read": 14527,
+    "policy": 10855,
+    "reason": 9,
+    "adjudicate": 20,
+    "fraud": 6,
+    "finalize": 10,
+    "push": 2,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM002",
+   "pred": {
+    "fields": {
+     "diagnosis": "Pneumonia",
+     "patient_name": "Dinesh Naidu",
+     "total_billed": 32900,
+     "admission_date": "2026-10-02",
+     "discharge_date": "2026-10-04"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 29900
+   },
+   "gold": {
+    "claim_id": "CLM002",
+    "decision": "partial",
+    "payable_amount": 29900,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "5.1"
+    ],
+    "patient_name": "Dinesh Naidu",
+    "admission_date": "2026-10-02",
+    "discharge_date": "2026-10-04",
+    "diagnosis": "Pneumonia",
+    "total_billed": 32900
+   },
+   "costInr": 3.3881,
+   "stepMs": {
+    "fetch": 5,
+    "read": 14871,
+    "policy": 10704,
+    "reason": 6,
+    "adjudicate": 9,
+    "fraud": 4,
+    "finalize": 8,
+    "push": 2,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM003",
+   "pred": {
+    "fields": {
+     "diagnosis": "Dengue fever",
+     "patient_name": "Venkat Pillai",
+     "total_billed": 139300,
+     "admission_date": "2026-11-21",
+     "discharge_date": "2026-11-27"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 83767
+   },
+   "gold": {
+    "claim_id": "CLM003",
+    "decision": "partial",
+    "payable_amount": 83767,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "4.1",
+     "4.2",
+     "5.1"
+    ],
+    "patient_name": "Venkat Pillai",
+    "admission_date": "2026-11-21",
+    "discharge_date": "2026-11-27",
+    "diagnosis": "Dengue fever",
+    "total_billed": 139300
+   },
+   "costInr": 3.58751,
+   "stepMs": {
+    "reason": 7,
+    "adjudicate": 11,
+    "fraud": 5,
+    "finalize": 10,
+    "push": 2,
+    "reconcile": 2,
+    "fetch": 4,
+    "read": 15820,
+    "policy": 8927
+   }
+  },
+  {
+   "claimId": "CLM004",
+   "pred": {
+    "fields": {
+     "diagnosis": "Typhoid fever",
+     "patient_name": "Lalitha Bhatt",
+     "total_billed": 35950,
+     "admission_date": "2026-10-04",
+     "discharge_date": "2026-10-07"
+    },
+    "decision": "approve",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 35700
+   },
+   "gold": {
+    "claim_id": "CLM004",
+    "decision": "approve",
+    "payable_amount": 35700,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "5.1"
+    ],
+    "patient_name": "Lalitha Bhatt",
+    "admission_date": "2026-10-04",
+    "discharge_date": "2026-10-07",
+    "diagnosis": "Typhoid fever",
+    "total_billed": 35950
+   },
+   "costInr": 2.22632,
+   "stepMs": {
+    "fetch": 4,
+    "read": 10190,
+    "policy": 10569,
+    "reason": 5,
+    "adjudicate": 7,
+    "fraud": 5,
+    "finalize": 7,
+    "push": 2,
+    "reconcile": 1
+   }
+  },
+  {
+   "claimId": "CLM005",
+   "pred": {
+    "fields": {
+     "diagnosis": "Pneumonia",
+     "patient_name": "Mohan Joshi",
+     "total_billed": 53200,
+     "admission_date": "2026-10-04",
+     "discharge_date": "2026-10-07"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 33733
+   },
+   "gold": {
+    "claim_id": "CLM005",
+    "decision": "partial",
+    "payable_amount": 33733,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "4.1",
+     "4.2",
+     "5.1"
+    ],
+    "patient_name": "Mohan Joshi",
+    "admission_date": "2026-10-04",
+    "discharge_date": "2026-10-07",
+    "diagnosis": "Pneumonia",
+    "total_billed": 53200
+   },
+   "costInr": 2.331635,
+   "stepMs": {
+    "fetch": 4,
+    "read": 10651,
+    "policy": 6878,
+    "reason": 5,
+    "adjudicate": 7,
+    "fraud": 6,
+    "finalize": 7,
+    "push": 2,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM006",
+   "pred": {
+    "fields": {
+     "diagnosis": "Acute appendicitis",
+     "patient_name": "Anita Iyer",
+     "total_billed": 85600,
+     "admission_date": "2026-11-05",
+     "discharge_date": "2026-11-07"
+    },
+    "decision": "approve",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 84400
+   },
+   "gold": {
+    "claim_id": "CLM006",
+    "decision": "approve",
+    "payable_amount": 84400,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "5.1"
+    ],
+    "patient_name": "Anita Iyer",
+    "admission_date": "2026-11-05",
+    "discharge_date": "2026-11-07",
+    "diagnosis": "Acute appendicitis",
+    "total_billed": 85600
+   },
+   "costInr": 2.35127,
+   "stepMs": {
+    "adjudicate": 6,
+    "fetch": 3,
+    "reconcile": 2,
+    "read": 10679,
+    "fraud": 5,
+    "policy": 10465,
+    "reason": 5,
+    "finalize": 6,
+    "push": 2
+   }
+  },
+  {
+   "claimId": "CLM007",
+   "pred": {
+    "fields": {
+     "diagnosis": "Pneumonia",
+     "patient_name": "Naveen Iyer",
+     "total_billed": 84900,
+     "admission_date": "2026-10-14",
+     "discharge_date": "2026-10-20"
+    },
+    "decision": "approve",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 83900
+   },
+   "gold": {
+    "claim_id": "CLM007",
+    "decision": "approve",
+    "payable_amount": 83900,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "5.1"
+    ],
+    "patient_name": "Naveen Iyer",
+    "admission_date": "2026-10-14",
+    "discharge_date": "2026-10-20",
+    "diagnosis": "Pneumonia",
+    "total_billed": 84900
+   },
+   "costInr": 3.209345,
+   "stepMs": {
+    "fetch": 4,
+    "read": 14314,
+    "policy": 6994,
+    "reason": 5,
+    "adjudicate": 6,
+    "fraud": 4,
+    "finalize": 5,
+    "push": 2,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM008",
+   "pred": {
+    "fields": {
+     "diagnosis": "Dengue fever",
+     "patient_name": "Arvind Rao",
+     "total_billed": 57250,
+     "admission_date": "2026-11-17",
+     "discharge_date": "2026-11-22"
+    },
+    "decision": "query",
+    "claim_type": "inpatient",
+    "fraud_flags": [
+     "total_mismatch"
+    ],
+    "payable_amount": 43743
+   },
+   "gold": {
+    "claim_id": "CLM008",
+    "decision": "query",
+    "payable_amount": 43743,
+    "reason": "Bill total does not match its line items (clause 7.4); Payable as per policy",
+    "policy_clauses": [
+     "4.1",
+     "4.2",
+     "5.1"
+    ],
+    "patient_name": "Arvind Rao",
+    "admission_date": "2026-11-17",
+    "discharge_date": "2026-11-22",
+    "diagnosis": "Dengue fever",
+    "total_billed": 57250
+   },
+   "costInr": 2.872745,
+   "stepMs": {
+    "policy": 16202,
+    "adjudicate": 7,
+    "fetch": 3,
+    "read": 13159,
+    "reason": 6,
+    "fraud": 5,
+    "finalize": 8,
+    "push": 2,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM009",
+   "pred": {
+    "fields": {
+     "diagnosis": "Fracture of radius",
+     "patient_name": "Arvind Chauhan",
+     "total_billed": 125700,
+     "admission_date": "2026-10-22",
+     "discharge_date": "2026-10-28"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 100080
+   },
+   "gold": {
+    "claim_id": "CLM009",
+    "decision": "partial",
+    "payable_amount": 100080,
+    "reason": "Co-pay 20% (clause 6.1)",
+    "policy_clauses": [
+     "5.1",
+     "6.1"
+    ],
+    "patient_name": "Arvind Chauhan",
+    "admission_date": "2026-10-22",
+    "discharge_date": "2026-10-28",
+    "diagnosis": "Fracture of radius",
+    "total_billed": 125700
+   },
+   "costInr": 2.714645,
+   "stepMs": {
+    "fetch": 2,
+    "read": 12367,
+    "policy": 10252,
+    "reason": 6,
+    "adjudicate": 7,
+    "fraud": 5,
+    "finalize": 6,
+    "push": 2,
+    "reconcile": 1
+   }
+  },
+  {
+   "claimId": "CLM010",
+   "pred": {
+    "fields": {
+     "diagnosis": "Typhoid fever",
+     "patient_name": "Anita Das",
+     "total_billed": 68100,
+     "admission_date": "2026-10-14",
+     "discharge_date": "2026-10-18"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 44145
+   },
+   "gold": {
+    "claim_id": "CLM010",
+    "decision": "partial",
+    "payable_amount": 44145,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "4.1",
+     "4.2",
+     "5.1"
+    ],
+    "patient_name": "Anita Das",
+    "admission_date": "2026-10-14",
+    "discharge_date": "2026-10-18",
+    "diagnosis": "Typhoid fever",
+    "total_billed": 68100
+   },
+   "costInr": 3.22286,
+   "stepMs": {
+    "push": 2,
+    "reconcile": 2,
+    "fetch": 3,
+    "read": 13988,
+    "policy": 7780,
+    "reason": 5,
+    "adjudicate": 7,
+    "fraud": 5,
+    "finalize": 7
+   }
+  },
+  {
+   "claimId": "CLM011",
+   "pred": {
+    "fields": {
+     "diagnosis": "Acute appendicitis",
+     "patient_name": "Shobha Kulkarni",
+     "total_billed": 114750,
+     "admission_date": "2026-10-25",
+     "discharge_date": "2026-10-28"
+    },
+    "decision": "approve",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 114500
+   },
+   "gold": {
+    "claim_id": "CLM011",
+    "decision": "approve",
+    "payable_amount": 114500,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "5.1"
+    ],
+    "patient_name": "Shobha Kulkarni",
+    "admission_date": "2026-10-25",
+    "discharge_date": "2026-10-28",
+    "diagnosis": "Acute appendicitis",
+    "total_billed": 114750
+   },
+   "costInr": 2.7054650000000002,
+   "stepMs": {
+    "fetch": 4,
+    "read": 11295,
+    "policy": 10568,
+    "reason": 5,
+    "adjudicate": 6,
+    "fraud": 6,
+    "finalize": 6,
+    "push": 1,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM012",
+   "pred": {
+    "fields": {
+     "diagnosis": "Cataract",
+     "patient_name": "Prakash Bhatt",
+     "total_billed": 107800,
+     "admission_date": "2026-10-08",
+     "discharge_date": "2026-10-09"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 40000
+   },
+   "gold": {
+    "claim_id": "CLM012",
+    "decision": "partial",
+    "payable_amount": 40000,
+    "reason": "Cataract sub-limit INR 40,000 (clause 4.3)",
+    "policy_clauses": [
+     "4.3",
+     "5.1"
+    ],
+    "patient_name": "Prakash Bhatt",
+    "admission_date": "2026-10-08",
+    "discharge_date": "2026-10-09",
+    "diagnosis": "Cataract",
+    "total_billed": 107800
+   },
+   "costInr": 2.804405,
+   "stepMs": {
+    "read": 12133,
+    "policy": 6738,
+    "reason": 6,
+    "adjudicate": 7,
+    "fraud": 7,
+    "finalize": 7,
+    "fetch": 3,
+    "push": 2,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM013",
+   "pred": {
+    "fields": {
+     "diagnosis": "Cataract",
+     "patient_name": "Naveen Joshi",
+     "total_billed": 84500,
+     "admission_date": "2026-11-15",
+     "discharge_date": "2026-11-16"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 24000
+   },
+   "gold": {
+    "claim_id": "CLM013",
+    "decision": "partial",
+    "payable_amount": 24000,
+    "reason": "Cataract sub-limit INR 30,000 (clause 4.3); Co-pay 20% (clause 6.1)",
+    "policy_clauses": [
+     "4.3",
+     "5.1",
+     "6.1"
+    ],
+    "patient_name": "Naveen Joshi",
+    "admission_date": "2026-11-15",
+    "discharge_date": "2026-11-16",
+    "diagnosis": "Cataract",
+    "total_billed": 84500
+   },
+   "costInr": 3.7043,
+   "stepMs": {
+    "fetch": 4,
+    "finalize": 15,
+    "read": 17346,
+    "policy": 13335,
+    "push": 2,
+    "reason": 6,
+    "adjudicate": 9,
+    "reconcile": 2,
+    "fraud": 6
+   }
+  },
+  {
+   "claimId": "CLM014",
+   "pred": {
+    "fields": {
+     "diagnosis": "Pneumonia",
+     "patient_name": "Geeta Saxena",
+     "total_billed": 70500,
+     "admission_date": "2026-11-21",
+     "discharge_date": "2026-11-27"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 56080
+   },
+   "gold": {
+    "claim_id": "CLM014",
+    "decision": "partial",
+    "payable_amount": 56080,
+    "reason": "Co-pay 20% (clause 6.1)",
+    "policy_clauses": [
+     "5.1",
+     "6.1"
+    ],
+    "patient_name": "Geeta Saxena",
+    "admission_date": "2026-11-21",
+    "discharge_date": "2026-11-27",
+    "diagnosis": "Pneumonia",
+    "total_billed": 70500
+   },
+   "costInr": 2.9948900000000003,
+   "stepMs": {
+    "fetch": 4,
+    "read": 13709,
+    "policy": 9126,
+    "reason": 5,
+    "adjudicate": 6,
+    "fraud": 4,
+    "finalize": 7,
+    "push": 1,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM015",
+   "pred": {
+    "fields": {
+     "diagnosis": "Dengue fever",
+     "patient_name": "Kavita Saxena",
+     "total_billed": 97000,
+     "admission_date": "2026-11-24",
+     "discharge_date": "2026-11-28"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 59845
+   },
+   "gold": {
+    "claim_id": "CLM015",
+    "decision": "partial",
+    "payable_amount": 59845,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "4.1",
+     "4.2",
+     "5.1"
+    ],
+    "patient_name": "Kavita Saxena",
+    "admission_date": "2026-11-24",
+    "discharge_date": "2026-11-28",
+    "diagnosis": "Dengue fever",
+    "total_billed": 97000
+   },
+   "costInr": 3.397535,
+   "stepMs": {
+    "policy": 8148,
+    "adjudicate": 9,
+    "fraud": 6,
+    "push": 3,
+    "fetch": 4,
+    "read": 15192,
+    "reason": 5,
+    "finalize": 8,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM016",
+   "pred": {
+    "fields": {
+     "diagnosis": "Cataract",
+     "patient_name": "Anita Bhatt",
+     "total_billed": 139250,
+     "admission_date": "2026-10-16",
+     "discharge_date": "2026-10-14"
+    },
+    "decision": "query",
+    "claim_type": "inpatient",
+    "fraud_flags": [
+     "impossible_dates"
+    ],
+    "payable_amount": 40000
+   },
+   "gold": {
+    "claim_id": "CLM016",
+    "decision": "query",
+    "payable_amount": 40000,
+    "reason": "Discharge date before admission date on documents (clause 7.4); Cataract sub-limit INR 40,000 (clause 4.3)",
+    "policy_clauses": [
+     "4.1",
+     "4.2",
+     "4.3",
+     "5.1"
+    ],
+    "patient_name": "Anita Bhatt",
+    "admission_date": "2026-10-16",
+    "discharge_date": "2026-10-17",
+    "diagnosis": "Cataract",
+    "total_billed": 139250
+   },
+   "costInr": 3.24071,
+   "stepMs": {
+    "fetch": 3,
+    "read": 14732,
+    "policy": 6870,
+    "reason": 5,
+    "adjudicate": 8,
+    "fraud": 6,
+    "finalize": 7,
+    "push": 2,
+    "reconcile": 2
+   }
+  },
+  {
+   "claimId": "CLM017",
+   "pred": {
+    "fields": {
+     "diagnosis": "Fracture of radius",
+     "patient_name": "Prakash Saxena",
+     "total_billed": 133450,
+     "admission_date": "2026-10-31",
+     "discharge_date": "2026-11-03"
+    },
+    "decision": "approve",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 131400
+   },
+   "gold": {
+    "claim_id": "CLM017",
+    "decision": "approve",
+    "payable_amount": 131400,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "5.1"
+    ],
+    "patient_name": "Prakash Saxena",
+    "admission_date": "2026-10-31",
+    "discharge_date": "2026-11-03",
+    "diagnosis": "Fracture of radius",
+    "total_billed": 133450
+   },
+   "costInr": 2.59454,
+   "stepMs": {
+    "fetch": 3,
+    "read": 11954,
+    "policy": 9636,
+    "reason": 6,
+    "adjudicate": 7,
+    "fraud": 5,
+    "finalize": 6,
+    "push": 2,
+    "reconcile": 1
+   }
+  },
+  {
+   "claimId": "CLM018",
+   "pred": {
+    "fields": {
+     "diagnosis": "Cataract",
+     "patient_name": "Lalitha Joshi",
+     "total_billed": 110300,
+     "admission_date": "2026-11-19",
+     "discharge_date": "2026-11-20"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 24000
+   },
+   "gold": {
+    "claim_id": "CLM018",
+    "decision": "partial",
+    "payable_amount": 24000,
+    "reason": "Cataract sub-limit INR 30,000 (clause 4.3); Co-pay 20% (clause 6.1)",
+    "policy_clauses": [
+     "4.3",
+     "5.1",
+     "6.1"
+    ],
+    "patient_name": "Lalitha Joshi",
+    "admission_date": "2026-11-19",
+    "discharge_date": "2026-11-20",
+    "diagnosis": "Cataract",
+    "total_billed": 110300
+   },
+   "costInr": 2.42879,
+   "stepMs": {
+    "fetch": 3,
+    "read": 11330,
+    "policy": 9970,
+    "reason": 5,
+    "adjudicate": 7,
+    "fraud": 5,
+    "finalize": 7,
+    "push": 1,
+    "reconcile": 1
+   }
+  },
+  {
+   "claimId": "CLM019",
+   "pred": {
+    "fields": {
+     "diagnosis": "Pneumonia",
+     "patient_name": "Anita Joshi",
+     "total_billed": 45150,
+     "admission_date": "2026-11-15",
+     "discharge_date": "2026-11-17"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 33522
+   },
+   "gold": {
+    "claim_id": "CLM019",
+    "decision": "partial",
+    "payable_amount": 33522,
+    "reason": "Payable as per policy",
+    "policy_clauses": [
+     "4.1",
+     "4.2",
+     "5.1"
+    ],
+    "patient_name": "Anita Joshi",
+    "admission_date": "2026-11-15",
+    "discharge_date": "2026-11-17",
+    "diagnosis": "Pneumonia",
+    "total_billed": 45150
+   },
+   "costInr": 4.46063,
+   "stepMs": {
+    "adjudicate": 7,
+    "fraud": 4,
+    "finalize": 5,
+    "push": 1,
+    "reconcile": 2,
+    "fetch": 3,
+    "read": 19047,
+    "policy": 7219,
+    "reason": 5
+   }
+  },
+  {
+   "claimId": "CLM020",
+   "pred": {
+    "fields": {
+     "diagnosis": "Cataract",
+     "patient_name": "Naveen Das",
+     "total_billed": 97000,
+     "admission_date": "2026-11-02",
+     "discharge_date": "2026-11-03"
+    },
+    "decision": "partial",
+    "claim_type": "inpatient",
+    "fraud_flags": [],
+    "payable_amount": 35000
+   },
+   "gold": {
+    "claim_id": "CLM020",
+    "decision": "partial",
+    "payable_amount": 35000,
+    "reason": "Cataract sub-limit INR 35,000 (clause 4.3)",
+    "policy_clauses": [
+     "4.3",
+     "5.1"
+    ],
+    "patient_name": "Naveen Das",
+    "admission_date": "2026-11-02",
+    "discharge_date": "2026-11-03",
+    "diagnosis": "Cataract",
+    "total_billed": 97000
+   },
+   "costInr": 3.716285,
+   "stepMs": {
+    "policy": 6703,
+    "reason": 5,
+    "adjudicate": 7,
+    "fetch": 3,
+    "fraud": 4,
+    "read": 17219,
+    "finalize": 5,
+    "push": 1,
+    "reconcile": 1
+   }
+  }
+ ]
+}

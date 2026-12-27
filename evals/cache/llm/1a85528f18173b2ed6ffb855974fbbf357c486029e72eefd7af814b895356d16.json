@@ -1,0 +1,110 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Kavita Saxena",
+  "quote": "Kavita Saxena",
+  "box": [
+   193,
+   298,
+   207,
+   411
+  ]
+ },
+ "age": {
+  "value": 41,
+  "quote": "41",
+  "box": [
+   221,
+   298,
+   235,
+   318
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   249,
+   298,
+   262,
+   307
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-24",
+  "quote": "2026-11-24",
+  "box": [
+   304,
+   298,
+   318,
+   386
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-28",
+  "quote": "2026-11-28",
+  "box": [
+   331,
+   298,
+   344,
+   386
+  ]
+ },
+ "diagnosis": {
+  "value": "Dengue fever (A90)",
+  "quote": "Dengue fever (A90)",
+  "box": [
+   358,
+   298,
+   374,
+   461
+  ]
+ },
+ "hospital": {
+  "value": "City Care Hospital",
+  "quote": "City Care Hospital",
+  "box": [
+   94,
+   69,
+   117,
+   325
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": false,
+ "lineItems": [],
+ "tamperSigns": []
+}

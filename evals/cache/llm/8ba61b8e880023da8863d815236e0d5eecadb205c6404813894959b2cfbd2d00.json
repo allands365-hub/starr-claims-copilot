@@ -1,0 +1,110 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Bhatt",
+  "quote": "Lalitha Bhatt",
+  "box": [
+   121,
+   304,
+   134,
+   420
+  ]
+ },
+ "age": {
+  "value": 38,
+  "quote": "38",
+  "box": [
+   148,
+   303,
+   161,
+   327
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   174,
+   304,
+   186,
+   315
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-04",
+  "quote": "2026-10-04",
+  "box": [
+   227,
+   304,
+   240,
+   410
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-07",
+  "quote": "2026-10-07",
+  "box": [
+   253,
+   304,
+   266,
+   410
+  ]
+ },
+ "diagnosis": {
+  "value": "Typhoid fever (A01.0)",
+  "quote": "Typhoid fever (A01.0)",
+  "box": [
+   280,
+   303,
+   296,
+   506
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   47,
+   50,
+   71,
+   521
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": false,
+ "lineItems": [],
+ "tamperSigns": []
+}

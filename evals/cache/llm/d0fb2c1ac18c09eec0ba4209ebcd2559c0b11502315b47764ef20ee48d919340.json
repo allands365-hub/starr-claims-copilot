@@ -1,0 +1,110 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Chauhan",
+  "quote": "Arvind Chauhan",
+  "box": [
+   112,
+   311,
+   125,
+   466
+  ]
+ },
+ "age": {
+  "value": 63,
+  "quote": "63",
+  "box": [
+   138,
+   311,
+   153,
+   335
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   164,
+   311,
+   177,
+   327
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-22",
+  "quote": "2026-10-22",
+  "box": [
+   215,
+   312,
+   227,
+   417
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-28",
+  "quote": "2026-10-28",
+  "box": [
+   241,
+   312,
+   253,
+   417
+  ]
+ },
+ "diagnosis": {
+  "value": "Fracture of radius (S52.5)",
+  "quote": "Fracture of radius (S52.5)",
+  "box": [
+   266,
+   311,
+   280,
+   545
+  ]
+ },
+ "hospital": {
+  "value": "Shree Sai Nursing Home",
+  "quote": "Shree Sai Nursing Home",
+  "box": [
+   42,
+   48,
+   60,
+   444
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": false,
+ "lineItems": [],
+ "tamperSigns": []
+}

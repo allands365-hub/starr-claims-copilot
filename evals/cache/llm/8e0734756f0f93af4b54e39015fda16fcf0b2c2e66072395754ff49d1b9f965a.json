@@ -1,0 +1,110 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Saxena",
+  "quote": "Geeta Saxena",
+  "box": [
+   173,
+   342,
+   186,
+   477
+  ]
+ },
+ "age": {
+  "value": 72,
+  "quote": "72",
+  "box": [
+   206,
+   342,
+   219,
+   363
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   206,
+   377,
+   219,
+   387
+  ]
+ },
+ "admissionDate": {
+  "value": "2027-01-15",
+  "quote": "2027-01-15",
+  "box": [
+   226,
+   342,
+   239,
+   451
+  ]
+ },
+ "dischargeDate": {
+  "value": "2027-01-15",
+  "quote": "2027-01-15",
+  "box": [
+   259,
+   342,
+   272,
+   451
+  ]
+ },
+ "diagnosis": {
+  "value": "Senile cataract",
+  "quote": "Senile cataract",
+  "box": [
+   287,
+   342,
+   300,
+   484
+  ]
+ },
+ "hospital": {
+  "value": "Shanti Nursing Home",
+  "quote": "Shanti Nursing Home",
+  "box": [
+   57,
+   76,
+   79,
+   434
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": true,
+ "lineItems": [],
+ "tamperSigns": []
+}

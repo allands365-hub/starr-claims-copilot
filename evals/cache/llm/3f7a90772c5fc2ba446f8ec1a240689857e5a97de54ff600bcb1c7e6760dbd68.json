@@ -1,0 +1,110 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Iyer",
+  "quote": "Anita Iyer",
+  "box": [
+   172,
+   340,
+   188,
+   428
+  ]
+ },
+ "age": {
+  "value": 60,
+  "quote": "60",
+  "box": [
+   203,
+   340,
+   216,
+   361
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   203,
+   375,
+   216,
+   386
+  ]
+ },
+ "admissionDate": {
+  "value": "2027-01-08",
+  "quote": "2027-01-08",
+  "box": [
+   234,
+   340,
+   248,
+   450
+  ]
+ },
+ "dischargeDate": {
+  "value": "2027-01-09",
+  "quote": "2027-01-09",
+  "box": [
+   265,
+   340,
+   279,
+   449
+  ]
+ },
+ "diagnosis": {
+  "value": "Chronic kidney disease",
+  "quote": "Chronic kidney disease",
+  "box": [
+   287,
+   340,
+   303,
+   563
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   56,
+   75,
+   82,
+   606
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": true,
+ "lineItems": [],
+ "tamperSigns": []
+}

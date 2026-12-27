@@ -1,0 +1,110 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Joshi",
+  "quote": "Lalitha Joshi",
+  "box": [
+   172,
+   341,
+   184,
+   458
+  ]
+ },
+ "age": {
+  "value": 68,
+  "quote": "68",
+  "box": [
+   206,
+   341,
+   218,
+   360
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   206,
+   372,
+   218,
+   381
+  ]
+ },
+ "admissionDate": {
+  "value": "2027-01-10",
+  "quote": "2027-01-10",
+  "box": [
+   240,
+   341,
+   252,
+   447
+  ]
+ },
+ "dischargeDate": {
+  "value": "2027-01-13",
+  "quote": "2027-01-13",
+  "box": [
+   274,
+   341,
+   286,
+   447
+  ]
+ },
+ "diagnosis": {
+  "value": "Pneumonia",
+  "quote": "Pneumonia",
+  "box": [
+   308,
+   341,
+   320,
+   442
+  ]
+ },
+ "hospital": {
+  "value": "Shanti Nursing Home",
+  "quote": "Shanti Nursing Home",
+  "box": [
+   51,
+   75,
+   73,
+   434
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": false,
+ "lineItems": [],
+ "tamperSigns": []
+}

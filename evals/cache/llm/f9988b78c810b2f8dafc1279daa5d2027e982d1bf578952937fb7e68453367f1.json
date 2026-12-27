@@ -1,0 +1,105 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "hi",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Menon",
+  "quote": "गीता मेनन",
+  "box": [
+   178,
+   344,
+   191,
+   417
+  ]
+ },
+ "age": {
+  "value": 52,
+  "quote": "५२",
+  "box": [
+   209,
+   344,
+   222,
+   367
+  ]
+ },
+ "gender": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "admissionDate": {
+  "value": "01/12/2026",
+  "quote": "ॠ१/१२/२ॠ२७",
+  "box": [
+   239,
+   344,
+   251,
+   451
+  ]
+ },
+ "dischargeDate": {
+  "value": "04/12/2026",
+  "quote": "ॠ९/१२/२ॠ२७",
+  "box": [
+   269,
+   344,
+   281,
+   451
+  ]
+ },
+ "diagnosis": {
+  "value": "Dengue Fever (A90)",
+  "quote": "डेंगू बुखार (A90)",
+  "box": [
+   297,
+   345,
+   312,
+   467
+  ]
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "सनराइऒ़ तल्टीस्पेशलिटी अस्पताल",
+  "box": [
+   60,
+   78,
+   80,
+   574
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": false,
+ "lineItems": [],
+ "tamperSigns": []
+}

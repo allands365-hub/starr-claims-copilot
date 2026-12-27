@@ -1,0 +1,14 @@
+{
+ "lines": [
+  {
+   "id": "L1",
+   "category": "other_payable",
+   "clauseIds": [
+    "1.4",
+    "2.1"
+   ],
+   "citation": "dialysis"
+  }
+ ],
+ "diagnosis": null
+}

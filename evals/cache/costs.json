@@ -1,416 +1,66 @@
 {
  "CLM002": {
-  "usd": 0.041625,
+  "usd": 0.03986,
   "stepMs": {
-   "fetch": 9,
-   "read": 17072,
-   "policy": 5832,
-   "reason": 7,
-   "adjudicate": 19,
-   "fraud": 6,
-   "finalize": 7,
-   "push": 3,
-   "reconcile": 2
-  }
- },
- "CLM004": {
-  "usd": 0.025788,
-  "stepMs": {
-   "fetch": 4,
-   "read": 11726,
-   "policy": 10635,
-   "reason": 5,
-   "adjudicate": 4,
-   "fraud": 4,
-   "finalize": 6,
-   "push": 2,
-   "reconcile": 1
-  }
- },
- "CLM005": {
-  "usd": 0.026892,
-  "stepMs": {
-   "reason": 5,
-   "adjudicate": 5,
-   "fraud": 4,
-   "finalize": 6,
-   "push": 2,
-   "reconcile": 1,
    "fetch": 5,
-   "read": 11366,
-   "policy": 5166
-  }
- },
- "CLM006": {
-  "usd": 0.037167,
-  "stepMs": {
-   "reason": 5,
-   "adjudicate": 4,
-   "fraud": 4,
-   "finalize": 6,
-   "fetch": 3,
-   "read": 15636,
-   "push": 1,
-   "policy": 10110,
-   "reconcile": 2
-  }
- },
- "CLM007": {
-  "usd": 0.05088,
-  "stepMs": {
-   "fetch": 3,
-   "read": 21339,
-   "policy": 5100,
+   "read": 14871,
+   "policy": 10704,
    "reason": 6,
-   "adjudicate": 6,
-   "fraud": 6,
-   "finalize": 7,
-   "push": 2,
-   "reconcile": 2
-  }
- },
- "CLM009": {
-  "usd": 0.031857,
-  "stepMs": {
-   "read": 13086,
-   "policy": 8370,
-   "adjudicate": 5,
-   "fetch": 3,
-   "reason": 4,
+   "adjudicate": 9,
    "fraud": 4,
-   "finalize": 5,
-   "push": 1,
-   "reconcile": 1
-  }
- },
- "CLM010": {
-  "usd": 0.027648,
-  "stepMs": {
-   "finalize": 7,
-   "push": 2,
-   "reconcile": 2,
-   "fetch": 4,
-   "read": 12521,
-   "policy": 4982,
-   "reason": 6,
-   "adjudicate": 7,
-   "fraud": 6
-  }
- },
- "CLM011": {
-  "usd": 0.042927,
-  "stepMs": {
-   "fetch": 3,
-   "read": 12417,
-   "policy": 11659,
-   "reason": 6,
-   "adjudicate": 4,
-   "fraud": 3,
-   "finalize": 5,
-   "push": 2,
-   "reconcile": 2
-  }
- },
- "CLM012": {
-  "usd": 0.042183,
-  "stepMs": {
-   "fetch": 2,
-   "read": 17833,
-   "policy": 16074,
-   "reason": 5,
-   "adjudicate": 4,
-   "fraud": 4,
-   "finalize": 5,
-   "push": 1,
-   "reconcile": 2
-  }
- },
- "CLM013": {
-  "usd": 0.040971,
-  "stepMs": {
-   "push": 1,
-   "reconcile": 1,
-   "fetch": 2,
-   "read": 16570,
-   "policy": 5076,
-   "reason": 4,
-   "adjudicate": 4,
-   "fraud": 4,
-   "finalize": 5
-  }
- },
- "CLM014": {
-  "usd": 0.025614,
-  "stepMs": {
-   "fetch": 3,
-   "read": 10202,
-   "policy": 8560,
-   "reason": 5,
-   "adjudicate": 6,
-   "fraud": 5,
-   "finalize": 6,
-   "push": 1,
-   "reconcile": 2
-  }
- },
- "CLM015": {
-  "usd": 0.039963,
-  "stepMs": {
-   "fraud": 4,
-   "fetch": 3,
-   "finalize": 6,
-   "read": 15984,
-   "policy": 8045,
-   "push": 1,
-   "reason": 5,
-   "adjudicate": 5,
-   "reconcile": 1
-  }
- },
- "CLM016": {
-  "usd": 0.035634,
-  "stepMs": {
-   "reason": 5,
-   "adjudicate": 6,
-   "fraud": 5,
-   "finalize": 7,
-   "push": 2,
-   "reconcile": 2,
-   "fetch": 3,
-   "read": 14535,
-   "policy": 9761
-  }
- },
- "CLM017": {
-  "usd": 0.038427,
-  "stepMs": {
-   "policy": 7978,
-   "reason": 4,
-   "adjudicate": 4,
-   "fraud": 4,
-   "push": 1,
-   "reconcile": 2,
-   "fetch": 3,
-   "read": 15437,
-   "finalize": 5
-  }
- },
- "CLM018": {
-  "usd": 0.028035,
-  "stepMs": {
-   "fetch": 3,
-   "read": 11830,
-   "policy": 10857,
-   "reason": 4,
-   "adjudicate": 4,
-   "fraud": 3,
-   "finalize": 5,
-   "push": 1,
-   "reconcile": 2
-  }
- },
- "CLM019": {
-  "usd": 0.055044,
-  "stepMs": {
-   "fetch": 2,
-   "read": 22861,
-   "policy": 6606,
-   "reason": 4,
-   "adjudicate": 5,
-   "fraud": 4,
-   "finalize": 5,
-   "push": 1,
-   "reconcile": 1
-  }
- },
- "CLM020": {
-  "usd": 0.032067,
-  "stepMs": {
-   "adjudicate": 4,
-   "fraud": 3,
-   "finalize": 5,
-   "push": 2,
-   "reconcile": 1,
-   "fetch": 3,
-   "read": 13307,
-   "policy": 6542,
-   "reason": 4
-  }
- },
- "CLM001": {
-  "usd": 0.029898,
-  "stepMs": {
-   "fetch": 9,
-   "read": 12183,
-   "policy": 10551,
-   "reason": 7,
-   "adjudicate": 19,
-   "fraud": 6,
    "finalize": 8,
    "push": 2,
    "reconcile": 2
   }
  },
- "CLM003": {
-  "usd": 0.041793,
+ "CLM004": {
+  "usd": 0.026192,
   "stepMs": {
-   "finalize": 6,
-   "push": 2,
-   "reconcile": 1,
    "fetch": 4,
-   "read": 12664,
-   "policy": 6683,
-   "reason": 6,
+   "read": 10190,
+   "policy": 10569,
+   "reason": 5,
    "adjudicate": 7,
-   "fraud": 5
-  }
- },
- "CLM008": {
-  "usd": 0.026157,
-  "stepMs": {
-   "fetch": 3,
-   "read": 11297,
-   "policy": 6371,
-   "reason": 4,
-   "adjudicate": 4,
-   "fraud": 4,
-   "finalize": 6,
+   "fraud": 5,
+   "finalize": 7,
    "push": 2,
-   "reconcile": 2
+   "reconcile": 1
   }
  },
- "CLM-H01": {
-  "usd": 0.013046,
+ "CLM005": {
+  "usd": 0.027431,
   "stepMs": {
-   "fetch": 70,
-   "read": 448,
-   "policy": 6608,
-   "reason": 5731,
-   "adjudicate": 34,
-   "fraud": 11,
-   "finalize": 15,
-   "push": 3,
-   "reconcile": 6
-  }
- },
- "CLM001-sideways": {
-  "usd": 0.032781,
-  "stepMs": {
-   "fetch": 14,
-   "read": 12300,
-   "policy": 9015,
-   "reason": 8,
-   "adjudicate": 21,
+   "fetch": 4,
+   "read": 10651,
+   "policy": 6878,
+   "reason": 5,
+   "adjudicate": 7,
    "fraud": 6,
-   "finalize": 10,
+   "finalize": 7,
    "push": 2,
    "reconcile": 2
   }
  },
- "CLM002-upside-down": {
-  "usd": 0.04224,
+ "CLM006": {
+  "usd": 0.027662,
   "stepMs": {
-   "fetch": 4,
-   "read": 44216,
-   "policy": 10589,
-   "reason": 7,
-   "adjudicate": 9,
-   "fraud": 7,
-   "finalize": 9,
-   "push": 2,
-   "reconcile": 3
-  }
- },
- "CLM003-skewed": {
-  "usd": 0.032964,
-  "stepMs": {
-   "reason": 7,
-   "adjudicate": 9,
-   "fraud": 5,
-   "finalize": 7,
-   "push": 2,
+   "adjudicate": 6,
+   "fetch": 3,
    "reconcile": 2,
-   "fetch": 4,
-   "read": 11987,
-   "policy": 8170
-  }
- },
- "CLM005-blurred": {
-  "usd": 0.027837,
-  "stepMs": {
-   "fetch": 4,
-   "read": 12928,
-   "policy": 9036,
+   "read": 10679,
+   "fraud": 5,
+   "policy": 10465,
    "reason": 5,
-   "adjudicate": 6,
-   "fraud": 5,
    "finalize": 6,
-   "push": 2,
-   "reconcile": 2
+   "push": 2
   }
  },
- "CLM008-low-res": {
-  "usd": 0.035106,
+ "CLM007": {
+  "usd": 0.037757,
   "stepMs": {
    "fetch": 4,
-   "read": 13426,
-   "policy": 7751,
-   "reason": 6,
-   "adjudicate": 5,
-   "fraud": 5,
-   "finalize": 6,
-   "push": 2,
-   "reconcile": 2
-  }
- },
- "CLM009-dim": {
-  "usd": 0.043656,
-  "stepMs": {
-   "adjudicate": 5,
-   "fetch": 4,
-   "reconcile": 1,
-   "read": 14615,
-   "fraud": 5,
-   "policy": 7037,
-   "reason": 6,
-   "finalize": 7,
-   "push": 1
-  }
- },
- "CLM010-sideways": {
-  "usd": 0.038268,
-  "stepMs": {
-   "fetch": 6,
-   "read": 13670,
-   "policy": 6354,
-   "reason": 4,
-   "adjudicate": 6,
-   "fraud": 4,
-   "finalize": 7,
-   "push": 3,
-   "reconcile": 2
-  }
- },
- "CLM012-upside-down": {
-  "usd": 0.043698,
-  "stepMs": {
-   "policy": 13594,
-   "adjudicate": 5,
-   "fetch": 3,
-   "read": 15142,
-   "reason": 5,
-   "fraud": 4,
-   "finalize": 6,
-   "push": 2,
-   "reconcile": 2
-  }
- },
- "CLM013-skewed": {
-  "usd": 0.045726,
-  "stepMs": {
-   "fetch": 3,
-   "read": 16315,
-   "policy": 7265,
+   "read": 14314,
+   "policy": 6994,
    "reason": 5,
    "adjudicate": 6,
    "fraud": 4,
@@ -419,46 +69,480 @@
    "reconcile": 2
   }
  },
- "CLM014-blurred": {
-  "usd": 0.036456,
+ "CLM009": {
+  "usd": 0.031937,
   "stepMs": {
-   "push": 1,
-   "reconcile": 1,
-   "fetch": 3,
-   "read": 14631,
-   "policy": 11085,
-   "reason": 4,
-   "adjudicate": 5,
-   "fraud": 4,
-   "finalize": 6
+   "fetch": 2,
+   "read": 12367,
+   "policy": 10252,
+   "reason": 6,
+   "adjudicate": 7,
+   "fraud": 5,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 1
   }
  },
- "CLM016-low-res": {
-  "usd": 0.037719,
+ "CLM010": {
+  "usd": 0.037916,
+  "stepMs": {
+   "push": 2,
+   "reconcile": 2,
+   "fetch": 3,
+   "read": 13988,
+   "policy": 7780,
+   "reason": 5,
+   "adjudicate": 7,
+   "fraud": 5,
+   "finalize": 7
+  }
+ },
+ "CLM011": {
+  "usd": 0.031829,
   "stepMs": {
    "fetch": 4,
-   "read": 15207,
-   "policy": 6237,
-   "reason": 4,
-   "adjudicate": 4,
+   "read": 11295,
+   "policy": 10568,
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 6,
+   "finalize": 6,
+   "push": 1,
+   "reconcile": 2
+  }
+ },
+ "CLM012": {
+  "usd": 0.032993,
+  "stepMs": {
+   "read": 12133,
+   "policy": 6738,
+   "reason": 6,
+   "adjudicate": 7,
+   "fraud": 7,
+   "finalize": 7,
+   "fetch": 3,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM013": {
+  "usd": 0.04358,
+  "stepMs": {
+   "fetch": 4,
+   "finalize": 15,
+   "read": 17346,
+   "policy": 13335,
+   "push": 2,
+   "reason": 6,
+   "adjudicate": 9,
+   "reconcile": 2,
+   "fraud": 6
+  }
+ },
+ "CLM014": {
+  "usd": 0.035234,
+  "stepMs": {
+   "fetch": 4,
+   "read": 13709,
+   "policy": 9126,
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 4,
+   "finalize": 7,
+   "push": 1,
+   "reconcile": 2
+  }
+ },
+ "CLM015": {
+  "usd": 0.039971,
+  "stepMs": {
+   "policy": 8148,
+   "adjudicate": 9,
+   "fraud": 6,
+   "push": 3,
+   "fetch": 4,
+   "read": 15192,
+   "reason": 5,
+   "finalize": 8,
+   "reconcile": 2
+  }
+ },
+ "CLM016": {
+  "usd": 0.038126,
+  "stepMs": {
+   "fetch": 3,
+   "read": 14732,
+   "policy": 6870,
+   "reason": 5,
+   "adjudicate": 8,
+   "fraud": 6,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM017": {
+  "usd": 0.030524,
+  "stepMs": {
+   "fetch": 3,
+   "read": 11954,
+   "policy": 9636,
+   "reason": 6,
+   "adjudicate": 7,
    "fraud": 5,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 1
+  }
+ },
+ "CLM018": {
+  "usd": 0.028574,
+  "stepMs": {
+   "fetch": 3,
+   "read": 11330,
+   "policy": 9970,
+   "reason": 5,
+   "adjudicate": 7,
+   "fraud": 5,
+   "finalize": 7,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM019": {
+  "usd": 0.052478,
+  "stepMs": {
+   "adjudicate": 7,
+   "fraud": 4,
+   "finalize": 5,
+   "push": 1,
+   "reconcile": 2,
+   "fetch": 3,
+   "read": 19047,
+   "policy": 7219,
+   "reason": 5
+  }
+ },
+ "CLM020": {
+  "usd": 0.043721,
+  "stepMs": {
+   "policy": 6703,
+   "reason": 5,
+   "adjudicate": 7,
+   "fetch": 3,
+   "fraud": 4,
+   "read": 17219,
+   "finalize": 5,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM001": {
+  "usd": 0.039077,
+  "stepMs": {
+   "fetch": 13,
+   "read": 14527,
+   "policy": 10855,
+   "reason": 9,
+   "adjudicate": 20,
+   "fraud": 6,
    "finalize": 10,
    "push": 2,
    "reconcile": 2
   }
  },
- "CLM019-dim": {
-  "usd": 0.04296,
+ "CLM003": {
+  "usd": 0.042206,
   "stepMs": {
-   "read": 13602,
-   "policy": 8644,
-   "reason": 4,
-   "adjudicate": 4,
+   "reason": 7,
+   "adjudicate": 11,
    "fraud": 5,
-   "finalize": 6,
-   "fetch": 2,
+   "finalize": 10,
+   "push": 2,
+   "reconcile": 2,
+   "fetch": 4,
+   "read": 15820,
+   "policy": 8927
+  }
+ },
+ "CLM008": {
+  "usd": 0.033797,
+  "stepMs": {
+   "policy": 16202,
+   "adjudicate": 7,
+   "fetch": 3,
+   "read": 13159,
+   "reason": 6,
+   "fraud": 5,
+   "finalize": 8,
    "push": 2,
    "reconcile": 2
+  }
+ },
+ "CLM-H01": {
+  "usd": 0.039074,
+  "stepMs": {
+   "fetch": 9,
+   "read": 14547,
+   "policy": 9047,
+   "reason": 9,
+   "adjudicate": 17,
+   "fraud": 7,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM001-sideways": {
+  "usd": 0.043823,
+  "stepMs": {
+   "fetch": 9,
+   "read": 16688,
+   "policy": 9614,
+   "reason": 7,
+   "adjudicate": 14,
+   "fraud": 6,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM002-upside-down": {
+  "usd": 0.045218,
+  "stepMs": {
+   "fetch": 4,
+   "read": 15968,
+   "policy": 13722,
+   "reason": 6,
+   "adjudicate": 8,
+   "fraud": 5,
+   "finalize": 7,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM003-skewed": {
+  "usd": 0.0428,
+  "stepMs": {
+   "reason": 11,
+   "adjudicate": 12,
+   "fraud": 4,
+   "finalize": 8,
+   "push": 2,
+   "reconcile": 2,
+   "fetch": 3,
+   "read": 15420,
+   "policy": 8992
+  }
+ },
+ "CLM005-blurred": {
+  "usd": 0.035711,
+  "stepMs": {
+   "fetch": 4,
+   "read": 13663,
+   "policy": 7114,
+   "reason": 6,
+   "adjudicate": 7,
+   "fraud": 4,
+   "finalize": 7,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM008-low-res": {
+  "usd": 0.035465,
+  "stepMs": {
+   "fetch": 4,
+   "read": 13070,
+   "policy": 6628,
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 5,
+   "finalize": 7,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM009-dim": {
+  "usd": 0.034817,
+  "stepMs": {
+   "adjudicate": 7,
+   "fetch": 5,
+   "reconcile": 1,
+   "read": 12381,
+   "fraud": 4,
+   "policy": 5759,
+   "reason": 5,
+   "finalize": 6,
+   "push": 1
+  }
+ },
+ "CLM010-sideways": {
+  "usd": 0.038483,
+  "stepMs": {
+   "fetch": 4,
+   "read": 21114,
+   "policy": 5323,
+   "reason": 5,
+   "adjudicate": 6,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM012-upside-down": {
+  "usd": 0.046469,
+  "stepMs": {
+   "policy": 7249,
+   "adjudicate": 7,
+   "fetch": 3,
+   "read": 17019,
+   "reason": 4,
+   "fraud": 5,
+   "finalize": 6,
+   "push": 1,
+   "reconcile": 1
+  }
+ },
+ "CLM013-skewed": {
+  "usd": 0.04424,
+  "stepMs": {
+   "fetch": 3,
+   "read": 16166,
+   "policy": 6692,
+   "reason": 5,
+   "adjudicate": 7,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CLM014-blurred": {
+  "usd": 0.034925,
+  "stepMs": {
+   "push": 1,
+   "reconcile": 1,
+   "fetch": 2,
+   "read": 12475,
+   "policy": 13696,
+   "reason": 4,
+   "adjudicate": 5,
+   "fraud": 4,
+   "finalize": 5
+  }
+ },
+ "CLM016-low-res": {
+  "usd": 0.031751,
+  "stepMs": {
+   "fetch": 3,
+   "read": 11715,
+   "policy": 9185,
+   "reason": 4,
+   "adjudicate": 6,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 1
+  }
+ },
+ "CLM019-dim": {
+  "usd": 0.054956,
+  "stepMs": {
+   "read": 19368,
+   "policy": 8069,
+   "reason": 4,
+   "adjudicate": 5,
+   "fraud": 4,
+   "finalize": 5,
+   "fetch": 3,
+   "push": 2,
+   "reconcile": 2
+  }
+ },
+ "CR01-daycare-cataract": {
+  "usd": 0.019772,
+  "stepMs": {
+   "fetch": 10,
+   "read": 8327,
+   "policy": 8086,
+   "reason": 7,
+   "adjudicate": 14,
+   "fraud": 6,
+   "finalize": 7,
+   "push": 3,
+   "reconcile": 2
+  }
+ },
+ "CR02-daycare-by-summary": {
+  "usd": 0.030383,
+  "stepMs": {
+   "fetch": 3,
+   "read": 7987,
+   "policy": 10454,
+   "reason": 5430,
+   "adjudicate": 10,
+   "fraud": 6,
+   "finalize": 11,
+   "push": 3,
+   "reconcile": 4
+  }
+ },
+ "CR03-nonnetwork-family": {
+  "usd": 0.022139,
+  "stepMs": {
+   "reason": 6,
+   "adjudicate": 9,
+   "fraud": 6,
+   "finalize": 7,
+   "push": 1,
+   "reconcile": 2,
+   "fetch": 4,
+   "read": 8850,
+   "policy": 6615
+  }
+ },
+ "CR04-nonnetwork-senior-cap": {
+  "usd": 0.027125,
+  "stepMs": {
+   "fetch": 3,
+   "read": 10983,
+   "policy": 5952,
+   "reason": 6,
+   "adjudicate": 7,
+   "fraud": 4,
+   "finalize": 5,
+   "push": 2,
+   "reconcile": 1
+  }
+ },
+ "CR05-daycare-and-nonnetwork": {
+  "usd": 0.024956,
+  "stepMs": {
+   "fetch": 3,
+   "read": 11201,
+   "policy": 8827,
+   "reason": 6,
+   "adjudicate": 7,
+   "fraud": 4,
+   "finalize": 6,
+   "push": 2,
+   "reconcile": 1
+  }
+ },
+ "CR06-before-cutoff": {
+  "usd": 0.026351,
+  "stepMs": {
+   "adjudicate": 10,
+   "fetch": 3,
+   "reconcile": 3,
+   "read": 10704,
+   "fraud": 7,
+   "policy": 7943,
+   "reason": 6,
+   "finalize": 7,
+   "push": 3
   }
  }
 }

@@ -1,0 +1,279 @@
+{
+ "ref": "P5",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Naveen Das",
+  "quote": "Naveen Das",
+  "box": [
+   178,
+   245,
+   193,
+   358
+  ]
+ },
+ "age": {
+  "value": 60,
+  "quote": "60",
+  "box": [
+   201,
+   246,
+   216,
+   268
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   201,
+   285,
+   215,
+   305
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-02",
+  "quote": "2026-11-02",
+  "box": [
+   241,
+   246,
+   256,
+   357
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-03",
+  "quote": "2026-11-03",
+  "box": [
+   263,
+   247,
+   278,
+   356
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   38,
+   50,
+   63,
+   313
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/15831",
+  "quote": "APO/2026/15831",
+  "box": [
+   131,
+   246,
+   147,
+   407
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-03",
+  "quote": "2026-11-03",
+  "box": [
+   155,
+   246,
+   170,
+   357
+  ]
+ },
+ "printedTotal": {
+  "value": 97000,
+  "quote": "97,000.00",
+  "box": [
+   586,
+   775,
+   601,
+   888
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   286,
+   246,
+   304,
+   357
+  ]
+ },
+ "roomRate": {
+  "value": 6000,
+  "quote": "6,000",
+  "box": [
+   287,
+   409,
+   304,
+   461
+  ]
+ },
+ "roomDays": {
+  "value": 1,
+  "quote": "1",
+  "box": [
+   287,
+   540,
+   303,
+   551
+  ]
+ },
+ "dayCare": false,
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent 6,000.00",
+   "box": [
+    348,
+    53,
+    366,
+    882
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 800.00",
+   "box": [
+    368,
+    54,
+    387,
+    882
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 1200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 1,200.00",
+   "box": [
+    389,
+    52,
+    408,
+    881
+   ]
+  },
+  {
+   "description": "Surgeon fees",
+   "amount": 35000,
+   "qty": null,
+   "rate": null,
+   "quote": "Surgeon fees 35,000.00",
+   "box": [
+    410,
+    52,
+    429,
+    881
+   ]
+  },
+  {
+   "description": "Anaesthetist fees",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Anaesthetist fees 6,000.00",
+   "box": [
+    431,
+    52,
+    446,
+    881
+   ]
+  },
+  {
+   "description": "OT charges",
+   "amount": 12000,
+   "qty": null,
+   "rate": null,
+   "quote": "OT charges 12,000.00",
+   "box": [
+    452,
+    52,
+    470,
+    880
+   ]
+  },
+  {
+   "description": "Implants",
+   "amount": 25000,
+   "qty": null,
+   "rate": null,
+   "quote": "Implants 25,000.00",
+   "box": [
+    471,
+    52,
+    490,
+    881
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 5900,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 5,900.00",
+   "box": [
+    492,
+    52,
+    509,
+    881
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 2200,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 2,200.00",
+   "box": [
+    512,
+    52,
+    530,
+    881
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 2500,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 2,500.00",
+   "box": [
+    533,
+    52,
+    549,
+    882
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries 400.00",
+   "box": [
+    553,
+    52,
+    568,
+    883
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

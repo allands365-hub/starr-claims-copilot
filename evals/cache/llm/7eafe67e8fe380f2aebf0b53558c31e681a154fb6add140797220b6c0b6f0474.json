@@ -1,0 +1,110 @@
+{
+ "ref": "P2",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Prakash Bhatt",
+  "quote": "Prakash Bhatt",
+  "box": [
+   160,
+   273,
+   178,
+   412
+  ]
+ },
+ "age": {
+  "value": 46,
+  "quote": "46",
+  "box": [
+   188,
+   273,
+   204,
+   297
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   215,
+   271,
+   226,
+   287
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-08",
+  "quote": "2026-10-08",
+  "box": [
+   243,
+   271,
+   258,
+   381
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-09",
+  "quote": "2026-10-09",
+  "box": [
+   267,
+   272,
+   283,
+   381
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   277,
+   271,
+   298,
+   439
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   59,
+   79,
+   87,
+   303
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": false,
+ "lineItems": [],
+ "tamperSigns": []
+}

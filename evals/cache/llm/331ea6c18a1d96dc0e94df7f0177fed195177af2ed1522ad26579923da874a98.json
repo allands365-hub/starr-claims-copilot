@@ -1,0 +1,186 @@
+{
+ "ref": "P1",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Iyer",
+  "quote": "Anita Iyer",
+  "box": [
+   223,
+   342,
+   239,
+   430
+  ]
+ },
+ "age": {
+  "value": 60,
+  "quote": "60",
+  "box": [
+   250,
+   342,
+   263,
+   362
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   250,
+   376,
+   263,
+   386
+  ]
+ },
+ "admissionDate": {
+  "value": "2027-01-08",
+  "quote": "2027-01-08",
+  "box": [
+   304,
+   342,
+   318,
+   451
+  ]
+ },
+ "dischargeDate": {
+  "value": "2027-01-09",
+  "quote": "2027-01-09",
+  "box": [
+   331,
+   342,
+   344,
+   450
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   52,
+   75,
+   78,
+   606
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2027/10012",
+  "quote": "SUN/2027/10012",
+  "box": [
+   169,
+   342,
+   183,
+   506
+  ]
+ },
+ "billDate": {
+  "value": "2027-01-09",
+  "quote": "2027-01-09",
+  "box": [
+   197,
+   342,
+   210,
+   451
+  ]
+ },
+ "printedTotal": {
+  "value": 32300,
+  "quote": "32,300.00",
+  "box": [
+   593,
+   807,
+   608,
+   924
+  ]
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": null,
+ "lineItems": [
+  {
+   "description": "Room charges",
+   "amount": 9000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room charges\n9,000.00",
+   "box": [
+    428,
+    75,
+    444,
+    924
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 2000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n2,000.00",
+   "box": [
+    455,
+    75,
+    472,
+    924
+   ]
+  },
+  {
+   "description": "Dialysis charges",
+   "amount": 18000,
+   "qty": null,
+   "rate": null,
+   "quote": "Dialysis charges\n18,000.00",
+   "box": [
+    482,
+    75,
+    499,
+    924
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 3000,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n3,000.00",
+   "box": [
+    509,
+    75,
+    526,
+    924
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 300,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries\n300.00",
+   "box": [
+    537,
+    75,
+    550,
+    924
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

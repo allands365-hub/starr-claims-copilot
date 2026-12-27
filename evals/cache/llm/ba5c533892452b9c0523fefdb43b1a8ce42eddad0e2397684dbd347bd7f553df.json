@@ -1,0 +1,110 @@
+{
+ "ref": "P3",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Anita Bhatt",
+  "quote": "Anita Bhatt",
+  "box": [
+   108,
+   307,
+   120,
+   401
+  ]
+ },
+ "age": {
+  "value": 59,
+  "quote": "59",
+  "box": [
+   133,
+   307,
+   147,
+   329
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   160,
+   307,
+   170,
+   317
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-10-16",
+  "quote": "2026-10-16",
+  "box": [
+   209,
+   307,
+   221,
+   400
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-10-14",
+  "quote": "2026-10-14",
+  "box": [
+   236,
+   307,
+   247,
+   402
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   263,
+   307,
+   276,
+   442
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   40,
+   52,
+   60,
+   318
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": null,
+ "lineItems": [],
+ "tamperSigns": []
+}

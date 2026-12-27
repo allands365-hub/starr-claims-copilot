@@ -1,0 +1,201 @@
+{
+ "ref": "P1",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Joshi",
+  "quote": "Lalitha Joshi",
+  "box": [
+   226,
+   341,
+   238,
+   458
+  ]
+ },
+ "age": {
+  "value": 68,
+  "quote": "68",
+  "box": [
+   253,
+   341,
+   265,
+   360
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   253,
+   372,
+   265,
+   381
+  ]
+ },
+ "admissionDate": {
+  "value": "2027-01-10",
+  "quote": "2027-01-10",
+  "box": [
+   307,
+   341,
+   318,
+   447
+  ]
+ },
+ "dischargeDate": {
+  "value": "2027-01-13",
+  "quote": "2027-01-13",
+  "box": [
+   333,
+   341,
+   345,
+   447
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Shanti Nursing Home",
+  "quote": "Shanti Nursing Home",
+  "box": [
+   51,
+   75,
+   73,
+   434
+  ]
+ },
+ "billNumber": {
+  "value": "SNH/2027/0457",
+  "quote": "SNH/2027/0457",
+  "box": [
+   172,
+   341,
+   184,
+   489
+  ]
+ },
+ "billDate": {
+  "value": "2027-01-13",
+  "quote": "2027-01-13",
+  "box": [
+   199,
+   341,
+   211,
+   447
+  ]
+ },
+ "printedTotal": {
+  "value": 50000,
+  "quote": "50,000.00",
+  "box": [
+   623,
+   807,
+   635,
+   924
+  ]
+ },
+ "roomType": {
+  "value": "General ward",
+  "quote": "General ward",
+  "box": [
+   360,
+   341,
+   374,
+   461
+  ]
+ },
+ "roomRate": {
+  "value": 4500,
+  "quote": "4,500",
+  "box": [
+   360,
+   521,
+   374,
+   568
+  ]
+ },
+ "roomDays": {
+  "value": 3,
+  "quote": "3",
+  "box": [
+   360,
+   653,
+   371,
+   663
+  ]
+ },
+ "dayCare": false,
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 13500,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent\n13,500.00",
+   "box": [
+    458,
+    75,
+    473,
+    924
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 3000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges\n3,000.00",
+   "box": [
+    485,
+    75,
+    500,
+    923
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 4500,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges\n4,500.00",
+   "box": [
+    512,
+    75,
+    526,
+    923
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 15000,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\n15,000.00",
+   "box": [
+    539,
+    75,
+    553,
+    924
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 14000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics\n14,000.00",
+   "box": [
+    566,
+    75,
+    580,
+    924
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

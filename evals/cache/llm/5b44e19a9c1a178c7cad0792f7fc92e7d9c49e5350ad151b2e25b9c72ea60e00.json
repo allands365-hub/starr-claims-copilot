@@ -1,0 +1,160 @@
+{
+ "ref": "P1",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Menon",
+  "quote": "Geeta Menon",
+  "box": [
+   223,
+   341,
+   237,
+   470
+  ]
+ },
+ "age": {
+  "value": 52,
+  "quote": "52",
+  "box": [
+   251,
+   341,
+   265,
+   362
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   251,
+   375,
+   265,
+   386
+  ]
+ },
+ "admissionDate": {
+  "value": "2027-01-12",
+  "quote": "2027-01-12",
+  "box": [
+   306,
+   341,
+   319,
+   449
+  ]
+ },
+ "dischargeDate": {
+  "value": "2027-01-12",
+  "quote": "2027-01-12",
+  "box": [
+   333,
+   341,
+   347,
+   449
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   51,
+   76,
+   75,
+   606
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2027/10011",
+  "quote": "SUN/2027/10011",
+  "box": [
+   172,
+   341,
+   185,
+   501
+  ]
+ },
+ "billDate": {
+  "value": "2027-01-12",
+  "quote": "2027-01-12",
+  "box": [
+   199,
+   341,
+   212,
+   449
+  ]
+ },
+ "printedTotal": {
+  "value": 55200,
+  "quote": "55,200.00",
+  "box": [
+   542,
+   807,
+   555,
+   924
+  ]
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": null,
+ "lineItems": [
+  {
+   "description": "Cataract package",
+   "amount": 52000,
+   "qty": null,
+   "rate": null,
+   "quote": "Cataract package\t52,000.00",
+   "box": [
+    430,
+    75,
+    446,
+    924
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 3000,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy\t3,000.00",
+   "box": [
+    458,
+    75,
+    473,
+    924
+   ]
+  },
+  {
+   "description": "Gloves",
+   "amount": 200,
+   "qty": null,
+   "rate": null,
+   "quote": "Gloves\t200.00",
+   "box": [
+    485,
+    75,
+    497,
+    924
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

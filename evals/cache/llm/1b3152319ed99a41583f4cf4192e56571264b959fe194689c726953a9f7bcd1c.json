@@ -1,0 +1,240 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Arvind Rao",
+  "quote": "Arvind Rao",
+  "box": [
+   184,
+   246,
+   198,
+   347
+  ]
+ },
+ "age": {
+  "value": 35,
+  "quote": "35",
+  "box": [
+   208,
+   246,
+   222,
+   266
+  ]
+ },
+ "gender": {
+  "value": "M",
+  "quote": "M",
+  "box": [
+   208,
+   279,
+   222,
+   293
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-17",
+  "quote": "2026-11-17",
+  "box": [
+   256,
+   246,
+   270,
+   346
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-22",
+  "quote": "2026-11-22",
+  "box": [
+   280,
+   246,
+   294,
+   350
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Apollo Lite Clinic",
+  "quote": "Apollo Lite Clinic",
+  "box": [
+   48,
+   56,
+   74,
+   340
+  ]
+ },
+ "billNumber": {
+  "value": "APO/2026/61571",
+  "quote": "APO/2026/61571",
+  "box": [
+   136,
+   245,
+   153,
+   401
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-22",
+  "quote": "2026-11-22",
+  "box": [
+   160,
+   246,
+   174,
+   346
+  ]
+ },
+ "printedTotal": {
+  "value": 97250,
+  "quote": "97,250.00",
+  "box": [
+   521,
+   765,
+   538,
+   888
+  ]
+ },
+ "roomType": {
+  "value": "Single room",
+  "quote": "Single room",
+  "box": [
+   304,
+   247,
+   321,
+   357
+  ]
+ },
+ "roomRate": {
+  "value": 7000,
+  "quote": "7,000",
+  "box": [
+   304,
+   391,
+   321,
+   442
+  ]
+ },
+ "roomDays": {
+  "value": 5,
+  "quote": "5",
+  "box": [
+   304,
+   539,
+   318,
+   550
+  ]
+ },
+ "dayCare": false,
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 35000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent 35,000.00",
+   "box": [
+    348,
+    57,
+    368,
+    866
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4000,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 4,000.00",
+   "box": [
+    372,
+    57,
+    392,
+    856
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 6,000.00",
+   "box": [
+    396,
+    56,
+    417,
+    856
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 3100,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 3,100.00",
+   "box": [
+    420,
+    56,
+    440,
+    856
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 4400,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 4,400.00",
+   "box": [
+    444,
+    56,
+    464,
+    856
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 4100,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 4,100.00",
+   "box": [
+    468,
+    56,
+    488,
+    856
+   ]
+  },
+  {
+   "description": "Cosmetic charges",
+   "amount": 250,
+   "qty": null,
+   "rate": null,
+   "quote": "Cosmetic charges 250.00",
+   "box": [
+    492,
+    56,
+    508,
+    835
+   ]
+  },
+  {
+   "description": "Telephone charges",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Telephone charges 400.00",
+   "box": [
+    512,
+    56,
+    532,
+    835
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

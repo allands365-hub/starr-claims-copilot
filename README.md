@@ -105,6 +105,15 @@ Gold set: 20 labelled claims. Offline, with no keys (`npm run eval`):
 | Cost per claim, first read | ₹3.06 |
 | Median latency | 13 s reading, 8 s core policy lookup, everything else under 0.1 s |
 
+**Before and after the change request (M7)**, all offline, `npm run eval -- --set <set>`:
+
+| Set | Before M7 (commit 691ca5a) | After M7 |
+|---|---|---|
+| Gold, 20 claims | decisions 100%, payable exact 100%, field F1 99.0% | decisions 100%, payable exact 100%, field F1 99.0% |
+| Robustness, 12 degraded photos | 100%, 100%, F1 98.3% | 100%, 100%, F1 98.3% |
+| Hindi, 1 claim | 100%, 100%, F1 100% | 100%, 100%, F1 100% |
+| **M7 cases, 6 claims** ([evals/cr](evals/cr/README.md)) | **decisions 0%, payable exact 33%** (every 2027 claim flagged `impossible_dates`; no day-care or non-network rules) | **decisions 100%, payable exact 100%, claim type 100%**, also through the live hook |
+
 **Robustness** ([evals/robust](evals/robust/README.md)): the same claims re-made as sideways, upside-down, skewed, blurred, low-res and dim phone photos. 12/12 decisions and exact payable amounts, field F1 98.3%. **Hindi** ([evals/hindi](evals/hindi/README.md)): a synthetic claim with a handwritten Hindi prescription. 100%. All three sets run offline in CI.
 
 Full table and method: [evals/README.md](evals/README.md) and [evals/results/latest.md](evals/results/latest.md).

@@ -1,4 +1,4 @@
-# Gold-set eval — 2026-12-21T11:19Z (offline)
+# Gold-set eval — 2026-12-27T14:47Z (offline)
 
 Claims: 20
 
@@ -18,8 +18,8 @@ Claims: 20
 | Fraud flags precision / recall | 100% / 100% (tp 2, fp 0, fn 0) |
 | Cost per claim (first read, uncached) | INR 3.06 |
 | Median latency fetch | 0.0 s |
-| Median latency read | 13.2 s |
-| Median latency policy | 8.0 s |
+| Median latency read | 13.8 s |
+| Median latency policy | 9.4 s |
 | Median latency reason | 0.0 s |
 | Median latency adjudicate | 0.0 s |
 | Median latency fraud | 0.0 s |
@@ -27,25 +27,25 @@ Claims: 20
 | Median latency push | 0.0 s |
 | Median latency reconcile | 0.0 s |
 
-| Claim | Decision (got / gold) | Payable (got / gold) | Flags |
-|---|---|---|---|
-| CLM001 | approve / approve | 51300 / 51300 |  |
-| CLM002 | partial / partial | 29900 / 29900 |  |
-| CLM003 | partial / partial | 83767 / 83767 |  |
-| CLM004 | approve / approve | 35700 / 35700 |  |
-| CLM005 | partial / partial | 33733 / 33733 |  |
-| CLM006 | approve / approve | 84400 / 84400 |  |
-| CLM007 | approve / approve | 83900 / 83900 |  |
-| CLM008 | query / query | 43743 / 43743 | total_mismatch |
-| CLM009 | partial / partial | 100080 / 100080 |  |
-| CLM010 | partial / partial | 44145 / 44145 |  |
-| CLM011 | approve / approve | 114500 / 114500 |  |
-| CLM012 | partial / partial | 40000 / 40000 |  |
-| CLM013 | partial / partial | 24000 / 24000 |  |
-| CLM014 | partial / partial | 56080 / 56080 |  |
-| CLM015 | partial / partial | 59845 / 59845 |  |
-| CLM016 | query / query | 40000 / 40000 | impossible_dates |
-| CLM017 | approve / approve | 131400 / 131400 |  |
-| CLM018 | partial / partial | 24000 / 24000 |  |
-| CLM019 | partial / partial | 33522 / 33522 |  |
-| CLM020 | partial / partial | 35000 / 35000 |  |
+| Claim | Type | Decision (got / gold) | Payable (got / gold) | Flags |
+|---|---|---|---|---|
+| CLM001 | inpatient | approve / approve | 51300 / 51300 |  |
+| CLM002 | inpatient | partial / partial | 29900 / 29900 |  |
+| CLM003 | inpatient | partial / partial | 83767 / 83767 |  |
+| CLM004 | inpatient | approve / approve | 35700 / 35700 |  |
+| CLM005 | inpatient | partial / partial | 33733 / 33733 |  |
+| CLM006 | inpatient | approve / approve | 84400 / 84400 |  |
+| CLM007 | inpatient | approve / approve | 83900 / 83900 |  |
+| CLM008 | inpatient | query / query | 43743 / 43743 | total_mismatch |
+| CLM009 | inpatient | partial / partial | 100080 / 100080 |  |
+| CLM010 | inpatient | partial / partial | 44145 / 44145 |  |
+| CLM011 | inpatient | approve / approve | 114500 / 114500 |  |
+| CLM012 | inpatient | partial / partial | 40000 / 40000 |  |
+| CLM013 | inpatient | partial / partial | 24000 / 24000 |  |
+| CLM014 | inpatient | partial / partial | 56080 / 56080 |  |
+| CLM015 | inpatient | partial / partial | 59845 / 59845 |  |
+| CLM016 | inpatient | query / query | 40000 / 40000 | impossible_dates |
+| CLM017 | inpatient | approve / approve | 131400 / 131400 |  |
+| CLM018 | inpatient | partial / partial | 24000 / 24000 |  |
+| CLM019 | inpatient | partial / partial | 33522 / 33522 |  |
+| CLM020 | inpatient | partial / partial | 35000 / 35000 |  |

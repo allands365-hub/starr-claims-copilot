@@ -1,0 +1,227 @@
+{
+ "ref": "P4",
+ "pageType": "bill",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Geeta Saxena",
+  "quote": "Geeta Saxena",
+  "box": [
+   228,
+   261,
+   241,
+   386
+  ]
+ },
+ "age": {
+  "value": 71,
+  "quote": "71",
+  "box": [
+   254,
+   262,
+   267,
+   284
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   254,
+   297,
+   267,
+   307
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-21",
+  "quote": "2026-11-21",
+  "box": [
+   279,
+   262,
+   292,
+   365
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   304,
+   262,
+   318,
+   366
+  ]
+ },
+ "diagnosis": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "hospital": {
+  "value": "Sunrise Multispeciality Hospital",
+  "quote": "Sunrise Multispeciality Hospital",
+  "box": [
+   48,
+   62,
+   70,
+   626
+  ]
+ },
+ "billNumber": {
+  "value": "SUN/2026/64153",
+  "quote": "SUN/2026/64153",
+  "box": [
+   152,
+   263,
+   165,
+   412
+  ]
+ },
+ "billDate": {
+  "value": "2026-11-27",
+  "quote": "2026-11-27",
+  "box": [
+   178,
+   262,
+   191,
+   365
+  ]
+ },
+ "printedTotal": {
+  "value": 70500,
+  "quote": "70,500.00",
+  "box": [
+   506,
+   785,
+   521,
+   889
+  ]
+ },
+ "roomType": {
+  "value": "ICU",
+  "quote": "ICU",
+  "box": [
+   330,
+   261,
+   343,
+   296
+  ]
+ },
+ "roomRate": {
+  "value": 7000,
+  "quote": "7,000",
+  "box": [
+   330,
+   350,
+   345,
+   397
+  ]
+ },
+ "roomDays": {
+  "value": 6,
+  "quote": "6",
+  "box": [
+   330,
+   470,
+   342,
+   481
+  ]
+ },
+ "dayCare": false,
+ "lineItems": [
+  {
+   "description": "Room rent",
+   "amount": 42000,
+   "qty": null,
+   "rate": null,
+   "quote": "Room rent 42,000.00",
+   "box": [
+    414,
+    58,
+    429,
+    878
+   ]
+  },
+  {
+   "description": "Nursing charges",
+   "amount": 4800,
+   "qty": null,
+   "rate": null,
+   "quote": "Nursing charges 4,800.00",
+   "box": [
+    440,
+    58,
+    455,
+    866
+   ]
+  },
+  {
+   "description": "Doctor visit charges",
+   "amount": 7200,
+   "qty": null,
+   "rate": null,
+   "quote": "Doctor visit charges 7,200.00",
+   "box": [
+    465,
+    58,
+    480,
+    866
+   ]
+  },
+  {
+   "description": "Pharmacy",
+   "amount": 6700,
+   "qty": null,
+   "rate": null,
+   "quote": "Pharmacy 6,700.00",
+   "box": [
+    491,
+    58,
+    506,
+    866
+   ]
+  },
+  {
+   "description": "Diagnostics",
+   "amount": 6000,
+   "qty": null,
+   "rate": null,
+   "quote": "Diagnostics 6,000.00",
+   "box": [
+    516,
+    58,
+    532,
+    866
+   ]
+  },
+  {
+   "description": "Consumables",
+   "amount": 3400,
+   "qty": null,
+   "rate": null,
+   "quote": "Consumables 3,400.00",
+   "box": [
+    542,
+    59,
+    557,
+    866
+   ]
+  },
+  {
+   "description": "Toiletries",
+   "amount": 400,
+   "qty": null,
+   "rate": null,
+   "quote": "Toiletries 400.00",
+   "box": [
+    568,
+    59,
+    582,
+    843
+   ]
+  }
+ ],
+ "tamperSigns": []
+}

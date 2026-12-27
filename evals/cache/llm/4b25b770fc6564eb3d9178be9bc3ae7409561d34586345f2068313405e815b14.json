@@ -1,0 +1,110 @@
+{
+ "ref": "P4",
+ "pageType": "discharge",
+ "subtype": null,
+ "language": "en",
+ "handwritten": false,
+ "patientName": {
+  "value": "Lalitha Joshi",
+  "quote": "Lalitha Joshi",
+  "box": [
+   114,
+   303,
+   127,
+   415
+  ]
+ },
+ "age": {
+  "value": 68,
+  "quote": "68",
+  "box": [
+   136,
+   303,
+   151,
+   329
+  ]
+ },
+ "gender": {
+  "value": "F",
+  "quote": "F",
+  "box": [
+   159,
+   303,
+   172,
+   313
+  ]
+ },
+ "admissionDate": {
+  "value": "2026-11-19",
+  "quote": "2026-11-19",
+  "box": [
+   206,
+   303,
+   218,
+   403
+  ]
+ },
+ "dischargeDate": {
+  "value": "2026-11-20",
+  "quote": "2026-11-20",
+  "box": [
+   229,
+   303,
+   241,
+   404
+  ]
+ },
+ "diagnosis": {
+  "value": "Cataract (H25.9)",
+  "quote": "Cataract (H25.9)",
+  "box": [
+   251,
+   304,
+   267,
+   461
+  ]
+ },
+ "hospital": {
+  "value": "Lotus Eye Centre",
+  "quote": "Lotus Eye Centre",
+  "box": [
+   38,
+   48,
+   62,
+   324
+  ]
+ },
+ "billNumber": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "billDate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "printedTotal": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomType": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomRate": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "roomDays": {
+  "value": null,
+  "quote": null,
+  "box": null
+ },
+ "dayCare": false,
+ "lineItems": [],
+ "tamperSigns": []
+}
